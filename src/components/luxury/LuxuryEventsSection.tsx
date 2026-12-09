@@ -121,7 +121,7 @@ function LuxuryVehicleCard({
           />
         )}
         <Image
-          src={vehicle.image}
+          src={vehicle.luxuryImage ?? vehicle.image}
           alt={vehicle.imageAlt}
           fill
           loading="lazy"

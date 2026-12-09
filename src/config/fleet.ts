@@ -48,6 +48,7 @@ export interface Vehicle {
   suitableEvents?: string[];
   isLuxury?: boolean;
   image: string;
+  luxuryImage?: string;
   imageAlt: string;
   imageNote?: string;
   ctaLabel: "Book Now" | "Enquire Now";
@@ -132,8 +133,7 @@ export const VEHICLES: Vehicle[] = [
       "Airport pickups for larger families",
     ],
     image: "/images/vehicles/toyota-innova.webp",
-    imageAlt: "Technical studio profile illustration of a Toyota Innova 7+1 Seater MPV",
-    imageNote: "Illustrative studio profile; dedicated vehicle photography pending owner upload.",
+    imageAlt: "Silver metallic Toyota Innova 7+1 Seater MPV in right-front three-quarter view",
     ctaLabel: "Enquire Now",
   },
   {
@@ -382,8 +382,7 @@ export const VEHICLES: Vehicle[] = [
       "VIP Transportation",
     ],
     image: "/images/vehicles/toyota-fortuner.webp",
-    imageAlt: "Showroom profile visual of a Toyota Fortuner luxury event SUV",
-    imageNote: "Showroom silhouette visual; real vehicle photography pending owner upload.",
+    imageAlt: "Pearl white Toyota Fortuner SUV with urban skyline in the background",
     ctaLabel: "Enquire Now",
   },
   {
@@ -416,8 +415,8 @@ export const VEHICLES: Vehicle[] = [
       "Pre-Wedding Photoshoots",
     ],
     image: "/images/vehicles/bmw.webp",
-    imageAlt: "Showroom profile visual of a BMW luxury event sedan",
-    imageNote: "Showroom silhouette visual; real vehicle photography pending owner upload.",
+    luxuryImage: "/images/vehicles/bmw-luxury.webp",
+    imageAlt: "White BMW luxury sedan front view",
     ctaLabel: "Enquire Now",
   },
   {
@@ -450,8 +449,8 @@ export const VEHICLES: Vehicle[] = [
       "Birthday & Anniversary Celebrations",
     ],
     image: "/images/vehicles/audi.webp",
-    imageAlt: "Showroom profile visual of an Audi luxury event sedan",
-    imageNote: "Showroom silhouette visual; real vehicle photography pending owner upload.",
+    luxuryImage: "/images/vehicles/audi-luxury.webp",
+    imageAlt: "Dark blue Audi luxury sedan three-quarter front view",
     ctaLabel: "Enquire Now",
   },
   {
@@ -484,8 +483,8 @@ export const VEHICLES: Vehicle[] = [
       "Special Occasions",
     ],
     image: "/images/vehicles/jaguar-xf.webp",
-    imageAlt: "Showroom profile visual of a Jaguar XF British luxury saloon",
-    imageNote: "Showroom silhouette visual; real vehicle photography pending owner upload.",
+    luxuryImage: "/images/vehicles/jaguar-xf-luxury.webp",
+    imageAlt: "White Jaguar XF luxury sedan in three-quarter front view",
     ctaLabel: "Enquire Now",
   },
   {
@@ -518,8 +517,8 @@ export const VEHICLES: Vehicle[] = [
       "Engagements & Receptions",
     ],
     image: "/images/vehicles/jaguar-xjl.webp",
-    imageAlt: "Showroom profile visual of a Jaguar XJL flagship long-wheelbase saloon",
-    imageNote: "Showroom silhouette visual; real vehicle photography pending owner upload.",
+    luxuryImage: "/images/vehicles/jaguar-xjl-luxury.webp",
+    imageAlt: "Dark metallic Jaguar XJL flagship luxury sedan front view",
     ctaLabel: "Enquire Now",
   },
   {

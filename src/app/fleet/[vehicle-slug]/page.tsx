@@ -200,7 +200,7 @@ export default async function VehicleDetailPage({
             <div className="lg:col-span-6">
               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-3xl border border-white/15 bg-navy-elevated shadow-2xl">
                 <Image
-                  src={vehicle.image}
+                  src={vehicle.isLuxury ? (vehicle.luxuryImage ?? vehicle.image) : vehicle.image}
                   alt={vehicle.imageAlt}
                   fill
                   preload
