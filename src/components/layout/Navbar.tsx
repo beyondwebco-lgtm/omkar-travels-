@@ -1,0 +1,197 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "motion/react";
+import { Menu, Phone, X, ArrowUpRight } from "lucide-react";
+import { BUSINESS_CONFIG, NAV_ITEMS } from "@/config/business";
+
+export function Navbar() {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const [scrolled, setScrolled] = useState(false);
+  const [openPathname, setOpenPathname] = useState<string | null>(null);
+  const mobileOpen = openPathname === pathname;
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 32);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpenPathname(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  const useSolidBg = !isHome || scrolled || mobileOpen;
+
+  return (
+    <header
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+        useSolidBg
+          ? "bg-navy/95 backdrop-blur-md border-b border-white/10 shadow-lg"
+          : "bg-gradient-to-b from-navy/85 via-navy/45 to-transparent"
+      }`}
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex h-18 sm:h-20 items-center justify-between gap-4">
+          {/* Brand Logo */}
+          <Link
+            href="/"
+            className="flex items-center gap-3 shrink-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-lg py-1"
+          >
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gold/15 border border-gold/40 text-gold font-heading font-bold text-lg tracking-tight transition-transform duration-300 group-hover:scale-105">
+              OT
+            </div>
+            <div className="leading-tight">
+              <span className="block font-heading text-base sm:text-lg font-bold tracking-tight text-pure-white">
+                {BUSINESS_CONFIG.brandName}
+              </span>
+              <span className="block text-[11px] uppercase tracking-[0.18em] text-gold/90">
+                Kompally · Hyderabad
+              </span>
+            </div>
+          </Link>
+
+          {/* Desktop Single-Line Navigation */}
+          <nav
+            aria-label="Primary Navigation"
+            className="hidden lg:flex items-center gap-1 xl:gap-2"
+          >
+            {NAV_ITEMS.map((item) => {
+              const isActive =
+                item.href === "/"
+                  ? pathname === "/"
+                  : !item.href.startsWith("/#") && pathname.startsWith(item.href);
+
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`whitespace-nowrap px-3 xl:px-3.5 py-2 rounded-lg text-sm font-medium transition-colors duration-200 ${
+                    isActive
+                      ? "text-gold bg-white/10"
+                      : "text-pure-white/85 hover:text-pure-white hover:bg-white/5"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* Desktop CTA & Phone */}
+          <div className="hidden lg:flex items-center gap-3 shrink-0">
+            <a
+              href={BUSINESS_CONFIG.phoneHref}
+              className="whitespace-nowrap inline-flex items-center gap-1.5 text-sm font-medium text-pure-white/85 hover:text-gold transition-colors px-2 py-1.5"
+              aria-label={`Call ${BUSINESS_CONFIG.brandName} at ${BUSINESS_CONFIG.phoneDisplay}`}
+            >
+              <Phone className="h-4 w-4 text-gold" aria-hidden="true" />
+              <span>{BUSINESS_CONFIG.phoneDisplay}</span>
+            </a>
+            <Link
+              href="/book-now"
+              className="whitespace-nowrap inline-flex items-center gap-1.5 rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-navy shadow-sm transition-all duration-200 hover:bg-gold-soft hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
+            >
+              <span>Book Your Ride</span>
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          {/* Mobile Menu Toggle */}
+          <button
+            type="button"
+            onClick={() =>
+              setOpenPathname((prev) => (prev === pathname ? null : pathname))
+            }
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation-drawer"
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            className="lg:hidden inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-pure-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+          >
+            {mobileOpen ? (
+              <X className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            )}
+          </button>
+        </div>
+      </div>
+
+      {/* Animated Mobile Navigation Menu */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            id="mobile-navigation-drawer"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:hidden overflow-hidden border-t border-white/10 bg-navy/98 backdrop-blur-lg"
+          >
+            <nav
+              aria-label="Mobile Navigation"
+              className="mx-auto max-w-7xl px-4 py-5 flex flex-col gap-1.5"
+            >
+              {NAV_ITEMS.map((item, index) => {
+                const isActive =
+                  item.href === "/"
+                    ? pathname === "/"
+                    : !item.href.startsWith("/#") &&
+                      pathname.startsWith(item.href);
+
+                return (
+                  <motion.div
+                    key={item.href}
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: index * 0.04, duration: 0.22 }}
+                  >
+                    <Link
+                      href={item.href}
+                      onClick={() => setOpenPathname(null)}
+                      className={`flex items-center justify-between rounded-xl px-4 py-3 text-base font-medium transition-colors ${
+                        isActive
+                          ? "bg-gold/15 text-gold"
+                          : "text-pure-white/90 hover:bg-white/5 hover:text-pure-white"
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                    </Link>
+                  </motion.div>
+                );
+              })}
+
+              <div className="mt-3 pt-4 border-t border-white/10 flex flex-col gap-2.5">
+                <a
+                  href={BUSINESS_CONFIG.phoneHref}
+                  className="flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm font-semibold text-pure-white"
+                >
+                  <Phone className="h-4 w-4 text-gold" aria-hidden="true" />
+                  <span>Call {BUSINESS_CONFIG.phoneDisplay}</span>
+                </a>
+                <Link
+                  href="/book-now"
+                  onClick={() => setOpenPathname(null)}
+                  className="flex items-center justify-center gap-2 rounded-xl bg-gold px-4 py-3 text-sm font-semibold text-navy"
+                >
+                  <span>Book Your Ride</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+}

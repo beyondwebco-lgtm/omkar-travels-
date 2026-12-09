@@ -1,0 +1,177 @@
+import type { Metadata } from "next";
+import { BUSINESS_CONFIG } from "@/config/business";
+import { SERVICES } from "@/config/services";
+import type { Vehicle } from "@/config/fleet";
+
+export const SITE_KEYWORDS = [
+  "Omkar Travels Hyderabad",
+  "Travels in Kompally",
+  "Car rentals in Kompally",
+  "Car rentals Hyderabad",
+  "Innova Crysta rental Hyderabad",
+  "Tempo Traveller rental Hyderabad",
+  "Luxury bus rental Hyderabad",
+  "12-seater Tempo Traveller Hyderabad",
+  "16-seater Tempo Traveller Hyderabad",
+  "40-seater bus rental Hyderabad",
+  "50-seater bus rental Hyderabad",
+  "Group transportation Hyderabad",
+];
+
+export function buildPageMetadata({
+  title,
+  description,
+  path,
+  image = "/images/hero/hero-innova-crysta.webp",
+}: {
+  title: string;
+  description: string;
+  path: string;
+  image?: string;
+}): Metadata {
+  const canonicalUrl = `${BUSINESS_CONFIG.siteUrl}${path === "/" ? "" : path}`;
+
+  return {
+    title,
+    description,
+    keywords: SITE_KEYWORDS,
+    alternates: {
+      canonical: path,
+    },
+    openGraph: {
+      title,
+      description,
+      url: canonicalUrl,
+      siteName: BUSINESS_CONFIG.brandName,
+      locale: "en_IN",
+      type: "website",
+      images: [
+        {
+          url: image,
+          width: 1280,
+          height: 720,
+          alt: `${BUSINESS_CONFIG.brandName} — ${title}`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [image],
+    },
+  };
+}
+
+export function getLocalBusinessJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    name: BUSINESS_CONFIG.brandName,
+    description:
+      "Registered car rental, passenger transportation, Tempo Traveller, and luxury bus rental service in Kompally, Hyderabad, Telangana.",
+    url: BUSINESS_CONFIG.siteUrl,
+    telephone: BUSINESS_CONFIG.phoneDisplay,
+    founder: {
+      "@type": "Person",
+      name: BUSINESS_CONFIG.founder,
+    },
+    address: {
+      "@type": "PostalAddress",
+      streetAddress:
+        "H.No. 8-66/P, Plot No. 125/P, NCL Enclave, Ground Floor, D-Mart Backside, Kompally",
+      addressLocality: "Hyderabad",
+      addressRegion: "Telangana",
+      postalCode: "500055",
+      addressCountry: "IN",
+    },
+    areaServed: {
+      "@type": "City",
+      name: "Hyderabad",
+    },
+    image: `${BUSINESS_CONFIG.siteUrl}/images/hero/hero-innova-crysta.webp`,
+    hasMap: BUSINESS_CONFIG.mapsSearchUrl,
+  };
+}
+
+export function getServicesJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    serviceType: "Passenger Transportation & Vehicle Rentals",
+    provider: {
+      "@type": "LocalBusiness",
+      name: BUSINESS_CONFIG.brandName,
+      telephone: BUSINESS_CONFIG.phoneDisplay,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress:
+          "H.No. 8-66/P, Plot No. 125/P, NCL Enclave, Ground Floor, D-Mart Backside, Kompally",
+        addressLocality: "Hyderabad",
+        addressRegion: "Telangana",
+        postalCode: "500055",
+        addressCountry: "IN",
+      },
+    },
+    areaServed: {
+      "@type": "Place",
+      name: "Hyderabad and Telangana",
+    },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Omkar Travels Services",
+      itemListElement: SERVICES.map((service) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: service.title,
+          description: service.description,
+        },
+      })),
+    },
+  };
+}
+
+export function getVehicleJsonLd(vehicle: Vehicle) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: `${vehicle.name} Rental — ${BUSINESS_CONFIG.brandName}`,
+    description: vehicle.fullDescription,
+    serviceType: `${vehicle.categoryLabel} Rental`,
+    provider: {
+      "@type": "LocalBusiness",
+      name: BUSINESS_CONFIG.brandName,
+      telephone: BUSINESS_CONFIG.phoneDisplay,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress:
+          "H.No. 8-66/P, Plot No. 125/P, NCL Enclave, Ground Floor, D-Mart Backside, Kompally",
+        addressLocality: "Hyderabad",
+        addressRegion: "Telangana",
+        postalCode: "500055",
+        addressCountry: "IN",
+      },
+    },
+    areaServed: {
+      "@type": "City",
+      name: "Hyderabad",
+    },
+    image: `${BUSINESS_CONFIG.siteUrl}${vehicle.image}`,
+  };
+}
+
+export function getBreadcrumbJsonLd(
+  items: Array<{ name: string; path: string }>
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: item.name,
+      item: `${BUSINESS_CONFIG.siteUrl}${item.path === "/" ? "" : item.path}`,
+    })),
+  };
+}

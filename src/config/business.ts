@@ -1,0 +1,49 @@
+export const BUSINESS_CONFIG = {
+  brandName: "Omkar Travels",
+  legalEntity: "Omkar Travels",
+  founder: "Srikanth",
+  tagline: "Every Journey. Every Destination.",
+  subTagline: "Travel Better with Omkar Travels.",
+  phoneDisplay: "+91 98665 96584",
+  phoneHref: "tel:+919866596584",
+  whatsappNumber: "919866596584",
+  whatsappDisplay: "+91 98665 96584",
+  locationShort: "Kompally, Hyderabad, Telangana",
+  commencementDate: "11 November 2026",
+  registrationAct: "Telangana Shops & Establishments Act, 1988",
+  registrationNumber: "SEA/MED/ALO/QB/1432695/2026",
+  address: {
+    line1: "H.No. 8-66/P, Plot No. 125/P, NCL Enclave, Ground Floor",
+    line2: "D-Mart Backside, Kompally",
+    city: "Hyderabad",
+    postalCode: "500055",
+    state: "Telangana",
+    country: "India",
+    full: "H.No. 8-66/P, Plot No. 125/P, NCL Enclave, Ground Floor, D-Mart Backside, Kompally, Hyderabad – 500055, Telangana, India.",
+    compact:
+      "H.No. 8-66/P, Plot No. 125/P, NCL Enclave, Ground Floor, D-Mart Backside, Kompally, Hyderabad – 500055, Telangana.",
+  },
+  mapsSearchUrl:
+    "https://www.google.com/maps/search/?api=1&query=NCL+Enclave+D-Mart+Backside+Kompally+Hyderabad+500055+Telangana+India",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://omkartravels.in",
+} as const;
+
+export const NAV_ITEMS = [
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about" },
+  { label: "Our Fleet", href: "/fleet" },
+  { label: "Services", href: "/services" },
+  { label: "Why Choose Us", href: "/#why-choose-us" },
+  { label: "Contact", href: "/contact" },
+] as const;
+
+export const TRIP_TYPES = [
+  "Local Trip",
+  "Outstation Trip",
+  "Airport Transfer",
+  "Round Trip",
+  "One-Way Trip",
+  "Group Travel",
+] as const;
+
+export type TripType = (typeof TRIP_TYPES)[number];

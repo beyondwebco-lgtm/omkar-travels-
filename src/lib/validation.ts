@@ -1,0 +1,308 @@
+import { BUSINESS_CONFIG, TRIP_TYPES, type TripType } from "@/config/business";
+import { VEHICLES } from "@/config/fleet";
+
+export interface BookingFormInput {
+  customerName: string;
+  mobileNumber: string;
+  pickupLocation: string;
+  dropLocation: string;
+  journeyDate: string;
+  pickupTime: string;
+  returnDate?: string;
+  vehicleSlug: string;
+  passengers: string;
+  tripType: string;
+}
+
+export interface ContactFormInput {
+  customerName: string;
+  mobileNumber: string;
+  subject: string;
+  message: string;
+}
+
+export type ValidationErrors<T extends string> = Partial<Record<T, string>>;
+
+const CONTROL_CHARS_REGEX = /[\u0000-\u001F\u007F]/g;
+const DANGEROUS_PATTERNS_REGEX =
+  /(<[^>]*>|javascript:|data:text\/html|on\w+\s*=|<script|<\/script)/i;
+const VALID_NAME_REGEX = /^[\p{L}\p{M}\s.'-]+$/u;
+const VALID_DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
+const VALID_TIME_REGEX = /^([01]\d|2[0-3]):([0-5]\d)$/;
+
+/**
+ * Strips control characters and collapses extraneous whitespace.
+ */
+export function sanitizeText(value: string): string {
+  return value.replace(CONTROL_CHARS_REGEX, " ").replace(/\s+/g, " ").trim();
+}
+
+export function hasSuspiciousInput(value: string): boolean {
+  return DANGEROUS_PATTERNS_REGEX.test(value);
+}
+
+/**
+ * Normalizes an Indian mobile number to its 10 core digits if possible.
+ * Accepts formats such as "+91 98665 96584", "919866596584", "09866596584", or "98665-96584".
+ */
+export function normalizeIndianMobile(raw: string): string {
+  const digits = raw.replace(/\D/g, "");
+  if (digits.length === 12 && digits.startsWith("91")) {
+    return digits.slice(2);
+  }
+  if (digits.length === 11 && digits.startsWith("0")) {
+    return digits.slice(1);
+  }
+  return digits;
+}
+
+export function isValidIndianMobile(normalizedDigits: string): boolean {
+  return /^[6-9]\d{9}$/.test(normalizedDigits);
+}
+
+export function getTodayLocalDateString(): string {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+export function validateBookingForm(input: BookingFormInput): {
+  valid: boolean;
+  errors: ValidationErrors<keyof BookingFormInput>;
+  sanitized: {
+    customerName: string;
+    mobileNumber: string;
+    pickupLocation: string;
+    dropLocation: string;
+    journeyDate: string;
+    pickupTime: string;
+    returnDate: string;
+    vehicleName: string;
+    passengers: number;
+    tripType: TripType;
+  } | null;
+} {
+  const errors: ValidationErrors<keyof BookingFormInput> = {};
+
+  const customerName = sanitizeText(input.customerName);
+  const normalizedMobile = normalizeIndianMobile(input.mobileNumber);
+  const pickupLocation = sanitizeText(input.pickupLocation);
+  const dropLocation = sanitizeText(input.dropLocation);
+  const journeyDate = sanitizeText(input.journeyDate);
+  const pickupTime = sanitizeText(input.pickupTime);
+  const returnDate = sanitizeText(input.returnDate ?? "");
+  const vehicle = VEHICLES.find((v) => v.slug === input.vehicleSlug);
+  const passengerNum = Number(input.passengers);
+  const tripType = TRIP_TYPES.find((t) => t === input.tripType);
+
+  if (!customerName || customerName.length < 2 || customerName.length > 80) {
+    errors.customerName = "Please enter your name (2 to 80 characters).";
+  } else if (hasSuspiciousInput(customerName) || !VALID_NAME_REGEX.test(customerName)) {
+    errors.customerName =
+      "Name can only contain letters, spaces, and standard punctuation (. ' -).";
+  }
+
+  if (!isValidIndianMobile(normalizedMobile)) {
+    errors.mobileNumber =
+      "Please enter a valid 10-digit Indian mobile number (starting with 6–9).";
+  }
+
+  if (!pickupLocation || pickupLocation.length < 2 || pickupLocation.length > 160) {
+    errors.pickupLocation = "Please enter a valid pickup location.";
+  } else if (hasSuspiciousInput(pickupLocation)) {
+    errors.pickupLocation = "Pickup location contains unsupported characters.";
+  }
+
+  if (!dropLocation || dropLocation.length < 2 || dropLocation.length > 160) {
+    errors.dropLocation = "Please enter a valid drop location.";
+  } else if (hasSuspiciousInput(dropLocation)) {
+    errors.dropLocation = "Drop location contains unsupported characters.";
+  }
+
+  const today = getTodayLocalDateString();
+  if (!VALID_DATE_REGEX.test(journeyDate)) {
+    errors.journeyDate = "Please select a valid journey date.";
+  } else if (journeyDate < today) {
+    errors.journeyDate = "Journey date cannot be in the past.";
+  }
+
+  if (!VALID_TIME_REGEX.test(pickupTime)) {
+    errors.pickupTime = "Please select a valid pickup time.";
+  }
+
+  if (returnDate) {
+    if (!VALID_DATE_REGEX.test(returnDate)) {
+      errors.returnDate = "Please select a valid return date.";
+    } else if (VALID_DATE_REGEX.test(journeyDate) && returnDate < journeyDate) {
+      errors.returnDate = "Return date cannot precede the journey date.";
+    }
+  }
+
+  if (!vehicle) {
+    errors.vehicleSlug = "Please select a vehicle from our fleet.";
+  }
+
+  if (!Number.isInteger(passengerNum) || passengerNum < 1) {
+    errors.passengers = "Passengers must be a positive whole number.";
+  } else if (passengerNum > 100) {
+    errors.passengers = "Please enter a passenger count up to 100 (or contact us for multi-bus groups).";
+  } else if (vehicle?.maxPassengers !== null && vehicle !== undefined && passengerNum > vehicle.maxPassengers) {
+    errors.passengers = `${vehicle.shortName} supports up to ${vehicle.maxPassengers} passengers (+1 driver). Please choose a larger vehicle or adjust passenger count.`;
+  }
+
+  if (!tripType) {
+    errors.tripType = "Please select a trip type.";
+  }
+
+  if (Object.keys(errors).length > 0 || !vehicle || !tripType) {
+    return { valid: false, errors, sanitized: null };
+  }
+
+  return {
+    valid: true,
+    errors: {},
+    sanitized: {
+      customerName,
+      mobileNumber: `+91 ${normalizedMobile.slice(0, 5)} ${normalizedMobile.slice(5)}`,
+      pickupLocation,
+      dropLocation,
+      journeyDate,
+      pickupTime,
+      returnDate: returnDate || "Not specified",
+      vehicleName: vehicle.name,
+      passengers: passengerNum,
+      tripType,
+    },
+  };
+}
+
+export function buildBookingWhatsAppUrl(data: {
+  customerName: string;
+  mobileNumber: string;
+  pickupLocation: string;
+  dropLocation: string;
+  journeyDate: string;
+  pickupTime: string;
+  returnDate: string;
+  vehicleName: string;
+  passengers: number;
+  tripType: TripType;
+}): string {
+  const message = [
+    "Hello Omkar Travels,",
+    "",
+    "I would like to enquire about a vehicle booking.",
+    "",
+    `Name: ${data.customerName}`,
+    `Mobile Number: ${data.mobileNumber}`,
+    `Pickup Location: ${data.pickupLocation}`,
+    `Drop Location: ${data.dropLocation}`,
+    `Journey Date: ${data.journeyDate}`,
+    `Pickup Time: ${data.pickupTime}`,
+    `Return Date: ${data.returnDate}`,
+    `Vehicle: ${data.vehicleName}`,
+    `Passengers: ${data.passengers}`,
+    `Trip Type: ${data.tripType}`,
+    "",
+    "Please share the availability and quotation.",
+  ].join("\n");
+
+  return `https://wa.me/${BUSINESS_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
+
+export function validateContactForm(input: ContactFormInput): {
+  valid: boolean;
+  errors: ValidationErrors<keyof ContactFormInput>;
+  sanitized: {
+    customerName: string;
+    mobileNumber: string;
+    subject: string;
+    message: string;
+  } | null;
+} {
+  const errors: ValidationErrors<keyof ContactFormInput> = {};
+
+  const customerName = sanitizeText(input.customerName);
+  const normalizedMobile = normalizeIndianMobile(input.mobileNumber);
+  const subject = sanitizeText(input.subject);
+  const message = sanitizeText(input.message);
+
+  if (!customerName || customerName.length < 2 || customerName.length > 80) {
+    errors.customerName = "Please enter your name (2 to 80 characters).";
+  } else if (hasSuspiciousInput(customerName) || !VALID_NAME_REGEX.test(customerName)) {
+    errors.customerName =
+      "Name can only contain letters, spaces, and standard punctuation (. ' -).";
+  }
+
+  if (!isValidIndianMobile(normalizedMobile)) {
+    errors.mobileNumber =
+      "Please enter a valid 10-digit Indian mobile number (starting with 6–9).";
+  }
+
+  if (!subject || subject.length < 3 || subject.length > 120) {
+    errors.subject = "Please enter a brief subject (3 to 120 characters).";
+  } else if (hasSuspiciousInput(subject)) {
+    errors.subject = "Subject contains unsupported characters.";
+  }
+
+  if (!message || message.length < 10 || message.length > 800) {
+    errors.message = "Please enter your enquiry message (10 to 800 characters).";
+  } else if (hasSuspiciousInput(message)) {
+    errors.message = "Message contains unsupported characters.";
+  }
+
+  if (Object.keys(errors).length > 0) {
+    return { valid: false, errors, sanitized: null };
+  }
+
+  return {
+    valid: true,
+    errors: {},
+    sanitized: {
+      customerName,
+      mobileNumber: `+91 ${normalizedMobile.slice(0, 5)} ${normalizedMobile.slice(5)}`,
+      subject,
+      message,
+    },
+  };
+}
+
+export function buildContactWhatsAppUrl(data: {
+  customerName: string;
+  mobileNumber: string;
+  subject: string;
+  message: string;
+}): string {
+  const message = [
+    "Hello Omkar Travels,",
+    "",
+    "I have a travel enquiry:",
+    "",
+    `Name: ${data.customerName}`,
+    `Mobile Number: ${data.mobileNumber}`,
+    `Subject: ${data.subject}`,
+    `Message: ${data.message}`,
+  ].join("\n");
+
+  return `https://wa.me/${BUSINESS_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
+
+export function buildVehicleWhatsAppUrl(vehicleName: string): string {
+  const message = [
+    "Hello Omkar Travels,",
+    "",
+    `I would like to enquire about availability and a quotation for the ${vehicleName}.`,
+  ].join("\n");
+  return `https://wa.me/${BUSINESS_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
+
+export function buildDestinationWhatsAppUrl(destinationName: string): string {
+  const message = [
+    "Hello Omkar Travels,",
+    "",
+    `I would like to enquire about a vehicle booking for a trip to ${destinationName}. Please share vehicle options and quotation.`,
+  ].join("\n");
+  return `https://wa.me/${BUSINESS_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
