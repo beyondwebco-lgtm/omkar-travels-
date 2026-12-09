@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BUSINESS_CONFIG } from "@/config/business";
+import { BUSINESS_CONFIG, LUXURY_EVENT_TYPES } from "@/config/business";
 import { SERVICES } from "@/config/services";
 import type { Vehicle } from "@/config/fleet";
 
@@ -16,6 +16,12 @@ export const SITE_KEYWORDS = [
   "40-seater bus rental Hyderabad",
   "50-seater bus rental Hyderabad",
   "Group transportation Hyderabad",
+  "Luxury car rental Hyderabad",
+  "Wedding car rental Hyderabad",
+  "Toyota Fortuner rental Hyderabad",
+  "BMW Audi Mercedes Bentley rental Hyderabad",
+  "Jaguar XF XJL wedding car Hyderabad",
+  "VIP corporate car rental Kompally",
 ];
 
 export function buildPageMetadata({
@@ -120,14 +126,24 @@ export function getServicesJsonLd() {
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Omkar Travels Services",
-      itemListElement: SERVICES.map((service) => ({
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: service.title,
-          description: service.description,
-        },
-      })),
+      itemListElement: [
+        ...SERVICES.map((service) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: service.title,
+            description: service.description,
+          },
+        })),
+        ...LUXURY_EVENT_TYPES.map((evt) => ({
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: evt,
+            description: `Luxury and event vehicle enquiry service for ${evt} in Hyderabad.`,
+          },
+        })),
+      ],
     },
   };
 }

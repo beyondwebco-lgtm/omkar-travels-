@@ -3,14 +3,16 @@ export type VehicleCategorySlug =
   | "suvs-mpvs"
   | "tempo-travellers"
   | "luxury-buses"
-  | "large-buses";
+  | "large-buses"
+  | "luxury-event-cars";
 
 export type VehicleCategoryLabel =
   | "Sedans"
   | "SUVs & MPVs"
   | "Tempo Travellers"
   | "Luxury Buses"
-  | "Large Buses";
+  | "Large Buses"
+  | "Luxury & Event Cars";
 
 export interface VehicleCategoryFilter {
   id: "all" | VehicleCategorySlug;
@@ -24,7 +26,12 @@ export const VEHICLE_CATEGORY_FILTERS: VehicleCategoryFilter[] = [
   { id: "tempo-travellers", label: "Tempo Travellers" },
   { id: "luxury-buses", label: "Luxury Buses" },
   { id: "large-buses", label: "Large Buses" },
+  { id: "luxury-event-cars", label: "Luxury & Event Cars" },
 ];
+
+export const LUXURY_OTHER_VEHICLE_SLUG = "other-luxury-cars";
+export const LUXURY_OTHER_VEHICLE_LABEL =
+  "Other Luxury Cars — Available on Request";
 
 export interface Vehicle {
   slug: string;
@@ -38,6 +45,8 @@ export interface Vehicle {
   fullDescription: string;
   highlights: string[];
   idealFor: string[];
+  suitableEvents?: string[];
+  isLuxury?: boolean;
   image: string;
   imageAlt: string;
   imageNote?: string;
@@ -343,7 +352,247 @@ export const VEHICLES: Vehicle[] = [
     imageAlt: "Full-length white and midnight-navy 50-Seater intercity passenger coach bus",
     ctaLabel: "Enquire Now",
   },
+  {
+    slug: "toyota-fortuner",
+    name: "Toyota Fortuner",
+    shortName: "Toyota Fortuner",
+    categorySlug: "luxury-event-cars",
+    categoryLabel: "Luxury & Event Cars",
+    seatingDisplay: null,
+    maxPassengers: null,
+    isLuxury: true,
+    shortDescription:
+      "Commanding full-size luxury SUV ideal for VIP event arrivals, weddings, and executive convoys.",
+    fullDescription:
+      "The Toyota Fortuner brings bold SUV presence and elevated ride comfort to wedding processions, VIP movements, corporate gatherings, and special celebrations across Hyderabad. Available for event and occasion enquiries on request.",
+    highlights: [
+      "Commanding SUV road presence for VIP & wedding arrivals",
+      "Spacious and composed cabin for formal occasions",
+      "Well suited for city venues and destination celebrations",
+      "Available for bespoke event bookings on request",
+    ],
+    idealFor: [
+      "Wedding Car Rentals & Groom/Family Arrivals",
+      "Corporate Events & Executive VIP Movements",
+      "Special Occasions & Celebrations",
+    ],
+    suitableEvents: [
+      "Wedding Car Rentals",
+      "Corporate Events",
+      "VIP Transportation",
+    ],
+    image: "/images/vehicles/toyota-fortuner.webp",
+    imageAlt: "Showroom profile visual of a Toyota Fortuner luxury event SUV",
+    imageNote: "Showroom silhouette visual; real vehicle photography pending owner upload.",
+    ctaLabel: "Enquire Now",
+  },
+  {
+    slug: "bmw",
+    name: "BMW",
+    shortName: "BMW",
+    categorySlug: "luxury-event-cars",
+    categoryLabel: "Luxury & Event Cars",
+    seatingDisplay: null,
+    maxPassengers: null,
+    isLuxury: true,
+    shortDescription:
+      "Refined German luxury sedan tailored for weddings, engagements, corporate hospitality, and milestone celebrations.",
+    fullDescription:
+      "Make an unforgettable entrance with a BMW luxury vehicle arranged through Omkar Travels for weddings, receptions, corporate VIP hosting, and milestone photoshoots in Hyderabad. Model availability and quotation shared on request.",
+    highlights: [
+      "Refined luxury styling suited for formal ceremonies",
+      "Tailored for bridal entries, receptions, and corporate guests",
+      "Ideal backdrop for pre-wedding photoshoots and celebrations",
+      "Available by prior enquiry and quotation",
+    ],
+    idealFor: [
+      "Wedding Car Rentals & Receptions",
+      "VIP Corporate Hospitality",
+      "Pre-Wedding Photoshoots & Anniversaries",
+    ],
+    suitableEvents: [
+      "Wedding Car Rentals",
+      "Engagements & Receptions",
+      "Pre-Wedding Photoshoots",
+    ],
+    image: "/images/vehicles/bmw.webp",
+    imageAlt: "Showroom profile visual of a BMW luxury event sedan",
+    imageNote: "Showroom silhouette visual; real vehicle photography pending owner upload.",
+    ctaLabel: "Enquire Now",
+  },
+  {
+    slug: "audi",
+    name: "Audi",
+    shortName: "Audi",
+    categorySlug: "luxury-event-cars",
+    categoryLabel: "Luxury & Event Cars",
+    seatingDisplay: null,
+    maxPassengers: null,
+    isLuxury: true,
+    shortDescription:
+      "Contemporary luxury sedan offering poised arrival for weddings, corporate events, and special occasions.",
+    fullDescription:
+      "Combining understated modern aesthetics with refined passenger comfort, our Audi luxury event enquiry option suits engagements, receptions, corporate leadership arrivals, and celebratory evenings.",
+    highlights: [
+      "Sleek modern executive presence for formal events",
+      "Suited for engagements, receptions, and celebratory evenings",
+      "Popular choice for pre-wedding shoots and milestone arrivals",
+      "Availability and customized quotation provided on enquiry",
+    ],
+    idealFor: [
+      "Engagements & Receptions",
+      "Corporate Events & VIP Guests",
+      "Birthday & Anniversary Celebrations",
+    ],
+    suitableEvents: [
+      "Engagements & Receptions",
+      "Corporate Events",
+      "Birthday & Anniversary Celebrations",
+    ],
+    image: "/images/vehicles/audi.webp",
+    imageAlt: "Showroom profile visual of an Audi luxury event sedan",
+    imageNote: "Showroom silhouette visual; real vehicle photography pending owner upload.",
+    ctaLabel: "Enquire Now",
+  },
+  {
+    slug: "jaguar-xf",
+    name: "Jaguar XF",
+    shortName: "Jaguar XF",
+    categorySlug: "luxury-event-cars",
+    categoryLabel: "Luxury & Event Cars",
+    seatingDisplay: null,
+    maxPassengers: null,
+    isLuxury: true,
+    shortDescription:
+      "Distinctive British luxury saloon crafted for elegant wedding entries, photoshoots, and VIP occasions.",
+    fullDescription:
+      "The Jaguar XF stands out with sculpted British lines and graceful proportion, making it an acclaimed choice for wedding entries, engagement ceremonies, pre-wedding photography, and special occasions in Hyderabad.",
+    highlights: [
+      "Distinctive British luxury saloon silhouette",
+      "Elegant visual appeal for wedding & engagement photography",
+      "Poised cabin comfort for celebratory travel",
+      "Enquire for date availability and customized quotation",
+    ],
+    idealFor: [
+      "Wedding Car Rentals",
+      "Pre-Wedding Photoshoots",
+      "Engagements & Receptions",
+    ],
+    suitableEvents: [
+      "Wedding Car Rentals",
+      "Pre-Wedding Photoshoots",
+      "Special Occasions",
+    ],
+    image: "/images/vehicles/jaguar-xf.webp",
+    imageAlt: "Showroom profile visual of a Jaguar XF British luxury saloon",
+    imageNote: "Showroom silhouette visual; real vehicle photography pending owner upload.",
+    ctaLabel: "Enquire Now",
+  },
+  {
+    slug: "jaguar-xjl",
+    name: "Jaguar XJL",
+    shortName: "Jaguar XJL",
+    categorySlug: "luxury-event-cars",
+    categoryLabel: "Luxury & Event Cars",
+    seatingDisplay: null,
+    maxPassengers: null,
+    isLuxury: true,
+    shortDescription:
+      "Flagship long-wheelbase luxury saloon offering grand rear-cabin poise for VIPs and bridal entries.",
+    fullDescription:
+      "With its extended flagship silhouette and unmistakable presence, the Jaguar XJL is tailored for high-profile wedding arrivals, VIP transportation, and milestone celebrations where extra rear-cabin poise matters.",
+    highlights: [
+      "Flagship long-wheelbase executive saloon profile",
+      "Generous rear-cabin space suited for formal wedding attire",
+      "Commanding arrival aesthetic for red-carpet & VIP events",
+      "Arranged on prior enquiry with custom quote",
+    ],
+    idealFor: [
+      "Grand Wedding Arrivals & Receptions",
+      "VIP Transportation",
+      "Special Occasions & Milestone Celebrations",
+    ],
+    suitableEvents: [
+      "Wedding Car Rentals",
+      "VIP Transportation",
+      "Engagements & Receptions",
+    ],
+    image: "/images/vehicles/jaguar-xjl.webp",
+    imageAlt: "Showroom profile visual of a Jaguar XJL flagship long-wheelbase saloon",
+    imageNote: "Showroom silhouette visual; real vehicle photography pending owner upload.",
+    ctaLabel: "Enquire Now",
+  },
+  {
+    slug: "mercedes-benz",
+    name: "Mercedes-Benz",
+    shortName: "Mercedes-Benz",
+    categorySlug: "luxury-event-cars",
+    categoryLabel: "Luxury & Event Cars",
+    seatingDisplay: null,
+    maxPassengers: null,
+    isLuxury: true,
+    shortDescription:
+      "Timeless prestige sedan trusted for corporate events, VIP movements, weddings, and celebrations.",
+    fullDescription:
+      "Synonymous with prestige hospitality, a Mercedes-Benz vehicle arranged through Omkar Travels brings timeless elegance to corporate summits, VIP airport or hotel movements, wedding entries, and milestone celebrations.",
+    highlights: [
+      "Timeless prestige presence for corporate & social events",
+      "Suited for VIP guest hosting and wedding ceremonies",
+      "Polished styling for pre-wedding shoots and formal galas",
+      "Enquire directly for vehicle availability and quotation",
+    ],
+    idealFor: [
+      "Corporate Events & VIP Transportation",
+      "Wedding Car Rentals & Receptions",
+      "Birthday & Anniversary Celebrations",
+    ],
+    suitableEvents: [
+      "Corporate Events",
+      "VIP Transportation",
+      "Wedding Car Rentals",
+    ],
+    image: "/images/vehicles/mercedes-benz.webp",
+    imageAlt: "Showroom profile visual of a Mercedes-Benz prestige luxury sedan",
+    imageNote: "Showroom silhouette visual; real vehicle photography pending owner upload.",
+    ctaLabel: "Enquire Now",
+  },
+  {
+    slug: "bentley",
+    name: "Bentley",
+    shortName: "Bentley",
+    categorySlug: "luxury-event-cars",
+    categoryLabel: "Luxury & Event Cars",
+    seatingDisplay: null,
+    maxPassengers: null,
+    isLuxury: true,
+    shortDescription:
+      "Ultra-luxury grand saloon reserved for signature weddings, royal entries, and landmark celebrations.",
+    fullDescription:
+      "For extraordinary milestones that call for unmistakable prestige, Omkar Travels accepts enquiries for Bentley luxury event arrangements—tailored for signature wedding entries, milestone anniversaries, and VIP occasions.",
+    highlights: [
+      "Ultra-luxury coachbuilt grand arrival presence",
+      "Curated for signature weddings and landmark celebrations",
+      "Iconic visual stature for editorial wedding photoshoots",
+      "Arranged exclusively via advance enquiry and custom quote",
+    ],
+    idealFor: [
+      "Signature Wedding Arrivals",
+      "Special Occasions & Milestone Anniversaries",
+      "Pre-Wedding Editorial Photoshoots",
+    ],
+    suitableEvents: [
+      "Wedding Car Rentals",
+      "Special Occasions",
+      "Pre-Wedding Photoshoots",
+    ],
+    image: "/images/vehicles/bentley.webp",
+    imageAlt: "Showroom profile visual of a Bentley ultra-luxury grand saloon",
+    imageNote: "Showroom silhouette visual; real vehicle photography pending owner upload.",
+    ctaLabel: "Enquire Now",
+  },
 ];
+
+export const LUXURY_VEHICLES = VEHICLES.filter((v) => v.isLuxury);
 
 export function getVehicleBySlug(slug: string): Vehicle | undefined {
   return VEHICLES.find((v) => v.slug === slug);

@@ -167,6 +167,13 @@ export function VehicleDetailModal({
                     <Phone className="h-4 w-4 text-brand-blue" aria-hidden="true" />
                     <span>Call Now</span>
                   </a>
+                  <Link
+                    href={`/book-now?${vehicle.isLuxury ? "mode=luxury&" : ""}vehicle=${vehicle.slug}`}
+                    onClick={onClose}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-gold bg-gold/15 px-4 py-2.5 text-sm font-semibold text-navy hover:bg-gold transition-colors"
+                  >
+                    <span>Request a Quote</span>
+                  </Link>
                   <a
                     href={buildVehicleWhatsAppUrl(vehicle.name)}
                     target="_blank"

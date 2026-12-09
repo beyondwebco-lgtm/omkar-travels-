@@ -93,8 +93,8 @@ export default function AboutPage() {
                 Ready to plan your next trip from Hyderabad?
               </h2>
               <p className="mt-1 text-sm text-pure-white/75">
-                Explore our 11 vehicle models across sedans, SUVs, Tempo
-                Travellers, and luxury buses.
+                Explore our 18 vehicle models across sedans, SUVs, Tempo
+                Travellers, luxury buses, and Luxury &amp; Event Cars.
               </p>
             </div>
             <Link

@@ -32,6 +32,7 @@ export const NAV_ITEMS = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
   { label: "Our Fleet", href: "/fleet" },
+  { label: "Luxury & Events", href: "/luxury-events" },
   { label: "Services", href: "/services" },
   { label: "Why Choose Us", href: "/#why-choose-us" },
   { label: "Contact", href: "/contact" },
@@ -47,3 +48,23 @@ export const TRIP_TYPES = [
 ] as const;
 
 export type TripType = (typeof TRIP_TYPES)[number];
+
+export const LUXURY_EVENT_TYPES = [
+  "Wedding Car Rentals",
+  "Engagements & Receptions",
+  "Corporate Events",
+  "VIP Transportation",
+  "Birthday & Anniversary Celebrations",
+  "Pre-Wedding Photoshoots",
+  "Special Occasions",
+] as const;
+
+export type LuxuryEventType = (typeof LUXURY_EVENT_TYPES)[number];
+
+export const LUXURY_DURATION_OPTIONS = [
+  "4 Hours",
+  "8 Hours",
+  "12 Hours / Full Day",
+  "Multi-Day Event",
+  "Custom Duration (Specify in Notes)",
+] as const;

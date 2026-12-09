@@ -64,7 +64,7 @@ export function Navbar() {
           {/* Desktop Single-Line Navigation */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center gap-1 xl:gap-2"
+            className="hidden lg:flex items-center gap-0.5 xl:gap-1"
           >
             {NAV_ITEMS.map((item) => {
               const isActive =
@@ -76,7 +76,7 @@ export function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`whitespace-nowrap px-3 xl:px-3.5 py-2 rounded-lg text-sm font-medium transition-colors duration-200 ${
+                  className={`whitespace-nowrap px-2.5 xl:px-3 py-2 rounded-lg text-[13px] xl:text-sm font-medium transition-colors duration-200 ${
                     isActive
                       ? "text-gold bg-white/10"
                       : "text-pure-white/85 hover:text-pure-white hover:bg-white/5"
@@ -89,18 +89,18 @@ export function Navbar() {
           </nav>
 
           {/* Desktop CTA & Phone */}
-          <div className="hidden lg:flex items-center gap-3 shrink-0">
+          <div className="hidden lg:flex items-center gap-2.5 xl:gap-3 shrink-0">
             <a
               href={BUSINESS_CONFIG.phoneHref}
-              className="whitespace-nowrap inline-flex items-center gap-1.5 text-sm font-medium text-pure-white/85 hover:text-gold transition-colors px-2 py-1.5"
+              className="whitespace-nowrap inline-flex items-center gap-1.5 text-[13px] xl:text-sm font-medium text-pure-white/85 hover:text-gold transition-colors px-2 py-1.5"
               aria-label={`Call ${BUSINESS_CONFIG.brandName} at ${BUSINESS_CONFIG.phoneDisplay}`}
             >
-              <Phone className="h-4 w-4 text-gold" aria-hidden="true" />
-              <span>{BUSINESS_CONFIG.phoneDisplay}</span>
+              <Phone className="h-4 w-4 text-gold shrink-0" aria-hidden="true" />
+              <span className="hidden xl:inline">{BUSINESS_CONFIG.phoneDisplay}</span>
             </a>
             <Link
               href="/book-now"
-              className="whitespace-nowrap inline-flex items-center gap-1.5 rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-navy shadow-sm transition-all duration-200 hover:bg-gold-soft hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
+              className="whitespace-nowrap inline-flex items-center gap-1.5 rounded-full bg-gold px-4 xl:px-5 py-2.5 text-[13px] xl:text-sm font-semibold text-navy shadow-sm transition-all duration-200 hover:bg-gold-soft hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
             >
               <span>Book Your Ride</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

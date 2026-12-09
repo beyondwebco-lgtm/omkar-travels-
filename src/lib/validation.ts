@@ -1,5 +1,17 @@
-import { BUSINESS_CONFIG, TRIP_TYPES, type TripType } from "@/config/business";
-import { VEHICLES } from "@/config/fleet";
+import {
+  BUSINESS_CONFIG,
+  LUXURY_DURATION_OPTIONS,
+  LUXURY_EVENT_TYPES,
+  TRIP_TYPES,
+  type LuxuryEventType,
+  type TripType,
+} from "@/config/business";
+import {
+  LUXURY_OTHER_VEHICLE_LABEL,
+  LUXURY_OTHER_VEHICLE_SLUG,
+  LUXURY_VEHICLES,
+  VEHICLES,
+} from "@/config/fleet";
 
 export interface BookingFormInput {
   customerName: string;
@@ -305,4 +317,191 @@ export function buildDestinationWhatsAppUrl(destinationName: string): string {
     `I would like to enquire about a vehicle booking for a trip to ${destinationName}. Please share vehicle options and quotation.`,
   ].join("\n");
   return `https://wa.me/${BUSINESS_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+}
+
+export interface LuxuryBookingFormInput {
+  customerName: string;
+  mobileNumber: string;
+  eventType: string;
+  eventDate: string;
+  eventLocation: string;
+  preferredVehicleSlug: string;
+  requiredDuration: string;
+  numberOfVehicles: string;
+  additionalRequirements?: string;
+}
+
+export function validateLuxuryBookingForm(input: LuxuryBookingFormInput): {
+  valid: boolean;
+  errors: ValidationErrors<keyof LuxuryBookingFormInput>;
+  sanitized: {
+    customerName: string;
+    mobileNumber: string;
+    eventType: LuxuryEventType;
+    eventDate: string;
+    eventLocation: string;
+    preferredVehicleName: string;
+    requiredDuration: string;
+    numberOfVehicles: number;
+    additionalRequirements: string;
+  } | null;
+} {
+  const errors: ValidationErrors<keyof LuxuryBookingFormInput> = {};
+
+  const customerName = sanitizeText(input.customerName);
+  const normalizedMobile = normalizeIndianMobile(input.mobileNumber);
+  const eventType = LUXURY_EVENT_TYPES.find((t) => t === input.eventType);
+  const eventDate = sanitizeText(input.eventDate);
+  const eventLocation = sanitizeText(input.eventLocation);
+  const requiredDuration = sanitizeText(input.requiredDuration);
+  const numVehicles = Number(input.numberOfVehicles);
+  const additionalRequirements = sanitizeText(input.additionalRequirements ?? "");
+
+  const matchedLuxuryVehicle =
+    input.preferredVehicleSlug === LUXURY_OTHER_VEHICLE_SLUG
+      ? { name: LUXURY_OTHER_VEHICLE_LABEL }
+      : LUXURY_VEHICLES.find((v) => v.slug === input.preferredVehicleSlug);
+
+  if (!customerName || customerName.length < 2 || customerName.length > 80) {
+    errors.customerName = "Please enter your name (2 to 80 characters).";
+  } else if (hasSuspiciousInput(customerName) || !VALID_NAME_REGEX.test(customerName)) {
+    errors.customerName =
+      "Name can only contain letters, spaces, and standard punctuation (. ' -).";
+  }
+
+  if (!isValidIndianMobile(normalizedMobile)) {
+    errors.mobileNumber =
+      "Please enter a valid 10-digit Indian mobile number (starting with 6–9).";
+  }
+
+  if (!eventType) {
+    errors.eventType = "Please select an event type.";
+  }
+
+  const today = getTodayLocalDateString();
+  if (!VALID_DATE_REGEX.test(eventDate)) {
+    errors.eventDate = "Please select a valid event date.";
+  } else if (eventDate < today) {
+    errors.eventDate = "Event date cannot be in the past.";
+  }
+
+  if (!eventLocation || eventLocation.length < 2 || eventLocation.length > 160) {
+    errors.eventLocation = "Please enter the event venue or location.";
+  } else if (hasSuspiciousInput(eventLocation)) {
+    errors.eventLocation = "Event location contains unsupported characters.";
+  }
+
+  if (!matchedLuxuryVehicle) {
+    errors.preferredVehicleSlug = "Please select a luxury vehicle option.";
+  }
+
+  const isKnownDuration = LUXURY_DURATION_OPTIONS.some(
+    (d) => d === requiredDuration
+  );
+  if (!requiredDuration || (!isKnownDuration && requiredDuration.length < 2)) {
+    errors.requiredDuration = "Please select the required duration.";
+  } else if (hasSuspiciousInput(requiredDuration)) {
+    errors.requiredDuration = "Duration contains unsupported characters.";
+  }
+
+  if (!Number.isInteger(numVehicles) || numVehicles < 1 || numVehicles > 20) {
+    errors.numberOfVehicles = "Number of vehicles must be between 1 and 20.";
+  }
+
+  if (additionalRequirements.length > 500) {
+    errors.additionalRequirements =
+      "Additional requirements must be 500 characters or fewer.";
+  } else if (
+    additionalRequirements &&
+    hasSuspiciousInput(additionalRequirements)
+  ) {
+    errors.additionalRequirements =
+      "Additional requirements contain unsupported characters.";
+  }
+
+  if (
+    Object.keys(errors).length > 0 ||
+    !eventType ||
+    !matchedLuxuryVehicle
+  ) {
+    return { valid: false, errors, sanitized: null };
+  }
+
+  return {
+    valid: true,
+    errors: {},
+    sanitized: {
+      customerName,
+      mobileNumber: `+91 ${normalizedMobile.slice(0, 5)} ${normalizedMobile.slice(5)}`,
+      eventType,
+      eventDate,
+      eventLocation,
+      preferredVehicleName: matchedLuxuryVehicle.name,
+      requiredDuration,
+      numberOfVehicles: numVehicles,
+      additionalRequirements: additionalRequirements || "None specified",
+    },
+  };
+}
+
+export function buildLuxuryBookingMessage(data: {
+  customerName: string;
+  mobileNumber: string;
+  eventType: LuxuryEventType;
+  eventDate: string;
+  eventLocation: string;
+  preferredVehicleName: string;
+  requiredDuration: string;
+  numberOfVehicles: number;
+  additionalRequirements: string;
+}): string {
+  return [
+    "Hello Omkar Travels,",
+    "",
+    "I would like to enquire about a Luxury & Event Vehicle booking.",
+    "",
+    `Name: ${data.customerName}`,
+    `Mobile Number: ${data.mobileNumber}`,
+    `Event Type: ${data.eventType}`,
+    `Event Date: ${data.eventDate}`,
+    `Event Location: ${data.eventLocation}`,
+    `Preferred Luxury Vehicle: ${data.preferredVehicleName}`,
+    `Required Duration: ${data.requiredDuration}`,
+    `Number of Vehicles: ${data.numberOfVehicles}`,
+    `Additional Requirements: ${data.additionalRequirements}`,
+    "",
+    "Please share availability and a customized quotation.",
+  ].join("\n");
+}
+
+export function buildLuxuryBookingWhatsAppUrl(data: {
+  customerName: string;
+  mobileNumber: string;
+  eventType: LuxuryEventType;
+  eventDate: string;
+  eventLocation: string;
+  preferredVehicleName: string;
+  requiredDuration: string;
+  numberOfVehicles: number;
+  additionalRequirements: string;
+}): string {
+  return `https://wa.me/${BUSINESS_CONFIG.whatsappNumber}?text=${encodeURIComponent(
+    buildLuxuryBookingMessage(data)
+  )}`;
+}
+
+export function buildLuxuryVehicleWhatsAppUrl(
+  vehicleName: string,
+  eventHint?: string
+): string {
+  const message = [
+    "Hello Omkar Travels,",
+    "",
+    `I would like to enquire about ${vehicleName} for a luxury/event booking${
+      eventHint ? ` (${eventHint})` : ""
+    }. Please share availability and quotation.`,
+  ].join("\n");
+  return `https://wa.me/${BUSINESS_CONFIG.whatsappNumber}?text=${encodeURIComponent(
+    message
+  )}`;
 }

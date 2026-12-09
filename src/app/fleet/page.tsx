@@ -32,7 +32,7 @@ export default function FleetPage() {
       <PageBanner
         kicker="Vehicle Catalogue"
         title="Our Fleet in Hyderabad"
-        description="Browse all 11 passenger vehicle configurations—from comfortable city sedans to 50-seater tourist coaches."
+        description="Browse all 18 passenger vehicle configurations—from comfortable city sedans, SUVs, Tempo Travellers, and buses to Luxury & Event Cars."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Our Fleet" }]}
       />
 

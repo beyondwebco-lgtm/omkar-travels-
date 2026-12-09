@@ -118,6 +118,19 @@ export default async function VehicleDetailPage({
                 {vehicle.fullDescription}
               </p>
 
+              {vehicle.suitableEvents && vehicle.suitableEvents.length > 0 && (
+                <div className="flex flex-wrap gap-2">
+                  {vehicle.suitableEvents.map((evt) => (
+                    <span
+                      key={evt}
+                      className="rounded-full border border-gold/35 bg-gold/10 px-3 py-1 text-xs font-medium text-gold-soft"
+                    >
+                      {evt}
+                    </span>
+                  ))}
+                </div>
+              )}
+
               <div className="rounded-2xl border border-white/15 bg-white/5 px-5 py-4 flex items-center justify-between gap-4">
                 <div>
                   <p className="text-xs uppercase tracking-wider text-pure-white/60">
@@ -128,7 +141,7 @@ export default async function VehicleDetailPage({
                   </p>
                 </div>
                 <Link
-                  href={`/book-now?vehicle=${vehicle.slug}`}
+                  href={`/book-now?${vehicle.isLuxury ? "mode=luxury&" : ""}vehicle=${vehicle.slug}`}
                   className="inline-flex items-center gap-1.5 rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-navy hover:bg-gold-soft transition-colors"
                 >
                   <span>Enquire via Form</span>
