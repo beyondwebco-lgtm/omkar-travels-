@@ -97,7 +97,7 @@ export function HeroSection() {
   return (
     <section
       aria-label="Omkar Travels Fleet Showcase"
-      className="relative min-h-[640px] h-[90vh] max-h-[920px] w-full overflow-hidden bg-navy text-pure-white flex items-center"
+      className="relative min-h-[min(92vh,880px)] w-full overflow-hidden bg-navy text-pure-white flex flex-col justify-center"
     >
       {/* Background Parallax & Cinematic Carousel */}
       <div
@@ -134,7 +134,7 @@ export function HeroSection() {
       </div>
 
       {/* Hero Editorial Foreground */}
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 pt-24 pb-24 sm:pb-28">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 lg:pt-36 pb-24 sm:pb-28">
         <div ref={textGroupRef} className="max-w-3xl space-y-5 sm:space-y-6">
           <div className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-navy/70 backdrop-blur-md px-4 py-1.5 text-xs font-medium tracking-wide text-gold">
             <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />

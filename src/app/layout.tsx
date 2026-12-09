@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Cormorant_Garamond, Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { BUSINESS_CONFIG } from "@/config/business";
 import { SITE_KEYWORDS, getLocalBusinessJsonLd } from "@/lib/seo";
@@ -19,6 +19,14 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   display: "swap",
   weight: ["500", "600", "700", "800"],
   variable: "--font-jakarta",
+});
+
+const cormorantGaramond = Cormorant_Garamond({
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-cormorant",
 });
 
 export const viewport: Viewport = {
@@ -85,7 +93,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${plusJakartaSans.variable} antialiased`}
+      className={`${inter.variable} ${plusJakartaSans.variable} ${cormorantGaramond.variable} antialiased`}
     >
       <body className="min-h-screen flex flex-col bg-off-white text-charcoal selection:bg-gold/30 selection:text-navy">
         <script

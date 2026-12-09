@@ -86,20 +86,42 @@ export default async function VehicleDetailPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
-      <section className="bg-navy text-pure-white pt-28 pb-12 sm:pt-32 sm:pb-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section
+        className={`pt-28 pb-12 sm:pt-32 sm:pb-16 text-pure-white ${
+          vehicle.isLuxury
+            ? "relative bg-[#030407] border-b border-[#D8B673]/25 overflow-hidden"
+            : "bg-navy"
+        }`}
+      >
+        {vehicle.isLuxury && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_50%_at_70%_10%,rgba(216,182,115,0.18),transparent_60%)]"
+          />
+        )}
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Link
-            href="/fleet"
+            href={vehicle.isLuxury ? "/luxury-events" : "/fleet"}
             className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gold hover:text-gold-soft transition-colors mb-6"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            <span>Back to All Vehicles</span>
+            <span>
+              {vehicle.isLuxury
+                ? "Back to Luxury & Events"
+                : "Back to All Vehicles"}
+            </span>
           </Link>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-6 space-y-5">
               <div className="flex flex-wrap items-center gap-2.5">
-                <span className="inline-flex items-center rounded-full bg-gold px-3.5 py-1 text-xs font-semibold text-navy">
+                <span
+                  className={`inline-flex items-center rounded-full px-3.5 py-1 text-xs font-semibold ${
+                    vehicle.isLuxury
+                      ? "border border-[#D8B673]/40 bg-[#D8B673]/15 text-[#EED29A] uppercase tracking-[0.18em]"
+                      : "bg-gold text-navy"
+                  }`}
+                >
                   {vehicle.categoryLabel}
                 </span>
                 {vehicle.seatingDisplay && (
@@ -110,7 +132,13 @@ export default async function VehicleDetailPage({
                 )}
               </div>
 
-              <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
+              <h1
+                className={`tracking-tight ${
+                  vehicle.isLuxury
+                    ? "font-luxury text-4xl sm:text-5xl lg:text-6xl font-semibold text-[#FAF6EE]"
+                    : "font-heading text-3xl sm:text-4xl lg:text-5xl font-bold"
+                }`}
+              >
                 {vehicle.name}
               </h1>
 
