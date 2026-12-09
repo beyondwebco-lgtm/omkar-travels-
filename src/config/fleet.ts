@@ -531,7 +531,7 @@ export const VEHICLES: Vehicle[] = [
     maxPassengers: null,
     isLuxury: true,
     shortDescription:
-      "Timeless prestige sedan trusted for corporate events, VIP movements, weddings, and celebrations.",
+      "Timeless prestige Mercedes-Benz trusted for corporate events, VIP movements, weddings, and celebrations.",
     fullDescription:
       "Synonymous with prestige hospitality, a Mercedes-Benz vehicle arranged through Omkar Travels brings timeless elegance to corporate summits, VIP airport or hotel movements, wedding entries, and milestone celebrations.",
     highlights: [
@@ -551,8 +551,8 @@ export const VEHICLES: Vehicle[] = [
       "Wedding Car Rentals",
     ],
     image: "/images/vehicles/mercedes-benz.webp",
-    imageAlt: "Showroom profile visual of a Mercedes-Benz prestige luxury sedan",
-    imageNote: "Showroom silhouette visual; real vehicle photography pending owner upload.",
+    luxuryImage: "/images/vehicles/mercedes-benz-luxury.webp",
+    imageAlt: "White Mercedes-Benz luxury vehicle in three-quarter front view",
     ctaLabel: "Enquire Now",
   },
   {
@@ -565,11 +565,11 @@ export const VEHICLES: Vehicle[] = [
     maxPassengers: null,
     isLuxury: true,
     shortDescription:
-      "Ultra-luxury grand saloon reserved for signature weddings, royal entries, and landmark celebrations.",
+      "Ultra-luxury Bentley reserved for signature weddings, grand entries, and landmark celebrations.",
     fullDescription:
       "For extraordinary milestones that call for unmistakable prestige, Omkar Travels accepts enquiries for Bentley luxury event arrangements—tailored for signature wedding entries, milestone anniversaries, and VIP occasions.",
     highlights: [
-      "Ultra-luxury coachbuilt grand arrival presence",
+      "Ultra-luxury grand arrival presence",
       "Curated for signature weddings and landmark celebrations",
       "Iconic visual stature for editorial wedding photoshoots",
       "Arranged exclusively via advance enquiry and custom quote",
@@ -585,8 +585,8 @@ export const VEHICLES: Vehicle[] = [
       "Pre-Wedding Photoshoots",
     ],
     image: "/images/vehicles/bentley.webp",
-    imageAlt: "Showroom profile visual of a Bentley ultra-luxury grand saloon",
-    imageNote: "Showroom silhouette visual; real vehicle photography pending owner upload.",
+    luxuryImage: "/images/vehicles/bentley-luxury.webp",
+    imageAlt: "Rose-champagne Bentley luxury vehicle in three-quarter front view",
     ctaLabel: "Enquire Now",
   },
 ];
