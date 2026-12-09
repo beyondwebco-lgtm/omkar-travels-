@@ -71,10 +71,21 @@ export function BookingProcessSection() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {STEPS.map((step, index) => (
               <Reveal key={step.number} delay={index * 0.1}>
-                <div className="relative rounded-3xl border border-white/10 bg-navy-elevated/80 p-6 sm:p-7 h-full">
-                  <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gold text-navy font-heading text-lg font-extrabold shadow-lg mb-6 relative z-10">
+                <div className="relative rounded-3xl border border-white/10 bg-navy-elevated/80 p-6 sm:p-7 h-full transition-all duration-300 hover:border-gold/40 hover:-translate-y-1 hover:shadow-2xl">
+                  <motion.div
+                    initial={{ scale: 0.8, opacity: 0 }}
+                    whileInView={{ scale: 1, opacity: 1 }}
+                    viewport={{ once: true, amount: 0.25 }}
+                    transition={{
+                      type: "spring",
+                      stiffness: 320,
+                      damping: 22,
+                      delay: index * 0.1,
+                    }}
+                    className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gold text-navy font-heading text-lg font-extrabold shadow-lg mb-6 relative z-10"
+                  >
                     {step.number}
-                  </div>
+                  </motion.div>
                   <h3 className="font-heading text-xl font-bold text-pure-white">
                     {step.title}
                   </h3>

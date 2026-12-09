@@ -1,7 +1,11 @@
 export const BUSINESS_CONFIG = {
   brandName: "Omkar Travels",
   legalEntity: "Omkar Travels",
-  founder: "Srikanth",
+  founder: "P. Sahadev Reddy",
+  founderDesignation: "Founder, Omkar Travels",
+  establishedYear: "2006",
+  establishedLabel: "Since 2006",
+  experienceHighlight: "20+ Years of Travel Experience",
   tagline: "Every Journey. Every Destination.",
   subTagline: "Travel Better with Omkar Travels.",
   phoneDisplay: "+91 98665 96584",
@@ -15,7 +19,7 @@ export const BUSINESS_CONFIG = {
   whatsappNumber: "919866596584",
   whatsappDisplay: "+91 98665 96584",
   locationShort: "Kompally, Hyderabad, Telangana",
-  commencementDate: "11 November 2026",
+  commencementDate: "9 November 2026",
   registrationAct: "Telangana Shops & Establishments Act, 1988",
   registrationNumber: "SEA/MED/ALO/QB/1432695/2026",
   address: {

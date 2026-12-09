@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { motion } from "motion/react";
 import { Phone, MessageCircle, CalendarCheck } from "lucide-react";
 import { BUSINESS_CONFIG } from "@/config/business";
 
@@ -12,26 +13,37 @@ export function FloatingContact() {
   return (
     <>
       {/* Desktop Floating Buttons */}
-      <div className="hidden md:flex fixed bottom-6 right-6 z-40 flex-col gap-3">
-        <a
+      <motion.div
+        initial={{ opacity: 0, y: 18, scale: 0.95 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ type: "spring", stiffness: 260, damping: 24, delay: 0.45 }}
+        className="hidden md:flex fixed bottom-6 right-6 z-40 flex-col gap-3"
+      >
+        <motion.a
           href={BUSINESS_CONFIG.phoneHref}
+          whileHover={{ y: -2, scale: 1.03 }}
+          whileTap={{ scale: 0.97 }}
+          transition={{ type: "spring", stiffness: 400, damping: 25 }}
           aria-label={`Call Omkar Travels at ${BUSINESS_CONFIG.phoneDisplay}`}
-          className="group flex items-center gap-2.5 rounded-full bg-navy/95 border border-white/15 px-4 py-3 text-sm font-semibold text-pure-white shadow-xl backdrop-blur-md transition-all duration-200 hover:bg-brand-blue hover:-translate-y-0.5"
+          className="group flex items-center gap-2.5 rounded-full bg-navy/95 border border-white/15 px-4 py-3 text-sm font-semibold text-pure-white shadow-xl backdrop-blur-md transition-colors duration-200 hover:bg-brand-blue"
         >
           <Phone className="h-4 w-4 text-gold" aria-hidden="true" />
           <span>Call Now</span>
-        </a>
-        <a
+        </motion.a>
+        <motion.a
           href={defaultWhatsAppHref}
           target="_blank"
           rel="noopener noreferrer"
+          whileHover={{ y: -2, scale: 1.03 }}
+          whileTap={{ scale: 0.97 }}
+          transition={{ type: "spring", stiffness: 400, damping: 25 }}
           aria-label="Message Omkar Travels on WhatsApp"
-          className="group flex items-center gap-2.5 rounded-full bg-gold px-4 py-3 text-sm font-semibold text-navy shadow-xl transition-all duration-200 hover:bg-gold-soft hover:-translate-y-0.5"
+          className="group flex items-center gap-2.5 rounded-full bg-gold px-4 py-3 text-sm font-semibold text-navy shadow-xl transition-colors duration-200 hover:bg-gold-soft"
         >
           <MessageCircle className="h-4 w-4 text-navy" aria-hidden="true" />
           <span>WhatsApp</span>
-        </a>
-      </div>
+        </motion.a>
+      </motion.div>
 
       {/* Mobile Fixed Bottom Action Bar */}
       <div

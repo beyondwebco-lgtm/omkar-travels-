@@ -39,7 +39,7 @@ export function AboutSection() {
                   </p>
                 </div>
                 <span className="text-xs font-semibold text-gold border border-gold/40 rounded-full px-3 py-1 shrink-0">
-                  Est. Nov 2026
+                  {BUSINESS_CONFIG.establishedLabel}
                 </span>
               </div>
             </div>
@@ -61,36 +61,49 @@ export function AboutSection() {
 
             <div className="space-y-4 text-base sm:text-lg leading-relaxed text-charcoal/85">
               <p>
-                Omkar Travels is a registered travel and passenger
-                transportation business based in Kompally, Hyderabad. Our fleet
-                includes sedans, spacious SUVs, Tempo Travellers and large
-                passenger buses, providing transportation options for individual
-                travellers, families and groups.
+                Established in {BUSINESS_CONFIG.establishedYear}, Omkar Travels
+                is a registered travel and passenger transportation business
+                based in Kompally, Hyderabad. Our fleet includes sedans,
+                spacious SUVs, luxury &amp; event cars, Tempo Travellers, and
+                large passenger buses for individual travellers, families, and
+                groups.
               </p>
               <p>
-                Founded by {BUSINESS_CONFIG.founder}, Omkar Travels aims to make
-                every journey comfortable, convenient and professionally
-                organized.
+                Founded by {BUSINESS_CONFIG.founder}, Omkar Travels brings two
+                decades of travel excellence with a vision to make every journey
+                comfortable, convenient, and professionally organized.
               </p>
               <p>
-                From everyday city transportation to larger group journeys, our
-                focus is on providing suitable vehicles for different travel
-                requirements.
+                Serving your travel needs since {BUSINESS_CONFIG.establishedYear}
+                , our focus remains on providing suitable vehicles for everyday
+                city rides, corporate travel, and large group journeys.
               </p>
             </div>
 
-            {/* Registration Badge */}
-            <div className="inline-flex items-center gap-3 rounded-2xl bg-pure-white border border-navy/10 px-4 py-3 shadow-sm">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-navy text-gold shrink-0">
-                <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+            {/* Experience & Registration Badges */}
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="inline-flex items-center gap-3 rounded-2xl bg-navy text-pure-white border border-navy/10 px-4 py-3 shadow-sm">
+                <span className="font-heading text-sm font-bold text-gold">
+                  {BUSINESS_CONFIG.establishedLabel}
+                </span>
+                <span className="h-4 w-px bg-white/20" aria-hidden="true" />
+                <span className="text-xs sm:text-sm font-semibold text-pure-white">
+                  {BUSINESS_CONFIG.experienceHighlight}
+                </span>
               </div>
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-brand-blue">
-                  Verified Registration
-                </p>
-                <p className="text-sm font-semibold text-navy">
-                  Registered under the {BUSINESS_CONFIG.registrationAct}
-                </p>
+
+              <div className="inline-flex items-center gap-3 rounded-2xl bg-pure-white border border-navy/10 px-4 py-3 shadow-sm">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-navy text-gold shrink-0">
+                  <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-brand-blue">
+                    Verified Registration
+                  </p>
+                  <p className="text-sm font-semibold text-navy">
+                    Registered under the {BUSINESS_CONFIG.registrationAct}
+                  </p>
+                </div>
               </div>
             </div>
 

@@ -26,12 +26,17 @@ function VehicleCard({
 
   return (
     <motion.article
-      layout
+      layout="position"
       initial={{ opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.96 }}
-      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-      className="group flex flex-col overflow-hidden rounded-3xl bg-pure-white border border-navy/10 shadow-[0_10px_30px_-14px_rgba(7,20,38,0.12)] hover:shadow-[0_24px_50px_-16px_rgba(7,20,38,0.2)] hover:-translate-y-1 transition-all duration-300 min-w-[290px] sm:min-w-0 snap-start"
+      whileHover={{ y: -4 }}
+      transition={{
+        layout: { type: "spring", stiffness: 300, damping: 28 },
+        duration: 0.4,
+        ease: [0.16, 1, 0.3, 1],
+      }}
+      className="group flex flex-col overflow-hidden rounded-3xl bg-pure-white border border-navy/10 shadow-[0_10px_30px_-14px_rgba(7,20,38,0.12)] hover:shadow-[0_24px_50px_-16px_rgba(7,20,38,0.2)] transition-shadow duration-300 min-w-[290px] sm:min-w-0 snap-start"
     >
       {/* Image Frame with Skeleton Placeholder & Hover Zoom */}
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-navy/5">
@@ -198,11 +203,19 @@ export function FleetSection({
                 onClick={() => setSelectedCategory(cat.id)}
                 className={`relative whitespace-nowrap rounded-full px-5 py-2.5 text-sm font-semibold transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
                   active
-                    ? "bg-navy text-pure-white shadow-md"
-                    : "bg-pure-white text-charcoal border border-navy/10 hover:border-navy/30 hover:bg-pure-white"
+                    ? "text-pure-white"
+                    : "bg-pure-white text-charcoal border border-navy/10 hover:border-navy/30"
                 }`}
               >
-                {cat.label}
+                {active && (
+                  <motion.span
+                    layoutId="fleet-filter-pill"
+                    aria-hidden="true"
+                    transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                    className="absolute inset-0 rounded-full bg-navy shadow-md"
+                  />
+                )}
+                <span className="relative z-10">{cat.label}</span>
               </button>
             );
           })}

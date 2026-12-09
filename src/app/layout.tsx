@@ -7,6 +7,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingContact } from "@/components/layout/FloatingContact";
 import { MotionProvider } from "@/components/motion/MotionProvider";
+import { ScrollProgressBar } from "@/components/motion/ScrollProgressBar";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -42,7 +43,7 @@ export const metadata: Metadata = {
     template: `%s | ${BUSINESS_CONFIG.brandName}`,
   },
   description:
-    "Omkar Travels offers car rentals, Toyota Innova Crysta, Tempo Travellers, SML Ultra Luxury Buses, and 40 & 50-seater coach buses in Kompally, Hyderabad, Telangana.",
+    "Established in 2006 by P. Sahadev Reddy, Omkar Travels brings 20+ years of travel experience offering car rentals, luxury event cars, Toyota Innova Crysta, Tempo Travellers, and luxury buses in Kompally, Hyderabad.",
   keywords: SITE_KEYWORDS,
   authors: [{ name: BUSINESS_CONFIG.founder }],
   creator: BUSINESS_CONFIG.brandName,
@@ -68,7 +69,7 @@ export const metadata: Metadata = {
     siteName: BUSINESS_CONFIG.brandName,
     title: `${BUSINESS_CONFIG.brandName} | Every Journey. Every Destination.`,
     description:
-      "Registered passenger transportation and vehicle rental service in Kompally, Hyderabad — Sedans, Innova Crysta, Tempo Travellers, and Luxury Buses.",
+      "Serving your travel needs since 2006. Registered passenger transportation and vehicle rental service in Kompally, Hyderabad — Sedans, Innova Crysta, Luxury Cars, Tempo Travellers, and Luxury Buses.",
     images: [
       {
         url: "/images/hero/hero-innova-crysta.webp",
@@ -103,6 +104,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
         <MotionProvider>
+          <ScrollProgressBar />
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />

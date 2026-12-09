@@ -46,15 +46,15 @@ const BENTO_HIGHLIGHTS = [
   {
     title: "Local Hyderabad-Based Business",
     description:
-      "Registered in Kompally, Hyderabad under the Telangana Shops & Establishments Act, 1988 for grounded local accountability.",
+      "Established in 2006 in Kompally, Hyderabad and registered under the Telangana Shops & Establishments Act, 1988 for grounded local accountability.",
     icon: MapPinned,
     span: "lg:col-span-1 bg-pure-white text-navy border-navy/10",
     accentDark: false,
   },
   {
-    title: "Personalized Travel Assistance",
+    title: "20+ Years of Travel Experience",
     description:
-      "Direct coordination with the Omkar Travels team to help pick the right seating configuration for your route and group.",
+      "Serving your travel needs since 2006 with direct coordination from the Omkar Travels team to match the right vehicle and seating configuration to your journey.",
     icon: Headset,
     span: "lg:col-span-3 bg-brand-blue text-pure-white border-white/10",
     accentDark: true,
@@ -80,8 +80,9 @@ export function WhyChooseSection() {
             Built Around Clarity & Comfort
           </h2>
           <p className="mt-3 text-base sm:text-lg text-muted">
-            Practical vehicle options and direct communication from a registered
-            Kompally passenger transportation provider.
+            Two decades of travel excellence and practical vehicle options from
+            a Kompally passenger transportation provider serving your travel
+            needs since 2006.
           </p>
         </Reveal>
 

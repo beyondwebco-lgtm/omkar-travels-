@@ -16,7 +16,7 @@ export const metadata: Metadata = buildPageMetadata({
   title:
     "Omkar Travels | Car Rentals, Innova Crysta, Tempo Traveller & Luxury Bus Rental in Kompally, Hyderabad",
   description:
-    "Book sedans, Toyota Innova Crysta (6+1 & 7+1), 12+1 & 16+1 Tempo Travellers, SML Ultra Luxury Buses, and 40 & 50-seater buses with Omkar Travels in Kompally, Hyderabad.",
+    "Serving your travel needs since 2006. Book sedans, Toyota Innova Crysta (6+1 & 7+1), luxury event cars, 12+1 & 16+1 Tempo Travellers, SML Ultra Luxury Buses, and 40 & 50-seater buses with Omkar Travels in Kompally, Hyderabad.",
   path: "/",
 });
 

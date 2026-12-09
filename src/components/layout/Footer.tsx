@@ -24,9 +24,10 @@ export function Footer() {
               </div>
             </div>
             <p className="text-sm leading-relaxed text-pure-white/75">
+              Serving your travel needs since {BUSINESS_CONFIG.establishedYear}.
               Registered passenger transportation and vehicle rental service
-              offering sedans, SUVs & MPVs, Tempo Travellers, and luxury buses
-              for individual, family, corporate, and group travel.
+              offering sedans, SUVs &amp; MPVs, luxury event cars, Tempo
+              Travellers, and luxury buses.
             </p>
             <div className="inline-flex items-start gap-2 rounded-xl bg-white/5 border border-white/10 px-3.5 py-2.5 text-xs text-pure-white/80">
               <ShieldCheck
@@ -35,10 +36,12 @@ export function Footer() {
               />
               <div>
                 <p className="font-medium text-pure-white">
+                  Established in {BUSINESS_CONFIG.establishedYear} ·{" "}
                   {BUSINESS_CONFIG.registrationAct}
                 </p>
                 <p className="text-pure-white/65 mt-0.5">
-                  Reg. No: {BUSINESS_CONFIG.registrationNumber}
+                  Official Registration: {BUSINESS_CONFIG.commencementDate} · Reg.
+                  No: {BUSINESS_CONFIG.registrationNumber}
                 </p>
               </div>
             </div>

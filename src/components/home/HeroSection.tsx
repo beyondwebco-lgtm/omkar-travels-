@@ -108,11 +108,14 @@ export function HeroSection() {
         <AnimatePresence mode="sync" initial={false}>
           <motion.div
             key={currentSlide.id}
-            initial={{ opacity: 0, scale: 1.04 }}
+            initial={{ opacity: 0, scale: 1.07 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 1.25, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute inset-0"
+            transition={{
+              opacity: { duration: 1.15, ease: [0.22, 1, 0.36, 1] },
+              scale: { duration: 7, ease: [0.25, 0.1, 0.25, 1] },
+            }}
+            className="absolute inset-0 will-change-transform"
           >
             <Image
               src={currentSlide.image}
@@ -177,17 +180,28 @@ export function HeroSection() {
 
         {/* Slide Controls & Indicators */}
         <div className="mt-10 sm:mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-5">
-          <div className="flex items-center gap-3">
-            <span className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">
+          <div className="flex items-center gap-3 min-h-[24px]">
+            <span className="text-xs font-semibold uppercase tracking-[0.18em] text-gold shrink-0">
               Featured Fleet
             </span>
-            <span className="h-1 w-1 rounded-full bg-white/40" />
-            <span className="text-sm font-medium text-pure-white">
-              {currentSlide.label}
-            </span>
-            <span className="hidden sm:inline text-xs text-pure-white/65">
-              — {currentSlide.category}
-            </span>
+            <span className="h-1 w-1 rounded-full bg-white/40 shrink-0" />
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentSlide.id}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+                className="flex items-center gap-2"
+              >
+                <span className="text-sm font-medium text-pure-white">
+                  {currentSlide.label}
+                </span>
+                <span className="hidden sm:inline text-xs text-pure-white/65">
+                  — {currentSlide.category}
+                </span>
+              </motion.div>
+            </AnimatePresence>
           </div>
 
           <div className="flex items-center gap-3">
@@ -212,8 +226,10 @@ export function HeroSection() {
               })}
             </div>
             <div className="flex items-center gap-1.5 ml-2">
-              <button
+              <motion.button
                 type="button"
+                whileHover={{ scale: 1.06 }}
+                whileTap={{ scale: 0.94 }}
                 aria-label="Previous fleet slide"
                 onClick={() =>
                   setActiveIndex(
@@ -223,9 +239,11 @@ export function HeroSection() {
                 className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-navy/60 text-pure-white hover:bg-white/15 transition-colors"
               >
                 <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-              </button>
-              <button
+              </motion.button>
+              <motion.button
                 type="button"
+                whileHover={{ scale: 1.06 }}
+                whileTap={{ scale: 0.94 }}
                 aria-label="Next fleet slide"
                 onClick={() =>
                   setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length)
@@ -233,7 +251,7 @@ export function HeroSection() {
                 className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-navy/60 text-pure-white hover:bg-white/15 transition-colors"
               >
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
-              </button>
+              </motion.button>
             </div>
           </div>
         </div>

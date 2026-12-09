@@ -76,13 +76,21 @@ export function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`whitespace-nowrap px-2.5 xl:px-3 py-2 rounded-lg text-[13px] xl:text-sm font-medium transition-colors duration-200 ${
+                  className={`relative whitespace-nowrap px-2.5 xl:px-3 py-2 rounded-lg text-[13px] xl:text-sm font-medium transition-colors duration-200 ${
                     isActive
-                      ? "text-gold bg-white/10"
+                      ? "text-gold"
                       : "text-pure-white/85 hover:text-pure-white hover:bg-white/5"
                   }`}
                 >
-                  {item.label}
+                  {isActive && (
+                    <motion.span
+                      layoutId="navbar-active-pill"
+                      aria-hidden="true"
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      className="absolute inset-0 rounded-lg bg-white/10"
+                    />
+                  )}
+                  <span className="relative z-10">{item.label}</span>
                 </Link>
               );
             })}
@@ -98,13 +106,19 @@ export function Navbar() {
               <Phone className="h-4 w-4 text-gold shrink-0" aria-hidden="true" />
               <span className="hidden xl:inline">{BUSINESS_CONFIG.phoneDisplay}</span>
             </a>
-            <Link
-              href="/book-now"
-              className="whitespace-nowrap inline-flex items-center gap-1.5 rounded-full bg-gold px-4 xl:px-5 py-2.5 text-[13px] xl:text-sm font-semibold text-navy shadow-sm transition-all duration-200 hover:bg-gold-soft hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
+            <motion.div
+              whileHover={{ y: -1.5, scale: 1.02 }}
+              whileTap={{ scale: 0.97 }}
+              transition={{ type: "spring", stiffness: 400, damping: 25 }}
             >
-              <span>Book Your Ride</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+              <Link
+                href="/book-now"
+                className="whitespace-nowrap inline-flex items-center gap-1.5 rounded-full bg-gold px-4 xl:px-5 py-2.5 text-[13px] xl:text-sm font-semibold text-navy shadow-sm transition-colors duration-200 hover:bg-gold-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
+              >
+                <span>Book Your Ride</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </motion.div>
           </div>
 
           {/* Mobile Menu Toggle */}

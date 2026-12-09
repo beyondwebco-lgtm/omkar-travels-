@@ -10,7 +10,7 @@ import { WhyChooseSection } from "@/components/home/WhyChooseSection";
 export const metadata: Metadata = buildPageMetadata({
   title: "About Omkar Travels | Kompally, Hyderabad",
   description:
-    "Learn about Omkar Travels, founded by Srikanth in Kompally, Hyderabad. Registered under the Telangana Shops & Establishments Act, 1988.",
+    "Learn about Omkar Travels, established in 2006 by P. Sahadev Reddy in Kompally, Hyderabad. Two decades of travel excellence, registered under the Telangana Shops & Establishments Act, 1988.",
   path: "/about",
   image: "/images/about/about-fleet.webp",
 });
@@ -31,9 +31,9 @@ export default function AboutPage() {
       />
 
       <PageBanner
-        kicker="About Us"
+        kicker="About Us · Since 2006"
         title="Your Journey, Our Commitment."
-        description="Omkar Travels is a registered passenger transportation and vehicle rental business based in Kompally, Hyderabad, Telangana."
+        description="Established in 2006 and serving your travel needs in Kompally, Hyderabad, Telangana — bringing two decades of travel excellence and registered passenger transportation."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "About Us" }]}
       />
 
@@ -51,15 +51,21 @@ export default function AboutPage() {
               <p className="mt-1 font-heading text-lg font-bold text-navy">
                 {BUSINESS_CONFIG.founder}
               </p>
+              <p className="mt-1 text-xs text-muted">
+                {BUSINESS_CONFIG.experienceHighlight}
+              </p>
             </div>
 
             <div className="rounded-2xl bg-off-white p-6 border border-navy/10">
               <Calendar className="h-6 w-6 text-brand-blue mb-3" aria-hidden="true" />
               <p className="text-xs font-semibold uppercase tracking-wider text-muted">
-                Date of Commencement
+                Established
               </p>
               <p className="mt-1 font-heading text-lg font-bold text-navy">
-                {BUSINESS_CONFIG.commencementDate}
+                Established in {BUSINESS_CONFIG.establishedYear} ({BUSINESS_CONFIG.establishedLabel})
+              </p>
+              <p className="mt-1 text-xs text-muted">
+                Official Registration Date: {BUSINESS_CONFIG.commencementDate}
               </p>
             </div>
 
