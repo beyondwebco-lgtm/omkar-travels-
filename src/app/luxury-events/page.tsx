@@ -32,11 +32,11 @@ export default function LuxuryEventsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(servicesJsonLd) }}
       />
 
-      {/* Obsidian & Champagne Atelier Page Header */}
-      <section className="relative bg-[#030407] text-pure-white pt-28 pb-14 sm:pt-34 sm:pb-16 overflow-hidden">
+      {/* Smoked Espresso & Champagne Architectural Header */}
+      <section className="relative bg-[#120E14] text-pure-white pt-28 pb-14 sm:pt-34 sm:pb-16 overflow-hidden">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_70%_10%,rgba(216,182,115,0.18),transparent_60%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_70%_10%,rgba(230,199,138,0.22),transparent_60%)]"
         />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <nav aria-label="Breadcrumb" className="mb-6">
@@ -79,7 +79,7 @@ export default function LuxuryEventsPage() {
       <section
         id="luxury-booking-form"
         aria-label="Luxury & Event Vehicle Booking Enquiry"
-        className="py-16 sm:py-22 bg-[#070A10] px-4 sm:px-6 lg:px-8 border-t border-[#D8B673]/20"
+        className="py-16 sm:py-22 bg-[#100C12] px-4 sm:px-6 lg:px-8 border-t border-[#D8B673]/25"
       >
         <div className="mx-auto max-w-7xl">
           <div className="mb-8 text-center max-w-2xl mx-auto">

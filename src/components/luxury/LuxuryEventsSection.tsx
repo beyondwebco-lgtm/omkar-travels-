@@ -254,20 +254,27 @@ export function LuxuryEventsSection({
     <section
       id="luxury-events"
       aria-labelledby="luxury-events-heading"
-      className="relative py-20 sm:py-28 bg-[#030407] text-pure-white overflow-hidden border-y border-[#D8B673]/25"
+      className="relative py-20 sm:py-28 bg-[#120E14] text-pure-white overflow-hidden border-y border-[#D8B673]/30"
     >
-      {/* Multi-Layered Atelier Lighting & Hairline Rules */}
+      {/* Bespoke Smoked Espresso & Champagne Architectural Showroom Background */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <Image
+          src="/images/luxury/luxury-showroom-bg.webp"
+          alt=""
+          fill
+          loading="lazy"
+          sizes="100vw"
+          className="object-cover object-center opacity-95"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#120E14]/65 via-transparent to-[#0E0B10]/85" />
+      </div>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_45%_at_50%_0%,rgba(216,182,115,0.16),transparent_65%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#EED29A]/65 to-transparent"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#EED29A]/60 to-transparent"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#EED29A]/40 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#EED29A]/45 to-transparent"
       />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
