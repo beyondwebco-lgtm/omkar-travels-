@@ -6,6 +6,12 @@ export const BUSINESS_CONFIG = {
   subTagline: "Travel Better with Omkar Travels.",
   phoneDisplay: "+91 98665 96584",
   phoneHref: "tel:+919866596584",
+  secondaryPhoneDisplay: "+91 95505 51342",
+  secondaryPhoneHref: "tel:+919550551342",
+  phones: [
+    { display: "+91 98665 96584", href: "tel:+919866596584" },
+    { display: "+91 95505 51342", href: "tel:+919550551342" },
+  ],
   whatsappNumber: "919866596584",
   whatsappDisplay: "+91 98665 96584",
   locationShort: "Kompally, Hyderabad, Telangana",

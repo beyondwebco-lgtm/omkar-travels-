@@ -172,13 +172,16 @@ export function Navbar() {
               })}
 
               <div className="mt-3 pt-4 border-t border-white/10 flex flex-col gap-2.5">
-                <a
-                  href={BUSINESS_CONFIG.phoneHref}
-                  className="flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm font-semibold text-pure-white"
-                >
-                  <Phone className="h-4 w-4 text-gold" aria-hidden="true" />
-                  <span>Call {BUSINESS_CONFIG.phoneDisplay}</span>
-                </a>
+                {BUSINESS_CONFIG.phones.map((phone) => (
+                  <a
+                    key={phone.href}
+                    href={phone.href}
+                    className="flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm font-semibold text-pure-white"
+                  >
+                    <Phone className="h-4 w-4 text-gold" aria-hidden="true" />
+                    <span>Call {phone.display}</span>
+                  </a>
+                ))}
                 <Link
                   href="/book-now"
                   onClick={() => setOpenPathname(null)}

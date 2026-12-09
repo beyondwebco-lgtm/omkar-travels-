@@ -98,15 +98,17 @@ export function Footer() {
               Contact & Office
             </h2>
             <ul className="space-y-3.5 text-sm text-pure-white/75">
-              <li>
-                <a
-                  href={BUSINESS_CONFIG.phoneHref}
-                  className="inline-flex items-center gap-2.5 hover:text-gold transition-colors"
-                >
-                  <Phone className="h-4 w-4 text-gold shrink-0" aria-hidden="true" />
-                  <span>{BUSINESS_CONFIG.phoneDisplay}</span>
-                </a>
-              </li>
+              {BUSINESS_CONFIG.phones.map((phone) => (
+                <li key={phone.href}>
+                  <a
+                    href={phone.href}
+                    className="inline-flex items-center gap-2.5 hover:text-gold transition-colors"
+                  >
+                    <Phone className="h-4 w-4 text-gold shrink-0" aria-hidden="true" />
+                    <span>{phone.display}</span>
+                  </a>
+                </li>
+              ))}
               <li>
                 <a
                   href={`https://wa.me/${BUSINESS_CONFIG.whatsappNumber}`}

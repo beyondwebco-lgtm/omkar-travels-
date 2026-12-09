@@ -78,6 +78,12 @@ export function getLocalBusinessJsonLd() {
       "Registered car rental, passenger transportation, Tempo Traveller, and luxury bus rental service in Kompally, Hyderabad, Telangana.",
     url: BUSINESS_CONFIG.siteUrl,
     telephone: BUSINESS_CONFIG.phoneDisplay,
+    contactPoint: BUSINESS_CONFIG.phones.map((phone) => ({
+      "@type": "ContactPoint",
+      telephone: phone.display,
+      contactType: "customer service",
+      areaServed: "IN",
+    })),
     founder: {
       "@type": "Person",
       name: BUSINESS_CONFIG.founder,

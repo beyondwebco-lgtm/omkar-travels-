@@ -71,14 +71,19 @@ export function ContactSection({ showHeading = true }: { showHeading?: boolean }
                   />
                   <div>
                     <p className="text-pure-white/60 text-xs uppercase tracking-wider">
-                      Phone & WhatsApp
+                      Phone &amp; WhatsApp
                     </p>
-                    <a
-                      href={BUSINESS_CONFIG.phoneHref}
-                      className="font-semibold text-pure-white hover:text-gold transition-colors"
-                    >
-                      {BUSINESS_CONFIG.phoneDisplay}
-                    </a>
+                    <div className="mt-1 flex flex-col gap-1">
+                      {BUSINESS_CONFIG.phones.map((phone) => (
+                        <a
+                          key={phone.href}
+                          href={phone.href}
+                          className="font-semibold text-pure-white hover:text-gold transition-colors"
+                        >
+                          {phone.display}
+                        </a>
+                      ))}
+                    </div>
                   </div>
                 </div>
 

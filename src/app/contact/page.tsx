@@ -7,7 +7,7 @@ import { FaqSection } from "@/components/home/FaqSection";
 export const metadata: Metadata = buildPageMetadata({
   title: "Contact Omkar Travels | Kompally, Hyderabad",
   description:
-    "Contact Omkar Travels in Kompally, Hyderabad. Call or WhatsApp +91 98665 96584, get directions to NCL Enclave D-Mart Backside, or send a booking enquiry.",
+    "Contact Omkar Travels in Kompally, Hyderabad. Call +91 98665 96584 or +91 95505 51342, WhatsApp +91 98665 96584, get directions to NCL Enclave D-Mart Backside, or send a booking enquiry.",
   path: "/contact",
   image: "/images/about/about-fleet.webp",
 });

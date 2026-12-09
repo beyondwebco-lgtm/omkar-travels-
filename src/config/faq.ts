@@ -9,7 +9,7 @@ export const FAQS: FaqItem[] = [
     id: "how-to-book",
     question: "How can I book a vehicle?",
     answer:
-      "You can submit your travel details through our Quick Booking form or Book Now page to generate a direct WhatsApp enquiry, or call +91 98665 96584 to speak directly with the Omkar Travels team.",
+      "You can submit your travel details through our Quick Booking form or Book Now page to generate a direct WhatsApp enquiry, or call +91 98665 96584 / +91 95505 51342 to speak directly with the Omkar Travels team.",
   },
   {
     id: "vehicle-types",
@@ -45,7 +45,7 @@ export const FAQS: FaqItem[] = [
     id: "contact-omkar",
     question: "How can I contact Omkar Travels?",
     answer:
-      "You can call or message us on WhatsApp at +91 98665 96584, or visit our registered office at NCL Enclave, D-Mart Backside, Kompally, Hyderabad – 500055.",
+      "You can call us at +91 98665 96584 or +91 95505 51342, message us on WhatsApp at +91 98665 96584, or visit our registered office at NCL Enclave, D-Mart Backside, Kompally, Hyderabad – 500055.",
   },
   {
     id: "location-omkar",
