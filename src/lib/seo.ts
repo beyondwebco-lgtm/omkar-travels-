@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { BUSINESS_CONFIG, LUXURY_EVENT_TYPES } from "@/config/business";
+import { AIRPORT_SERVICES } from "@/config/airport";
 import { SERVICES } from "@/config/services";
 import type { Vehicle } from "@/config/fleet";
 
@@ -22,6 +23,15 @@ export const SITE_KEYWORDS = [
   "BMW Audi Mercedes Bentley rental Hyderabad",
   "Jaguar XF XJL wedding car Hyderabad",
   "VIP corporate car rental Kompally",
+  "Hyderabad Airport Taxi Service",
+  "Rajiv Gandhi International Airport Pickup and Drop",
+  "Hyderabad Airport Car Rentals",
+  "Airport Taxi Kompally",
+  "Innova Airport Transfer Hyderabad",
+  "Luxury Airport Transfers Hyderabad",
+  "Tempo Traveller Airport Pickup Hyderabad",
+  "Corporate Airport Transportation Hyderabad",
+  "Shamshabad Airport Cab Service",
 ];
 
 export function buildPageMetadata({
@@ -197,5 +207,53 @@ export function getBreadcrumbJsonLd(
       name: item.name,
       item: `${BUSINESS_CONFIG.siteUrl}${item.path === "/" ? "" : item.path}`,
     })),
+  };
+}
+
+export function getAirportServicesJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "Hyderabad Airport Pickup & Drop Services — RGIA Shamshabad",
+    description:
+      "Airport pickup, airport drop, luxury transfers, corporate travel, and group airport transportation for Rajiv Gandhi International Airport (RGIA), Shamshabad, Hyderabad.",
+    serviceType: "Airport Transportation Service",
+    provider: {
+      "@type": "LocalBusiness",
+      name: BUSINESS_CONFIG.brandName,
+      telephone: BUSINESS_CONFIG.phoneDisplay,
+      foundingDate: BUSINESS_CONFIG.establishedYear,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress:
+          "H.No. 8-66/P, Plot No. 125/P, NCL Enclave, Ground Floor, D-Mart Backside, Kompally",
+        addressLocality: "Hyderabad",
+        addressRegion: "Telangana",
+        postalCode: "500055",
+        addressCountry: "IN",
+      },
+    },
+    areaServed: [
+      {
+        "@type": "City",
+        name: "Hyderabad",
+      },
+      {
+        "@type": "Airport",
+        name: "Rajiv Gandhi International Airport (RGIA), Shamshabad",
+      },
+    ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Omkar Travels Airport Transfer Services",
+      itemListElement: AIRPORT_SERVICES.map((service) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: service.title,
+          description: service.description,
+        },
+      })),
+    },
   };
 }

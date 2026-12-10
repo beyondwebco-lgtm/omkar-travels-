@@ -224,7 +224,7 @@ export function ContactForm() {
             <p className="text-sm font-semibold text-gold">
               Message Ready for WhatsApp
             </p>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={handleCopy}
@@ -240,7 +240,18 @@ export function ContactForm() {
                 className="inline-flex items-center gap-1.5 rounded-full bg-gold px-4 py-1.5 text-xs font-semibold text-navy hover:bg-gold-soft"
               >
                 <MessageCircle className="h-3.5 w-3.5" />
-                <span>Open WhatsApp</span>
+                <span>WhatsApp ({BUSINESS_CONFIG.whatsappDisplay})</span>
+              </a>
+              <a
+                href={`https://wa.me/${BUSINESS_CONFIG.secondaryWhatsappNumber}?text=${encodeURIComponent(
+                  previewText
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-white/10 px-4 py-1.5 text-xs font-semibold text-pure-white hover:bg-white/20"
+              >
+                <MessageCircle className="h-3.5 w-3.5 text-gold" />
+                <span>WhatsApp ({BUSINESS_CONFIG.secondaryWhatsappDisplay})</span>
               </a>
             </div>
           </div>

@@ -94,6 +94,15 @@ export function ServicesSection({ showHeader = true }: { showHeader?: boolean })
                     <p className="mt-4 pt-3 border-t border-navy/10 text-xs font-medium text-brand-blue">
                       Suggested: {service.recommendedVehicle}
                     </p>
+                    {service.id === "airport-transfers" && (
+                      <Link
+                        href="/airport-transfers"
+                        className="mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold text-navy hover:text-brand-blue transition-colors"
+                      >
+                        <span>Explore Airport Transfers</span>
+                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </Link>
+                    )}
                   </div>
                 </article>
               </Reveal>

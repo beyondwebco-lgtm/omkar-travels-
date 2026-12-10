@@ -65,6 +65,14 @@ export function Footer() {
               ))}
               <li>
                 <Link
+                  href="/airport-transfers"
+                  className="text-pure-white/75 hover:text-gold transition-colors"
+                >
+                  Airport Transfers
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/book-now"
                   className="text-pure-white/75 hover:text-gold transition-colors"
                 >
@@ -112,20 +120,22 @@ export function Footer() {
                   </a>
                 </li>
               ))}
-              <li>
-                <a
-                  href={`https://wa.me/${BUSINESS_CONFIG.whatsappNumber}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 hover:text-gold transition-colors"
-                >
-                  <MessageCircle
-                    className="h-4 w-4 text-gold shrink-0"
-                    aria-hidden="true"
-                  />
-                  <span>WhatsApp: {BUSINESS_CONFIG.whatsappDisplay}</span>
-                </a>
-              </li>
+              {BUSINESS_CONFIG.whatsappContacts.map((wa) => (
+                <li key={wa.number}>
+                  <a
+                    href={`https://wa.me/${wa.number}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2.5 hover:text-gold transition-colors"
+                  >
+                    <MessageCircle
+                      className="h-4 w-4 text-gold shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>WhatsApp: {wa.display}</span>
+                  </a>
+                </li>
+              ))}
               <li className="flex items-start gap-2.5">
                 <MapPin
                   className="h-4 w-4 text-gold shrink-0 mt-1"

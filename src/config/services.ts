@@ -43,8 +43,8 @@ export const SERVICES: ServiceItem[] = [
     description:
       "Pickup and drop-off transportation for airport journeys.",
     recommendedVehicle: "Toyota Etios Sedan / Innova Crysta",
-    image: "/images/vehicles/toyota-etios.webp",
-    imageAlt: "Toyota Etios Sedan ready for airport pickup and drop-off",
+    image: "/images/airport/airport-pickup.webp",
+    imageAlt: "Toyota Innova Crysta with travel luggage outside a modern Hyderabad airport terminal",
     iconName: "Plane",
   },
   {

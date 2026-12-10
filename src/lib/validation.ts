@@ -7,6 +7,10 @@ import {
   type TripType,
 } from "@/config/business";
 import {
+  AIRPORT_TRANSFER_TYPES,
+  type AirportTransferType,
+} from "@/config/airport";
+import {
   LUXURY_OTHER_VEHICLE_LABEL,
   LUXURY_OTHER_VEHICLE_SLUG,
   LUXURY_VEHICLES,
@@ -503,5 +507,247 @@ export function buildLuxuryVehicleWhatsAppUrl(
   ].join("\n");
   return `https://wa.me/${BUSINESS_CONFIG.whatsappNumber}?text=${encodeURIComponent(
     message
+  )}`;
+}
+
+export interface AirportTransferFormInput {
+  customerName: string;
+  mobileNumber: string;
+  transferType: string;
+  pickupLocation: string;
+  dropLocation: string;
+  travelDate: string;
+  pickupTime: string;
+  flightNumber?: string;
+  flightTiming?: string;
+  passengers: string;
+  luggageCount: string;
+  preferredVehicleSlug: string;
+  returnDate?: string;
+  returnTime?: string;
+  additionalRequirements?: string;
+}
+
+export function validateAirportTransferForm(input: AirportTransferFormInput): {
+  valid: boolean;
+  errors: ValidationErrors<keyof AirportTransferFormInput>;
+  sanitized: {
+    customerName: string;
+    mobileNumber: string;
+    transferType: AirportTransferType;
+    pickupLocation: string;
+    dropLocation: string;
+    travelDate: string;
+    pickupTime: string;
+    flightNumber: string;
+    flightTiming: string;
+    passengers: number;
+    luggageCount: number;
+    preferredVehicleName: string;
+    returnDate: string;
+    returnTime: string;
+    additionalRequirements: string;
+  } | null;
+} {
+  const errors: ValidationErrors<keyof AirportTransferFormInput> = {};
+
+  const customerName = sanitizeText(input.customerName);
+  const normalizedMobile = normalizeIndianMobile(input.mobileNumber);
+  const transferType = AIRPORT_TRANSFER_TYPES.find(
+    (t) => t === input.transferType
+  );
+  const pickupLocation = sanitizeText(input.pickupLocation);
+  const dropLocation = sanitizeText(input.dropLocation);
+  const travelDate = sanitizeText(input.travelDate);
+  const pickupTime = sanitizeText(input.pickupTime);
+  const flightNumber = sanitizeText(input.flightNumber ?? "");
+  const flightTiming = sanitizeText(input.flightTiming ?? "");
+  const passengerNum = Number(input.passengers);
+  const luggageNum = Number(input.luggageCount);
+  const returnDate = sanitizeText(input.returnDate ?? "");
+  const returnTime = sanitizeText(input.returnTime ?? "");
+  const additionalRequirements = sanitizeText(input.additionalRequirements ?? "");
+
+  const vehicle = VEHICLES.find((v) => v.slug === input.preferredVehicleSlug);
+
+  if (!customerName || customerName.length < 2 || customerName.length > 80) {
+    errors.customerName = "Please enter your name (2 to 80 characters).";
+  } else if (hasSuspiciousInput(customerName) || !VALID_NAME_REGEX.test(customerName)) {
+    errors.customerName =
+      "Name can only contain letters, spaces, and standard punctuation (. ' -).";
+  }
+
+  if (!isValidIndianMobile(normalizedMobile)) {
+    errors.mobileNumber =
+      "Please enter a valid 10-digit Indian mobile number (starting with 6–9).";
+  }
+
+  if (!transferType) {
+    errors.transferType = "Please select an airport transfer type.";
+  }
+
+  if (!pickupLocation || pickupLocation.length < 2 || pickupLocation.length > 180) {
+    errors.pickupLocation = "Please enter your pickup location (at least 2 characters).";
+  } else if (hasSuspiciousInput(pickupLocation)) {
+    errors.pickupLocation = "Pickup location contains unsupported characters.";
+  }
+
+  if (!dropLocation || dropLocation.length < 2 || dropLocation.length > 180) {
+    errors.dropLocation = "Please enter your drop location (at least 2 characters).";
+  } else if (hasSuspiciousInput(dropLocation)) {
+    errors.dropLocation = "Drop location contains unsupported characters.";
+  }
+
+  const today = getTodayLocalDateString();
+  if (!VALID_DATE_REGEX.test(travelDate)) {
+    errors.travelDate = "Please select a valid travel date.";
+  } else if (travelDate < today) {
+    errors.travelDate = "Travel date cannot be in the past.";
+  }
+
+  if (!VALID_TIME_REGEX.test(pickupTime)) {
+    errors.pickupTime = "Please select a valid pickup time.";
+  }
+
+  if (flightNumber && (flightNumber.length > 30 || hasSuspiciousInput(flightNumber))) {
+    errors.flightNumber = "Please enter a valid flight number (up to 30 characters).";
+  }
+
+  if (flightTiming && !VALID_TIME_REGEX.test(flightTiming)) {
+    errors.flightTiming = "Please select a valid flight arrival or departure time.";
+  }
+
+  if (!vehicle) {
+    errors.preferredVehicleSlug = "Please select a vehicle from our fleet.";
+  }
+
+  if (!Number.isInteger(passengerNum) || passengerNum < 1 || passengerNum > 60) {
+    errors.passengers = "Passengers must be a positive whole number between 1 and 60.";
+  } else if (vehicle?.maxPassengers && passengerNum > vehicle.maxPassengers) {
+    errors.passengers = `${vehicle.name} accommodates up to ${vehicle.maxPassengers} passengers. Please select a larger vehicle.`;
+  }
+
+  if (!Number.isInteger(luggageNum) || luggageNum < 0 || luggageNum > 100) {
+    errors.luggageCount = "Luggage count must be a whole number (0 or more).";
+  }
+
+  if (transferType === "Round Trip") {
+    if (!VALID_DATE_REGEX.test(returnDate)) {
+      errors.returnDate = "Please select a return date for your round trip.";
+    } else if (VALID_DATE_REGEX.test(travelDate) && returnDate < travelDate) {
+      errors.returnDate = "Return date cannot precede the travel date.";
+    }
+
+    if (!VALID_TIME_REGEX.test(returnTime)) {
+      errors.returnTime = "Please select a return time for your round trip.";
+    }
+  }
+
+  if (additionalRequirements.length > 500) {
+    errors.additionalRequirements =
+      "Additional requirements must be 500 characters or fewer.";
+  } else if (
+    additionalRequirements &&
+    hasSuspiciousInput(additionalRequirements)
+  ) {
+    errors.additionalRequirements =
+      "Additional requirements contain unsupported characters.";
+  }
+
+  if (Object.keys(errors).length > 0 || !transferType || !vehicle) {
+    return { valid: false, errors, sanitized: null };
+  }
+
+  return {
+    valid: true,
+    errors: {},
+    sanitized: {
+      customerName,
+      mobileNumber: `+91 ${normalizedMobile.slice(0, 5)} ${normalizedMobile.slice(5)}`,
+      transferType,
+      pickupLocation,
+      dropLocation,
+      travelDate,
+      pickupTime,
+      flightNumber: flightNumber || "Not provided",
+      flightTiming: flightTiming || "Not specified",
+      passengers: passengerNum,
+      luggageCount: luggageNum,
+      preferredVehicleName: vehicle.name,
+      returnDate: returnDate || "",
+      returnTime: returnTime || "",
+      additionalRequirements: additionalRequirements || "None specified",
+    },
+  };
+}
+
+export function buildAirportTransferMessage(data: {
+  customerName: string;
+  mobileNumber: string;
+  transferType: AirportTransferType;
+  pickupLocation: string;
+  dropLocation: string;
+  travelDate: string;
+  pickupTime: string;
+  flightNumber: string;
+  flightTiming: string;
+  passengers: number;
+  luggageCount: number;
+  preferredVehicleName: string;
+  returnDate: string;
+  returnTime: string;
+  additionalRequirements: string;
+}): string {
+  const lines = [
+    "Hello Omkar Travels,",
+    "",
+    "I would like to book an airport transfer.",
+    "",
+    `Name: ${data.customerName}`,
+    `Mobile Number: ${data.mobileNumber}`,
+    `Transfer Type: ${data.transferType}`,
+    `Pickup Location: ${data.pickupLocation}`,
+    `Drop Location: ${data.dropLocation}`,
+    `Travel Date: ${data.travelDate}`,
+    `Pickup Time: ${data.pickupTime}`,
+    `Flight Number: ${data.flightNumber}`,
+    `Flight Timing: ${data.flightTiming}`,
+    `Passengers: ${data.passengers}`,
+    `Luggage: ${data.luggageCount}`,
+    `Preferred Vehicle: ${data.preferredVehicleName}`,
+  ];
+
+  if (data.transferType === "Round Trip" && data.returnDate) {
+    lines.push(
+      `Return Date & Time: ${data.returnDate}${data.returnTime ? ` at ${data.returnTime}` : ""}`
+    );
+  }
+
+  lines.push(`Additional Requirements: ${data.additionalRequirements}`);
+  lines.push("");
+  lines.push("Please confirm availability and pricing.");
+
+  return lines.join("\n");
+}
+
+export function buildAirportTransferWhatsAppUrl(data: {
+  customerName: string;
+  mobileNumber: string;
+  transferType: AirportTransferType;
+  pickupLocation: string;
+  dropLocation: string;
+  travelDate: string;
+  pickupTime: string;
+  flightNumber: string;
+  flightTiming: string;
+  passengers: number;
+  luggageCount: number;
+  preferredVehicleName: string;
+  returnDate: string;
+  returnTime: string;
+  additionalRequirements: string;
+}): string {
+  return `https://wa.me/${BUSINESS_CONFIG.whatsappNumber}?text=${encodeURIComponent(
+    buildAirportTransferMessage(data)
   )}`;
 }

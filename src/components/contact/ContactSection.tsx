@@ -9,6 +9,9 @@ export function ContactSection({ showHeading = true }: { showHeading?: boolean }
   const defaultWhatsApp = `https://wa.me/${BUSINESS_CONFIG.whatsappNumber}?text=${encodeURIComponent(
     "Hello Omkar Travels, I would like to enquire about a vehicle booking."
   )}`;
+  const secondaryWhatsApp = `https://wa.me/${BUSINESS_CONFIG.secondaryWhatsappNumber}?text=${encodeURIComponent(
+    "Hello Omkar Travels, I would like to enquire about a vehicle booking."
+  )}`;
 
   return (
     <section
@@ -121,6 +124,15 @@ export function ContactSection({ showHeading = true }: { showHeading?: boolean }
                   <span>WhatsApp Enquiry</span>
                 </a>
               </div>
+              <a
+                href={secondaryWhatsApp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-gold/35 bg-white/5 px-4 py-2.5 text-xs sm:text-sm font-semibold text-pure-white hover:bg-white/15 transition-colors"
+              >
+                <MessageCircle className="h-4 w-4 text-gold" aria-hidden="true" />
+                <span>WhatsApp ({BUSINESS_CONFIG.secondaryWhatsappDisplay})</span>
+              </a>
             </div>
 
             {/* Google Maps Search Based on Registered Address */}

@@ -18,6 +18,12 @@ export const BUSINESS_CONFIG = {
   ],
   whatsappNumber: "919866596584",
   whatsappDisplay: "+91 98665 96584",
+  secondaryWhatsappNumber: "919550551342",
+  secondaryWhatsappDisplay: "+91 95505 51342",
+  whatsappContacts: [
+    { number: "919866596584", display: "+91 98665 96584" },
+    { number: "919550551342", display: "+91 95505 51342" },
+  ],
   locationShort: "Kompally, Hyderabad, Telangana",
   commencementDate: "9 November 2026",
   registrationAct: "Telangana Shops & Establishments Act, 1988",

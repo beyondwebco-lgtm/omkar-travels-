@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { Menu, Phone, X, ArrowUpRight } from "lucide-react";
+import { Menu, Phone, X, ArrowUpRight, ChevronDown, Plane } from "lucide-react";
 import { BUSINESS_CONFIG, NAV_ITEMS } from "@/config/business";
 
 export function Navbar() {
@@ -12,6 +12,7 @@ export function Navbar() {
   const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [openPathname, setOpenPathname] = useState<string | null>(null);
+  const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
   const mobileOpen = openPathname === pathname;
 
   useEffect(() => {
@@ -67,10 +68,99 @@ export function Navbar() {
             className="hidden lg:flex items-center gap-0.5 xl:gap-1"
           >
             {NAV_ITEMS.map((item) => {
+              const isServices = item.href === "/services";
               const isActive =
                 item.href === "/"
                   ? pathname === "/"
-                  : !item.href.startsWith("/#") && pathname.startsWith(item.href);
+                  : isServices
+                    ? pathname.startsWith("/services") ||
+                      pathname.startsWith("/airport-transfers")
+                    : !item.href.startsWith("/#") &&
+                      pathname.startsWith(item.href);
+
+              if (isServices) {
+                return (
+                  <div
+                    key={item.href}
+                    className="relative"
+                    onMouseEnter={() => setServicesDropdownOpen(true)}
+                    onMouseLeave={() => setServicesDropdownOpen(false)}
+                  >
+                    <div className="flex items-center">
+                      <Link
+                        href={item.href}
+                        onClick={() => setServicesDropdownOpen(false)}
+                        className={`relative whitespace-nowrap inline-flex items-center gap-1 px-2.5 xl:px-3 py-2 rounded-lg text-[13px] xl:text-sm font-medium transition-colors duration-200 ${
+                          isActive
+                            ? "text-gold"
+                            : "text-pure-white/85 hover:text-pure-white hover:bg-white/5"
+                        }`}
+                      >
+                        {isActive && (
+                          <motion.span
+                            layoutId="navbar-active-pill"
+                            aria-hidden="true"
+                            transition={{
+                              type: "spring",
+                              stiffness: 380,
+                              damping: 32,
+                            }}
+                            className="absolute inset-0 rounded-lg bg-white/10"
+                          />
+                        )}
+                        <span className="relative z-10">{item.label}</span>
+                        <ChevronDown
+                          className={`relative z-10 h-3.5 w-3.5 transition-transform duration-200 ${
+                            servicesDropdownOpen ? "rotate-180" : ""
+                          }`}
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    </div>
+
+                    <AnimatePresence>
+                      {servicesDropdownOpen && (
+                        <motion.div
+                          initial={{ opacity: 0, y: 6, scale: 0.98 }}
+                          animate={{ opacity: 1, y: 0, scale: 1 }}
+                          exit={{ opacity: 0, y: 4, scale: 0.98 }}
+                          transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                          className="absolute left-0 top-full pt-2 w-60 z-50"
+                        >
+                          <div className="rounded-2xl border border-white/15 bg-navy/98 backdrop-blur-xl shadow-2xl p-2 space-y-1">
+                            <Link
+                              href="/services"
+                              onClick={() => setServicesDropdownOpen(false)}
+                              className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
+                                pathname === "/services"
+                                  ? "bg-white/10 text-gold"
+                                  : "text-pure-white/90 hover:bg-white/10 hover:text-pure-white"
+                              }`}
+                            >
+                              <span>All Travel Services</span>
+                            </Link>
+                            <Link
+                              href="/airport-transfers"
+                              onClick={() => setServicesDropdownOpen(false)}
+                              className={`flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
+                                pathname.startsWith("/airport-transfers")
+                                  ? "bg-white/10 text-gold"
+                                  : "text-pure-white/90 hover:bg-white/10 hover:text-pure-white"
+                              }`}
+                            >
+                              <Plane
+                                className="h-4 w-4 text-gold shrink-0"
+                                aria-hidden="true"
+                              />
+                              <span>Airport Transfers (RGIA)</span>
+                            </Link>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              }
 
               return (
                 <Link
@@ -181,6 +271,23 @@ export function Navbar() {
                     >
                       <span>{item.label}</span>
                     </Link>
+                    {item.href === "/services" && (
+                      <Link
+                        href="/airport-transfers"
+                        onClick={() => setOpenPathname(null)}
+                        className={`mt-1 ml-4 flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors ${
+                          pathname.startsWith("/airport-transfers")
+                            ? "bg-gold/15 text-gold"
+                            : "text-pure-white/80 hover:bg-white/5 hover:text-pure-white"
+                        }`}
+                      >
+                        <Plane
+                          className="h-4 w-4 text-gold shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span>Airport Transfers</span>
+                      </Link>
+                    )}
                   </motion.div>
                 );
               })}

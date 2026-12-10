@@ -4,6 +4,7 @@ import { QuickBookingForm } from "@/components/booking/QuickBookingForm";
 import { FleetSection } from "@/components/fleet/FleetSection";
 import { LuxuryEventsSection } from "@/components/luxury/LuxuryEventsSection";
 import { ServicesSection } from "@/components/home/ServicesSection";
+import { HomeAirportSection } from "@/components/airport/HomeAirportSection";
 import { AboutSection } from "@/components/home/AboutSection";
 import { WhyChooseSection } from "@/components/home/WhyChooseSection";
 import { BookingProcessSection } from "@/components/home/BookingProcessSection";
@@ -48,6 +49,7 @@ export default function HomePage() {
       <FleetSection />
       <LuxuryEventsSection />
       <ServicesSection />
+      <HomeAirportSection />
       <AboutSection />
       <WhyChooseSection />
       <BookingProcessSection />
