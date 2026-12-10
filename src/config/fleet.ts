@@ -382,6 +382,7 @@ export const VEHICLES: Vehicle[] = [
       "VIP Transportation",
     ],
     image: "/images/vehicles/toyota-fortuner.webp",
+    luxuryImage: "/images/vehicles/toyota-fortuner-luxury.webp",
     imageAlt: "Pearl white Toyota Fortuner SUV with urban skyline in the background",
     ctaLabel: "Enquire Now",
   },

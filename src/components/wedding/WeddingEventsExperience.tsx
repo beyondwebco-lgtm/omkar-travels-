@@ -259,7 +259,7 @@ export function WeddingEventsExperience() {
       <section
         id="wedding-collection"
         aria-labelledby="wedding-collection-heading"
-        className="py-16 sm:py-24 bg-[#0B0C10] text-[#FAF6EE]"
+        className="py-16 sm:py-24 bg-[#050507] text-[#FAF6EE]"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 pb-8 border-b border-[#D8B673]/20">
@@ -298,9 +298,9 @@ export function WeddingEventsExperience() {
                   duration: 0.5,
                   delay: Math.min(index * 0.05, 0.3),
                 }}
-                className="group relative flex flex-col overflow-hidden rounded-[1.75rem] border border-[#D8B673]/25 bg-gradient-to-b from-[#12131B] to-[#08090D] hover:border-[#EED29A]/60 shadow-[0_24px_65px_-20px_rgba(0,0,0,0.9)] hover:-translate-y-1 transition-all duration-300"
+                className="group relative flex flex-col overflow-hidden rounded-[1.75rem] border border-[#D8B673]/25 bg-gradient-to-b from-[#09090D] to-[#050507] hover:border-[#EED29A]/60 shadow-[0_24px_65px_-20px_rgba(0,0,0,0.9)] hover:-translate-y-1 transition-all duration-300"
               >
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#050608]">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#050507]">
                   <Image
                     src={vehicle.luxuryImage ?? vehicle.image}
                     alt={vehicle.imageAlt}
@@ -309,7 +309,7 @@ export function WeddingEventsExperience() {
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#12131B] via-transparent to-black/30" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#08080C] via-transparent to-[#050507]/30" />
                   <span className="absolute top-3.5 left-3.5 inline-flex items-center gap-1.5 rounded-full bg-black/75 backdrop-blur-md border border-[#D8B673]/35 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#EED29A]">
                     <Crown className="h-3 w-3 text-[#D8B673]" aria-hidden="true" />
                     <span>Wedding &amp; Event</span>
@@ -503,7 +503,7 @@ export function WeddingEventsExperience() {
       {/* 4. Wedding Car Decoration: Styled for Your Special Day */}
       <section
         aria-labelledby="wedding-decor-heading"
-        className="py-16 sm:py-24 bg-[#0B0C10] text-[#FAF6EE]"
+        className="py-16 sm:py-24 bg-[#050507] text-[#FAF6EE]"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">

@@ -104,7 +104,7 @@ function LuxuryVehicleCard({
         delay: Math.min(index * 0.06, 0.35),
         ease: [0.22, 1, 0.36, 1],
       }}
-      className="group relative flex flex-col overflow-hidden rounded-[1.75rem] bg-gradient-to-b from-[#0C0F16] to-[#06080D] border border-[#D8B673]/20 hover:border-[#EED29A]/60 shadow-[0_28px_70px_-24px_rgba(0,0,0,0.95)] hover:-translate-y-1.5 transition-all duration-400"
+      className="group relative flex flex-col overflow-hidden rounded-[1.75rem] bg-gradient-to-b from-[#09090D] to-[#050507] border border-[#D8B673]/25 hover:border-[#EED29A]/60 shadow-[0_28px_70px_-24px_rgba(0,0,0,0.95)] hover:-translate-y-1.5 transition-all duration-400"
     >
       {/* Top Champagne Hairline Accent */}
       <div
@@ -113,7 +113,7 @@ function LuxuryVehicleCard({
       />
 
       {/* Showroom Stage Image */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#030407]">
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#050507]">
         {!loaded && (
           <div
             aria-hidden="true"
@@ -131,7 +131,7 @@ function LuxuryVehicleCard({
             loaded ? "opacity-100" : "opacity-0"
           }`}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0B0E15] via-transparent to-black/35" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#08080C] via-transparent to-[#050507]/35" />
 
         {/* Subtle Overhead Spotlight Glow on Hover */}
         <div
@@ -254,9 +254,9 @@ export function LuxuryEventsSection({
     <section
       id="luxury-events"
       aria-labelledby="luxury-events-heading"
-      className="relative py-20 sm:py-28 bg-[#120E14] text-pure-white overflow-hidden border-y border-[#D8B673]/30"
+      className="relative py-20 sm:py-28 bg-[#050507] text-pure-white overflow-hidden border-y border-[#D8B673]/30"
     >
-      {/* Bespoke Smoked Espresso & Champagne Architectural Showroom Background */}
+      {/* Unified Obsidian & Champagne Spotlight Backdrop */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <Image
           src="/images/luxury/luxury-showroom-bg.webp"
@@ -264,9 +264,10 @@ export function LuxuryEventsSection({
           fill
           loading="lazy"
           sizes="100vw"
-          className="object-cover object-center opacity-95"
+          className="object-cover object-center opacity-20 mix-blend-soft-light"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#120E14]/65 via-transparent to-[#0E0B10]/85" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_75%_45%_at_50%_0%,rgba(216,182,115,0.12),transparent_65%)]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#050507]/80 via-[#050507]/35 to-[#050507]/95" />
       </div>
       <div
         aria-hidden="true"
@@ -335,7 +336,7 @@ export function LuxuryEventsSection({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.12 }}
             transition={{ duration: 0.55, delay: 0.28 }}
-            className="sm:col-span-2 lg:col-span-2 relative flex flex-col justify-between overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-[#0F121A] via-[#080A0F] to-[#171209] border border-[#D8B673]/45 p-7 sm:p-10 shadow-[0_28px_70px_-24px_rgba(0,0,0,0.95)]"
+            className="sm:col-span-2 lg:col-span-2 relative flex flex-col justify-between overflow-hidden rounded-[1.75rem] bg-gradient-to-br from-[#0B0B0F] via-[#060608] to-[#110E08] border border-[#D8B673]/45 p-7 sm:p-10 shadow-[0_28px_70px_-24px_rgba(0,0,0,0.95)]"
           >
             <div
               aria-hidden="true"
@@ -425,7 +426,7 @@ export function LuxuryEventsSection({
               const Icon = evt.icon;
               return (
                 <Reveal key={evt.title} delay={idx * 0.04}>
-                  <div className="group h-full rounded-2xl border border-[#D8B673]/18 bg-gradient-to-b from-[#0B0E15] to-[#06080C] hover:border-[#EED29A]/50 p-5 sm:p-6 transition-all duration-300 flex flex-col justify-between">
+                  <div className="group h-full rounded-2xl border border-[#D8B673]/18 bg-gradient-to-b from-[#09090D] to-[#050507] hover:border-[#EED29A]/50 p-5 sm:p-6 transition-all duration-300 flex flex-col justify-between">
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-4">
                         <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#D8B673]/12 border border-[#D8B673]/30 text-[#EED29A]">
