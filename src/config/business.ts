@@ -3,6 +3,7 @@ export const BUSINESS_CONFIG = {
   legalEntity: "Omkar Travels",
   founder: "P. Sahadev Reddy",
   founderDesignation: "Founder, Omkar Travels",
+  founderPortrait: null as string | null,
   establishedYear: "2006",
   establishedLabel: "Since 2006",
   experienceHighlight: "20+ Years of Travel Experience",

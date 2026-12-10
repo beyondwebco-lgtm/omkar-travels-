@@ -6,6 +6,7 @@ import { LuxuryEventsSection } from "@/components/luxury/LuxuryEventsSection";
 import { ServicesSection } from "@/components/home/ServicesSection";
 import { HomeAirportSection } from "@/components/airport/HomeAirportSection";
 import { AboutSection } from "@/components/home/AboutSection";
+import { FounderProfileSection } from "@/components/home/FounderProfileSection";
 import { WhyChooseSection } from "@/components/home/WhyChooseSection";
 import { BookingProcessSection } from "@/components/home/BookingProcessSection";
 import { DestinationsSection } from "@/components/home/DestinationsSection";
@@ -51,6 +52,7 @@ export default function HomePage() {
       <ServicesSection />
       <HomeAirportSection />
       <AboutSection />
+      <FounderProfileSection />
       <WhyChooseSection />
       <BookingProcessSection />
       <DestinationsSection />

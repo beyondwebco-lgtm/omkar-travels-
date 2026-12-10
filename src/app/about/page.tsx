@@ -5,6 +5,7 @@ import { BUSINESS_CONFIG } from "@/config/business";
 import { buildPageMetadata, getBreadcrumbJsonLd } from "@/lib/seo";
 import { PageBanner } from "@/components/shared/PageBanner";
 import { AboutSection } from "@/components/home/AboutSection";
+import { FounderProfileSection } from "@/components/home/FounderProfileSection";
 import { WhyChooseSection } from "@/components/home/WhyChooseSection";
 
 export const metadata: Metadata = buildPageMetadata({
@@ -38,6 +39,8 @@ export default function AboutPage() {
       />
 
       <AboutSection />
+
+      <FounderProfileSection />
 
       {/* Verified Registration & Business Facts */}
       <section className="py-14 bg-pure-white border-y border-navy/10">
