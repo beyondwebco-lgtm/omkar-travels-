@@ -6,6 +6,7 @@ import { LuxuryEventsSection } from "@/components/luxury/LuxuryEventsSection";
 import { HomeWeddingSection } from "@/components/wedding/HomeWeddingSection";
 import { ServicesSection } from "@/components/home/ServicesSection";
 import { HomeAirportSection } from "@/components/airport/HomeAirportSection";
+import { HomeDoctorSection } from "@/components/doctor/HomeDoctorSection";
 import { AboutSection } from "@/components/home/AboutSection";
 import { FounderProfileSection } from "@/components/home/FounderProfileSection";
 import { WhyChooseSection } from "@/components/home/WhyChooseSection";
@@ -53,6 +54,7 @@ export default function HomePage() {
       <HomeWeddingSection />
       <ServicesSection />
       <HomeAirportSection />
+      <HomeDoctorSection />
       <AboutSection />
       <FounderProfileSection />
       <WhyChooseSection />

@@ -13,6 +13,7 @@ import {
   ChevronDown,
   Crown,
   Plane,
+  Stethoscope,
 } from "lucide-react";
 import { BUSINESS_CONFIG, NAV_ITEMS } from "@/config/business";
 
@@ -89,6 +90,7 @@ export function Navbar() {
                   ? [
                       { href: "/services", label: "All Travel Services", Icon: null },
                       { href: "/airport-transfers", label: "Airport Transfers (RGIA)", Icon: Plane },
+                      { href: "/doctor-transportation", label: "Doctor Transportation", Icon: Stethoscope },
                     ]
                   : null;
 
@@ -148,7 +150,7 @@ export function Navbar() {
                           animate={{ opacity: 1, y: 0, scale: 1 }}
                           exit={{ opacity: 0, y: 4, scale: 0.98 }}
                           transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                          className="absolute left-0 top-full pt-2 w-60 z-50"
+                          className="absolute left-0 top-full pt-2 w-64 z-50"
                         >
                           <div className="rounded-2xl border border-white/15 bg-navy/98 backdrop-blur-xl shadow-2xl p-2 space-y-1">
                             {subLinks.map((sub) => {
@@ -312,21 +314,38 @@ export function Navbar() {
                       </Link>
                     )}
                     {item.href === "/services" && (
-                      <Link
-                        href="/airport-transfers"
-                        onClick={() => setOpenPathname(null)}
-                        className={`mt-1 ml-4 flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors ${
-                          pathname.startsWith("/airport-transfers")
-                            ? "bg-gold/15 text-gold"
-                            : "text-pure-white/80 hover:bg-white/5 hover:text-pure-white"
-                        }`}
-                      >
-                        <Plane
-                          className="h-4 w-4 text-gold shrink-0"
-                          aria-hidden="true"
-                        />
-                        <span>Airport Transfers</span>
-                      </Link>
+                      <>
+                        <Link
+                          href="/airport-transfers"
+                          onClick={() => setOpenPathname(null)}
+                          className={`mt-1 ml-4 flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors ${
+                            pathname.startsWith("/airport-transfers")
+                              ? "bg-gold/15 text-gold"
+                              : "text-pure-white/80 hover:bg-white/5 hover:text-pure-white"
+                          }`}
+                        >
+                          <Plane
+                            className="h-4 w-4 text-gold shrink-0"
+                            aria-hidden="true"
+                          />
+                          <span>Airport Transfers</span>
+                        </Link>
+                        <Link
+                          href="/doctor-transportation"
+                          onClick={() => setOpenPathname(null)}
+                          className={`mt-1 ml-4 flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors ${
+                            pathname.startsWith("/doctor-transportation")
+                              ? "bg-gold/15 text-gold"
+                              : "text-pure-white/80 hover:bg-white/5 hover:text-pure-white"
+                          }`}
+                        >
+                          <Stethoscope
+                            className="h-4 w-4 text-gold shrink-0"
+                            aria-hidden="true"
+                          />
+                          <span>Doctor Transportation</span>
+                        </Link>
+                      </>
                     )}
                   </motion.div>
                 );

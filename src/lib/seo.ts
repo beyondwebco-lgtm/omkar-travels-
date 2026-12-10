@@ -3,6 +3,7 @@ import { BUSINESS_CONFIG, LUXURY_EVENT_TYPES } from "@/config/business";
 import { AIRPORT_SERVICES } from "@/config/airport";
 import { SERVICES } from "@/config/services";
 import { WEDDING_SERVICES } from "@/config/wedding";
+import { DOCTOR_SERVICES } from "@/config/doctor";
 import type { Vehicle } from "@/config/fleet";
 
 export const SITE_KEYWORDS = [
@@ -45,6 +46,16 @@ export const SITE_KEYWORDS = [
   "Wedding guest transportation Hyderabad",
   "Wedding bus rentals Hyderabad",
   "Corporate event car rentals Hyderabad",
+  "Doctor Transportation Services Hyderabad",
+  "Doctor Cab Services Hyderabad",
+  "Hospital Staff Transportation Hyderabad",
+  "Daily Cab Services for Doctors",
+  "Monthly Cab Services for Doctors Hyderabad",
+  "Medical Professional Transportation Hyderabad",
+  "Hospital Employee Transportation",
+  "Medical Conference Transportation Hyderabad",
+  "Doctor Transportation Services Kompally",
+  "Healthcare Corporate Transportation Hyderabad",
 ];
 
 export function buildPageMetadata({
@@ -302,6 +313,48 @@ export function getWeddingServicesJsonLd() {
       "@type": "OfferCatalog",
       name: "Omkar Travels Wedding & Event Services",
       itemListElement: WEDDING_SERVICES.map((service) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: service.title,
+          description: service.description,
+        },
+      })),
+    },
+  };
+}
+
+export function getDoctorServicesJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "Doctor & Healthcare Professional Transportation Services — Omkar Travels",
+    description:
+      "Regular passenger transportation services for doctors, medical professionals, healthcare seminars, and hospital staff in Kompally and across Hyderabad.",
+    serviceType: "Healthcare Professional Passenger Transportation Service",
+    provider: {
+      "@type": "LocalBusiness",
+      name: BUSINESS_CONFIG.brandName,
+      telephone: BUSINESS_CONFIG.phoneDisplay,
+      foundingDate: BUSINESS_CONFIG.establishedYear,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress:
+          "H.No. 8-66/P, Plot No. 125/P, NCL Enclave, Ground Floor, D-Mart Backside, Kompally",
+        addressLocality: "Hyderabad",
+        addressRegion: "Telangana",
+        postalCode: "500055",
+        addressCountry: "IN",
+      },
+    },
+    areaServed: {
+      "@type": "City",
+      name: "Hyderabad",
+    },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Omkar Travels Doctor Transportation Services",
+      itemListElement: DOCTOR_SERVICES.map((service) => ({
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",

@@ -15,6 +15,12 @@ import {
   type WeddingBookingEventType,
 } from "@/config/wedding";
 import {
+  DOCTOR_TRANSPORT_FREQUENCIES,
+  DOCTOR_TRANSPORT_TYPES,
+  type DoctorTransportFrequency,
+  type DoctorTransportType,
+} from "@/config/doctor";
+import {
   LUXURY_OTHER_VEHICLE_LABEL,
   LUXURY_OTHER_VEHICLE_SLUG,
   LUXURY_VEHICLES,
@@ -998,5 +1004,223 @@ export function buildWeddingBookingWhatsAppUrl(data: {
 }): string {
   return `https://wa.me/${BUSINESS_CONFIG.whatsappNumber}?text=${encodeURIComponent(
     buildWeddingBookingMessage(data)
+  )}`;
+}
+
+export interface DoctorBookingFormInput {
+  fullName: string;
+  mobileNumber: string;
+  hospitalName: string;
+  pickupLocation: string;
+  dropLocation: string;
+  transportationType: string;
+  preferredVehicleSlug: string;
+  travelDate: string;
+  pickupTime: string;
+  returnTime?: string;
+  passengers: string;
+  frequency: string;
+  additionalRequirements?: string;
+}
+
+export function validateDoctorBookingForm(input: DoctorBookingFormInput): {
+  valid: boolean;
+  errors: ValidationErrors<keyof DoctorBookingFormInput>;
+  sanitized: {
+    fullName: string;
+    mobileNumber: string;
+    hospitalName: string;
+    pickupLocation: string;
+    dropLocation: string;
+    transportationType: DoctorTransportType;
+    preferredVehicleName: string;
+    travelDate: string;
+    pickupTime: string;
+    returnTime: string;
+    passengers: number;
+    frequency: DoctorTransportFrequency;
+    additionalRequirements: string;
+  } | null;
+} {
+  const errors: ValidationErrors<keyof DoctorBookingFormInput> = {};
+
+  const fullName = sanitizeText(input.fullName);
+  const normalizedMobile = normalizeIndianMobile(input.mobileNumber);
+  const hospitalName = sanitizeText(input.hospitalName);
+  const pickupLocation = sanitizeText(input.pickupLocation);
+  const dropLocation = sanitizeText(input.dropLocation);
+  const transportationType = DOCTOR_TRANSPORT_TYPES.find(
+    (t) => t === input.transportationType
+  );
+  const travelDate = sanitizeText(input.travelDate);
+  const pickupTime = sanitizeText(input.pickupTime);
+  const returnTime = sanitizeText(input.returnTime ?? "");
+  const passengerNum = Number(input.passengers);
+  const frequency = DOCTOR_TRANSPORT_FREQUENCIES.find(
+    (f) => f === input.frequency
+  );
+  const additionalRequirements = sanitizeText(input.additionalRequirements ?? "");
+
+  const vehicle = VEHICLES.find((v) => v.slug === input.preferredVehicleSlug);
+
+  if (!fullName || fullName.length < 2 || fullName.length > 80) {
+    errors.fullName = "Please enter your full name (2 to 80 characters).";
+  } else if (hasSuspiciousInput(fullName) || !VALID_NAME_REGEX.test(fullName)) {
+    errors.fullName =
+      "Name can only contain letters, spaces, and standard punctuation (. ' -).";
+  }
+
+  if (!isValidIndianMobile(normalizedMobile)) {
+    errors.mobileNumber =
+      "Please enter a valid 10-digit Indian mobile number (starting with 6–9).";
+  }
+
+  if (!hospitalName || hospitalName.length < 2 || hospitalName.length > 160) {
+    errors.hospitalName = "Please enter the hospital, clinic, or organization name.";
+  } else if (hasSuspiciousInput(hospitalName)) {
+    errors.hospitalName = "Hospital or clinic name contains unsupported characters.";
+  }
+
+  if (!pickupLocation || pickupLocation.length < 2 || pickupLocation.length > 180) {
+    errors.pickupLocation = "Please enter your pickup location.";
+  } else if (hasSuspiciousInput(pickupLocation)) {
+    errors.pickupLocation = "Pickup location contains unsupported characters.";
+  }
+
+  if (!dropLocation || dropLocation.length < 2 || dropLocation.length > 180) {
+    errors.dropLocation = "Please enter your drop location.";
+  } else if (hasSuspiciousInput(dropLocation)) {
+    errors.dropLocation = "Drop location contains unsupported characters.";
+  }
+
+  if (!transportationType) {
+    errors.transportationType = "Please select a transportation type.";
+  }
+
+  if (!vehicle) {
+    errors.preferredVehicleSlug = "Please select a vehicle from our fleet.";
+  }
+
+  const today = getTodayLocalDateString();
+  if (!VALID_DATE_REGEX.test(travelDate)) {
+    errors.travelDate = "Please select a valid travel date.";
+  } else if (travelDate < today) {
+    errors.travelDate = "Travel date cannot be in the past.";
+  }
+
+  if (!VALID_TIME_REGEX.test(pickupTime)) {
+    errors.pickupTime = "Please select a valid pickup time.";
+  }
+
+  if (returnTime && !VALID_TIME_REGEX.test(returnTime)) {
+    errors.returnTime = "Please select a valid return time.";
+  }
+
+  if (!Number.isInteger(passengerNum) || passengerNum < 1 || passengerNum > 60) {
+    errors.passengers = "Passengers must be a positive whole number between 1 and 60.";
+  } else if (vehicle?.maxPassengers && passengerNum > vehicle.maxPassengers) {
+    errors.passengers = `${vehicle.name} accommodates up to ${vehicle.maxPassengers} passengers. Please choose a larger vehicle.`;
+  }
+
+  if (!frequency) {
+    errors.frequency = "Please select a transportation frequency.";
+  }
+
+  if (additionalRequirements.length > 500) {
+    errors.additionalRequirements =
+      "Additional requirements must be 500 characters or fewer.";
+  } else if (
+    additionalRequirements &&
+    hasSuspiciousInput(additionalRequirements)
+  ) {
+    errors.additionalRequirements =
+      "Additional requirements contain unsupported characters.";
+  }
+
+  if (
+    Object.keys(errors).length > 0 ||
+    !transportationType ||
+    !vehicle ||
+    !frequency
+  ) {
+    return { valid: false, errors, sanitized: null };
+  }
+
+  return {
+    valid: true,
+    errors: {},
+    sanitized: {
+      fullName,
+      mobileNumber: `+91 ${normalizedMobile.slice(0, 5)} ${normalizedMobile.slice(5)}`,
+      hospitalName,
+      pickupLocation,
+      dropLocation,
+      transportationType,
+      preferredVehicleName: vehicle.name,
+      travelDate,
+      pickupTime,
+      returnTime: returnTime || "Not specified",
+      passengers: passengerNum,
+      frequency,
+      additionalRequirements: additionalRequirements || "None specified",
+    },
+  };
+}
+
+export function buildDoctorBookingMessage(data: {
+  fullName: string;
+  mobileNumber: string;
+  hospitalName: string;
+  pickupLocation: string;
+  dropLocation: string;
+  transportationType: DoctorTransportType;
+  preferredVehicleName: string;
+  travelDate: string;
+  pickupTime: string;
+  returnTime: string;
+  passengers: number;
+  frequency: DoctorTransportFrequency;
+  additionalRequirements: string;
+}): string {
+  return [
+    "Hello Omkar Travels,",
+    "",
+    "I would like to enquire about Doctor & Healthcare Professional Transportation.",
+    "",
+    `Name: ${data.fullName}`,
+    `Mobile Number: ${data.mobileNumber}`,
+    `Hospital / Clinic: ${data.hospitalName}`,
+    `Pickup Location: ${data.pickupLocation}`,
+    `Drop Location: ${data.dropLocation}`,
+    `Transportation Type: ${data.transportationType}`,
+    `Preferred Vehicle: ${data.preferredVehicleName}`,
+    `Travel Date: ${data.travelDate}`,
+    `Pickup Time: ${data.pickupTime}`,
+    `Return Time: ${data.returnTime}`,
+    `Passengers: ${data.passengers}`,
+    `Frequency: ${data.frequency}`,
+    `Additional Requirements: ${data.additionalRequirements}`,
+    "",
+    "Please share availability and a customized quotation.",
+  ].join("\n");
+}
+
+export function buildDoctorBookingWhatsAppUrl(data: {
+  fullName: string;
+  mobileNumber: string;
+  hospitalName: string;
+  pickupLocation: string;
+  dropLocation: string;
+  transportationType: DoctorTransportType;
+  preferredVehicleName: string;
+  travelDate: string;
+  pickupTime: string;
+  returnTime: string;
+  passengers: number;
+  frequency: DoctorTransportFrequency;
+  additionalRequirements: string;
+}): string {
+  return `https://wa.me/${BUSINESS_CONFIG.whatsappNumber}?text=${encodeURIComponent(
+    buildDoctorBookingMessage(data)
   )}`;
 }
