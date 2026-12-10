@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { BUSINESS_CONFIG, LUXURY_EVENT_TYPES } from "@/config/business";
 import { AIRPORT_SERVICES } from "@/config/airport";
 import { SERVICES } from "@/config/services";
+import { WEDDING_SERVICES } from "@/config/wedding";
 import type { Vehicle } from "@/config/fleet";
 
 export const SITE_KEYWORDS = [
@@ -32,6 +33,18 @@ export const SITE_KEYWORDS = [
   "Tempo Traveller Airport Pickup Hyderabad",
   "Corporate Airport Transportation Hyderabad",
   "Shamshabad Airport Cab Service",
+  "Wedding car rentals Hyderabad",
+  "Luxury wedding cars Hyderabad",
+  "Bride and groom car rental Hyderabad",
+  "Bentley wedding car rental Hyderabad",
+  "Jaguar wedding car rental Hyderabad",
+  "Mercedes-Benz wedding car rental Hyderabad",
+  "BMW wedding car rental Hyderabad",
+  "Luxury event car rentals Hyderabad",
+  "Wedding car rentals Kompally",
+  "Wedding guest transportation Hyderabad",
+  "Wedding bus rentals Hyderabad",
+  "Corporate event car rentals Hyderabad",
 ];
 
 export function buildPageMetadata({
@@ -247,6 +260,48 @@ export function getAirportServicesJsonLd() {
       "@type": "OfferCatalog",
       name: "Omkar Travels Airport Transfer Services",
       itemListElement: AIRPORT_SERVICES.map((service) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: service.title,
+          description: service.description,
+        },
+      })),
+    },
+  };
+}
+
+export function getWeddingServicesJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "Wedding & Special Event Luxury Car Rentals — Omkar Travels",
+    description:
+      "Luxury wedding car rentals, bride and groom cars, wedding guest buses, corporate events, and VIP vehicle transportation in Kompally and across Hyderabad.",
+    serviceType: "Wedding & Special Event Vehicle Rental Service",
+    provider: {
+      "@type": "LocalBusiness",
+      name: BUSINESS_CONFIG.brandName,
+      telephone: BUSINESS_CONFIG.phoneDisplay,
+      foundingDate: BUSINESS_CONFIG.establishedYear,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress:
+          "H.No. 8-66/P, Plot No. 125/P, NCL Enclave, Ground Floor, D-Mart Backside, Kompally",
+        addressLocality: "Hyderabad",
+        addressRegion: "Telangana",
+        postalCode: "500055",
+        addressCountry: "IN",
+      },
+    },
+    areaServed: {
+      "@type": "City",
+      name: "Hyderabad",
+    },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Omkar Travels Wedding & Event Services",
+      itemListElement: WEDDING_SERVICES.map((service) => ({
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",

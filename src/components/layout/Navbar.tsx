@@ -5,7 +5,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { Menu, Phone, X, ArrowUpRight, ChevronDown, Plane } from "lucide-react";
+import {
+  Menu,
+  Phone,
+  X,
+  ArrowUpRight,
+  ChevronDown,
+  Crown,
+  Plane,
+} from "lucide-react";
 import { BUSINESS_CONFIG, NAV_ITEMS } from "@/config/business";
 
 export function Navbar() {
@@ -13,7 +21,7 @@ export function Navbar() {
   const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [openPathname, setOpenPathname] = useState<string | null>(null);
-  const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const mobileOpen = openPathname === pathname;
 
   useEffect(() => {
@@ -71,27 +79,40 @@ export function Navbar() {
           >
             {NAV_ITEMS.map((item) => {
               const isServices = item.href === "/services";
+              const isLuxury = item.href === "/luxury-events";
+              const subLinks = isLuxury
+                ? [
+                    { href: "/luxury-events", label: "Luxury Fleet Showcase", Icon: null },
+                    { href: "/wedding-events", label: "Weddings & Event Cars", Icon: Crown },
+                  ]
+                : isServices
+                  ? [
+                      { href: "/services", label: "All Travel Services", Icon: null },
+                      { href: "/airport-transfers", label: "Airport Transfers (RGIA)", Icon: Plane },
+                    ]
+                  : null;
+
               const isActive =
                 item.href === "/"
                   ? pathname === "/"
-                  : isServices
-                    ? pathname.startsWith("/services") ||
-                      pathname.startsWith("/airport-transfers")
+                  : subLinks
+                    ? subLinks.some((s) => pathname.startsWith(s.href))
                     : !item.href.startsWith("/#") &&
                       pathname.startsWith(item.href);
 
-              if (isServices) {
+              if (subLinks) {
+                const dropdownOpen = openDropdown === item.href;
                 return (
                   <div
                     key={item.href}
                     className="relative"
-                    onMouseEnter={() => setServicesDropdownOpen(true)}
-                    onMouseLeave={() => setServicesDropdownOpen(false)}
+                    onMouseEnter={() => setOpenDropdown(item.href)}
+                    onMouseLeave={() => setOpenDropdown(null)}
                   >
                     <div className="flex items-center">
                       <Link
                         href={item.href}
-                        onClick={() => setServicesDropdownOpen(false)}
+                        onClick={() => setOpenDropdown(null)}
                         className={`relative whitespace-nowrap inline-flex items-center gap-1 px-2.5 xl:px-3 py-2 rounded-lg text-[13px] xl:text-sm font-medium transition-colors duration-200 ${
                           isActive
                             ? "text-gold"
@@ -113,7 +134,7 @@ export function Navbar() {
                         <span className="relative z-10">{item.label}</span>
                         <ChevronDown
                           className={`relative z-10 h-3.5 w-3.5 transition-transform duration-200 ${
-                            servicesDropdownOpen ? "rotate-180" : ""
+                            dropdownOpen ? "rotate-180" : ""
                           }`}
                           aria-hidden="true"
                         />
@@ -121,7 +142,7 @@ export function Navbar() {
                     </div>
 
                     <AnimatePresence>
-                      {servicesDropdownOpen && (
+                      {dropdownOpen && (
                         <motion.div
                           initial={{ opacity: 0, y: 6, scale: 0.98 }}
                           animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -130,32 +151,32 @@ export function Navbar() {
                           className="absolute left-0 top-full pt-2 w-60 z-50"
                         >
                           <div className="rounded-2xl border border-white/15 bg-navy/98 backdrop-blur-xl shadow-2xl p-2 space-y-1">
-                            <Link
-                              href="/services"
-                              onClick={() => setServicesDropdownOpen(false)}
-                              className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
-                                pathname === "/services"
-                                  ? "bg-white/10 text-gold"
-                                  : "text-pure-white/90 hover:bg-white/10 hover:text-pure-white"
-                              }`}
-                            >
-                              <span>All Travel Services</span>
-                            </Link>
-                            <Link
-                              href="/airport-transfers"
-                              onClick={() => setServicesDropdownOpen(false)}
-                              className={`flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
-                                pathname.startsWith("/airport-transfers")
-                                  ? "bg-white/10 text-gold"
-                                  : "text-pure-white/90 hover:bg-white/10 hover:text-pure-white"
-                              }`}
-                            >
-                              <Plane
-                                className="h-4 w-4 text-gold shrink-0"
-                                aria-hidden="true"
-                              />
-                              <span>Airport Transfers (RGIA)</span>
-                            </Link>
+                            {subLinks.map((sub) => {
+                              const SubIcon = sub.Icon;
+                              return (
+                                <Link
+                                  key={sub.href}
+                                  href={sub.href}
+                                  onClick={() => setOpenDropdown(null)}
+                                  className={`flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
+                                    pathname === sub.href ||
+                                    (sub.href !== "/services" &&
+                                      sub.href !== "/luxury-events" &&
+                                      pathname.startsWith(sub.href))
+                                      ? "bg-white/10 text-gold"
+                                      : "text-pure-white/90 hover:bg-white/10 hover:text-pure-white"
+                                  }`}
+                                >
+                                  {SubIcon && (
+                                    <SubIcon
+                                      className="h-4 w-4 text-gold shrink-0"
+                                      aria-hidden="true"
+                                    />
+                                  )}
+                                  <span>{sub.label}</span>
+                                </Link>
+                              );
+                            })}
                           </div>
                         </motion.div>
                       )}
@@ -273,6 +294,23 @@ export function Navbar() {
                     >
                       <span>{item.label}</span>
                     </Link>
+                    {item.href === "/luxury-events" && (
+                      <Link
+                        href="/wedding-events"
+                        onClick={() => setOpenPathname(null)}
+                        className={`mt-1 ml-4 flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors ${
+                          pathname.startsWith("/wedding-events")
+                            ? "bg-gold/15 text-gold"
+                            : "text-pure-white/80 hover:bg-white/5 hover:text-pure-white"
+                        }`}
+                      >
+                        <Crown
+                          className="h-4 w-4 text-gold shrink-0"
+                          aria-hidden="true"
+                        />
+                        <span>Weddings &amp; Event Cars</span>
+                      </Link>
+                    )}
                     {item.href === "/services" && (
                       <Link
                         href="/airport-transfers"

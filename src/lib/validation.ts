@@ -11,6 +11,10 @@ import {
   type AirportTransferType,
 } from "@/config/airport";
 import {
+  WEDDING_BOOKING_EVENT_TYPES,
+  type WeddingBookingEventType,
+} from "@/config/wedding";
+import {
   LUXURY_OTHER_VEHICLE_LABEL,
   LUXURY_OTHER_VEHICLE_SLUG,
   LUXURY_VEHICLES,
@@ -749,5 +753,250 @@ export function buildAirportTransferWhatsAppUrl(data: {
 }): string {
   return `https://wa.me/${BUSINESS_CONFIG.whatsappNumber}?text=${encodeURIComponent(
     buildAirportTransferMessage(data)
+  )}`;
+}
+
+export interface WeddingBookingFormInput {
+  customerName: string;
+  mobileNumber: string;
+  eventType: string;
+  eventDate: string;
+  eventTime: string;
+  eventVenue: string;
+  pickupLocation: string;
+  dropLocation: string;
+  preferredLuxuryCarSlug: string;
+  numberOfVehicles: string;
+  requiredDuration: string;
+  decorationRequired: string;
+  guestTransportRequired: string;
+  additionalRequirements?: string;
+}
+
+export function validateWeddingBookingForm(input: WeddingBookingFormInput): {
+  valid: boolean;
+  errors: ValidationErrors<keyof WeddingBookingFormInput>;
+  sanitized: {
+    customerName: string;
+    mobileNumber: string;
+    eventType: WeddingBookingEventType;
+    eventDate: string;
+    eventTime: string;
+    eventVenue: string;
+    pickupLocation: string;
+    dropLocation: string;
+    preferredLuxuryCarName: string;
+    numberOfVehicles: number;
+    requiredDuration: string;
+    decorationRequired: "Yes" | "No";
+    guestTransportRequired: "Yes" | "No";
+    additionalRequirements: string;
+  } | null;
+} {
+  const errors: ValidationErrors<keyof WeddingBookingFormInput> = {};
+
+  const customerName = sanitizeText(input.customerName);
+  const normalizedMobile = normalizeIndianMobile(input.mobileNumber);
+  const eventType = WEDDING_BOOKING_EVENT_TYPES.find(
+    (t) => t === input.eventType
+  );
+  const eventDate = sanitizeText(input.eventDate);
+  const eventTime = sanitizeText(input.eventTime);
+  const eventVenue = sanitizeText(input.eventVenue);
+  const pickupLocation = sanitizeText(input.pickupLocation);
+  const dropLocation = sanitizeText(input.dropLocation);
+  const numVehicles = Number(input.numberOfVehicles);
+  const requiredDuration = sanitizeText(input.requiredDuration);
+  const decorationRequired =
+    input.decorationRequired === "Yes"
+      ? "Yes"
+      : input.decorationRequired === "No"
+        ? "No"
+        : null;
+  const guestTransportRequired =
+    input.guestTransportRequired === "Yes"
+      ? "Yes"
+      : input.guestTransportRequired === "No"
+        ? "No"
+        : null;
+  const additionalRequirements = sanitizeText(input.additionalRequirements ?? "");
+
+  const matchedLuxuryVehicle =
+    input.preferredLuxuryCarSlug === LUXURY_OTHER_VEHICLE_SLUG
+      ? { name: LUXURY_OTHER_VEHICLE_LABEL }
+      : LUXURY_VEHICLES.find((v) => v.slug === input.preferredLuxuryCarSlug);
+
+  if (!customerName || customerName.length < 2 || customerName.length > 80) {
+    errors.customerName = "Please enter your name (2 to 80 characters).";
+  } else if (hasSuspiciousInput(customerName) || !VALID_NAME_REGEX.test(customerName)) {
+    errors.customerName =
+      "Name can only contain letters, spaces, and standard punctuation (. ' -).";
+  }
+
+  if (!isValidIndianMobile(normalizedMobile)) {
+    errors.mobileNumber =
+      "Please enter a valid 10-digit Indian mobile number (starting with 6–9).";
+  }
+
+  if (!eventType) {
+    errors.eventType = "Please select an event type.";
+  }
+
+  const today = getTodayLocalDateString();
+  if (!VALID_DATE_REGEX.test(eventDate)) {
+    errors.eventDate = "Please select a valid event date.";
+  } else if (eventDate < today) {
+    errors.eventDate = "Event date cannot be in the past.";
+  }
+
+  if (!VALID_TIME_REGEX.test(eventTime)) {
+    errors.eventTime = "Please select a valid event time.";
+  }
+
+  if (!eventVenue || eventVenue.length < 2 || eventVenue.length > 180) {
+    errors.eventVenue = "Please enter the event venue or hall name.";
+  } else if (hasSuspiciousInput(eventVenue)) {
+    errors.eventVenue = "Event venue contains unsupported characters.";
+  }
+
+  if (!pickupLocation || pickupLocation.length < 2 || pickupLocation.length > 180) {
+    errors.pickupLocation = "Please enter the pickup location.";
+  } else if (hasSuspiciousInput(pickupLocation)) {
+    errors.pickupLocation = "Pickup location contains unsupported characters.";
+  }
+
+  if (!dropLocation || dropLocation.length < 2 || dropLocation.length > 180) {
+    errors.dropLocation = "Please enter the drop location.";
+  } else if (hasSuspiciousInput(dropLocation)) {
+    errors.dropLocation = "Drop location contains unsupported characters.";
+  }
+
+  if (!matchedLuxuryVehicle) {
+    errors.preferredLuxuryCarSlug = "Please select a luxury car option.";
+  }
+
+  if (!Number.isInteger(numVehicles) || numVehicles < 1 || numVehicles > 50) {
+    errors.numberOfVehicles = "Number of vehicles must be between 1 and 50.";
+  }
+
+  const isKnownDuration = LUXURY_DURATION_OPTIONS.some(
+    (d) => d === requiredDuration
+  );
+  if (!requiredDuration || (!isKnownDuration && requiredDuration.length < 2)) {
+    errors.requiredDuration = "Please select the required duration.";
+  } else if (hasSuspiciousInput(requiredDuration)) {
+    errors.requiredDuration = "Duration contains unsupported characters.";
+  }
+
+  if (!decorationRequired) {
+    errors.decorationRequired = "Please select whether car decoration is required.";
+  }
+
+  if (!guestTransportRequired) {
+    errors.guestTransportRequired =
+      "Please select whether guest transportation is required.";
+  }
+
+  if (additionalRequirements.length > 500) {
+    errors.additionalRequirements =
+      "Additional requirements must be 500 characters or fewer.";
+  } else if (
+    additionalRequirements &&
+    hasSuspiciousInput(additionalRequirements)
+  ) {
+    errors.additionalRequirements =
+      "Additional requirements contain unsupported characters.";
+  }
+
+  if (
+    Object.keys(errors).length > 0 ||
+    !eventType ||
+    !matchedLuxuryVehicle ||
+    !decorationRequired ||
+    !guestTransportRequired
+  ) {
+    return { valid: false, errors, sanitized: null };
+  }
+
+  return {
+    valid: true,
+    errors: {},
+    sanitized: {
+      customerName,
+      mobileNumber: `+91 ${normalizedMobile.slice(0, 5)} ${normalizedMobile.slice(5)}`,
+      eventType,
+      eventDate,
+      eventTime,
+      eventVenue,
+      pickupLocation,
+      dropLocation,
+      preferredLuxuryCarName: matchedLuxuryVehicle.name,
+      numberOfVehicles: numVehicles,
+      requiredDuration,
+      decorationRequired,
+      guestTransportRequired,
+      additionalRequirements: additionalRequirements || "None specified",
+    },
+  };
+}
+
+export function buildWeddingBookingMessage(data: {
+  customerName: string;
+  mobileNumber: string;
+  eventType: WeddingBookingEventType;
+  eventDate: string;
+  eventTime: string;
+  eventVenue: string;
+  pickupLocation: string;
+  dropLocation: string;
+  preferredLuxuryCarName: string;
+  numberOfVehicles: number;
+  requiredDuration: string;
+  decorationRequired: "Yes" | "No";
+  guestTransportRequired: "Yes" | "No";
+  additionalRequirements: string;
+}): string {
+  return [
+    "Hello Omkar Travels,",
+    "",
+    "I would like to enquire about a Wedding & Special Event Vehicle booking.",
+    "",
+    `Name: ${data.customerName}`,
+    `Mobile Number: ${data.mobileNumber}`,
+    `Event Type: ${data.eventType}`,
+    `Event Date: ${data.eventDate}`,
+    `Event Time: ${data.eventTime}`,
+    `Event Venue: ${data.eventVenue}`,
+    `Pickup Location: ${data.pickupLocation}`,
+    `Drop Location: ${data.dropLocation}`,
+    `Preferred Luxury Car: ${data.preferredLuxuryCarName}`,
+    `Number of Vehicles: ${data.numberOfVehicles}`,
+    `Required Duration: ${data.requiredDuration}`,
+    `Car Decoration Required: ${data.decorationRequired}`,
+    `Guest Transportation Required: ${data.guestTransportRequired}`,
+    `Additional Requirements: ${data.additionalRequirements}`,
+    "",
+    "Please share availability and quotation.",
+  ].join("\n");
+}
+
+export function buildWeddingBookingWhatsAppUrl(data: {
+  customerName: string;
+  mobileNumber: string;
+  eventType: WeddingBookingEventType;
+  eventDate: string;
+  eventTime: string;
+  eventVenue: string;
+  pickupLocation: string;
+  dropLocation: string;
+  preferredLuxuryCarName: string;
+  numberOfVehicles: number;
+  requiredDuration: string;
+  decorationRequired: "Yes" | "No";
+  guestTransportRequired: "Yes" | "No";
+  additionalRequirements: string;
+}): string {
+  return `https://wa.me/${BUSINESS_CONFIG.whatsappNumber}?text=${encodeURIComponent(
+    buildWeddingBookingMessage(data)
   )}`;
 }

@@ -71,6 +71,21 @@ export default function LuxuryEventsPage() {
             corporate events, celebrations and special occasions across
             Hyderabad.
           </p>
+
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <Link
+              href="/wedding-events"
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#EED29A] via-[#D8B673] to-[#C29B56] px-6 py-3 text-sm font-semibold text-[#050608] hover:brightness-105 transition-all"
+            >
+              <span>Explore Weddings &amp; Event Cars →</span>
+            </Link>
+            <Link
+              href="#luxury-booking-form"
+              className="inline-flex items-center gap-2 rounded-full border border-[#D8B673]/45 px-6 py-3 text-sm font-semibold text-[#EED29A] hover:bg-[#D8B673]/10 transition-colors"
+            >
+              <span>Request a Luxury Quote</span>
+            </Link>
+          </div>
         </div>
       </section>
 

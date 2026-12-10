@@ -77,6 +77,14 @@ export function Footer() {
               </li>
               <li>
                 <Link
+                  href="/wedding-events"
+                  className="text-pure-white/75 hover:text-gold transition-colors"
+                >
+                  Weddings &amp; Special Occasions
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/book-now"
                   className="text-pure-white/75 hover:text-gold transition-colors"
                 >

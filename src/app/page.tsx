@@ -3,6 +3,7 @@ import { HeroSection } from "@/components/home/HeroSection";
 import { QuickBookingForm } from "@/components/booking/QuickBookingForm";
 import { FleetSection } from "@/components/fleet/FleetSection";
 import { LuxuryEventsSection } from "@/components/luxury/LuxuryEventsSection";
+import { HomeWeddingSection } from "@/components/wedding/HomeWeddingSection";
 import { ServicesSection } from "@/components/home/ServicesSection";
 import { HomeAirportSection } from "@/components/airport/HomeAirportSection";
 import { AboutSection } from "@/components/home/AboutSection";
@@ -49,6 +50,7 @@ export default function HomePage() {
 
       <FleetSection />
       <LuxuryEventsSection />
+      <HomeWeddingSection />
       <ServicesSection />
       <HomeAirportSection />
       <AboutSection />
