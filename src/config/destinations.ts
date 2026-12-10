@@ -70,7 +70,7 @@ export const DESTINATIONS: DestinationItem[] = [
     tripFocus: "Interstate family, event and group coach enquiries",
     recommendedFleet: "Innova Crysta, SML Bus, 40-Seater Bus",
     image: "/images/destinations/chennai.webp",
-    imageAlt: "Coastal drive and heritage shoreline illustration representing Chennai",
+    imageAlt: "Chennai Central Railway Station heritage red-brick facade and clocktower representing Chennai",
   },
   {
     slug: "goa",
