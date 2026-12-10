@@ -852,18 +852,7 @@ export function AirportTransferForm({
                   className="inline-flex items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-xs sm:text-sm font-semibold text-navy hover:bg-gold-soft transition-colors"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  <span>WhatsApp ({BUSINESS_CONFIG.whatsappDisplay})</span>
-                </a>
-                <a
-                  href={`https://wa.me/${BUSINESS_CONFIG.secondaryWhatsappNumber}?text=${encodeURIComponent(
-                    previewText
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-gold/45 bg-white/10 px-4 py-2.5 text-xs sm:text-sm font-semibold text-pure-white hover:bg-white/20 transition-colors"
-                >
-                  <MessageCircle className="h-4 w-4 text-gold" aria-hidden="true" />
-                  <span>WhatsApp ({BUSINESS_CONFIG.secondaryWhatsappDisplay})</span>
+                  <span>Open WhatsApp ({BUSINESS_CONFIG.whatsappDisplay})</span>
                 </a>
               </div>
             </div>

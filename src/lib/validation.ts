@@ -63,7 +63,7 @@ export function hasSuspiciousInput(value: string): boolean {
 
 /**
  * Normalizes an Indian mobile number to its 10 core digits if possible.
- * Accepts formats such as "+91 98665 96584", "919866596584", "09866596584", or "98665-96584".
+ * Accepts formats such as "+91 95505 51342", "919550551342", "09550551342", or "95505-51342".
  */
 export function normalizeIndianMobile(raw: string): string {
   const digits = raw.replace(/\D/g, "");

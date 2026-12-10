@@ -212,7 +212,7 @@ export const AIRPORT_FAQS = [
     id: "airport-booking",
     question: "How can I book an airport pickup or drop in Hyderabad?",
     answer:
-      "Complete our Airport Transfer Booking Form with your transfer type, pickup/drop location, travel date, flight details, and preferred vehicle to send a structured enquiry on WhatsApp (+91 98665 96584), or call +91 98665 96584 / +91 95505 51342.",
+      "Complete our Airport Transfer Booking Form with your transfer type, pickup/drop location, travel date, flight details, and preferred vehicle to send a structured enquiry on WhatsApp (+91 95505 51342), or call +91 95505 51342.",
   },
   {
     id: "rgia-coverage",

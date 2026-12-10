@@ -57,8 +57,7 @@ export default function TermsPage() {
                 Vehicle availability, trip routes, quotations, and applicable
                 booking terms are discussed and confirmed directly between the
                 traveller and the {BUSINESS_CONFIG.brandName} team via phone or
-                WhatsApp ({BUSINESS_CONFIG.phoneDisplay} /{" "}
-                {BUSINESS_CONFIG.secondaryPhoneDisplay}) prior to trip
+                WhatsApp ({BUSINESS_CONFIG.phoneDisplay}) prior to trip
                 commencement.
               </p>
             </div>

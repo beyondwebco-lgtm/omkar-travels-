@@ -358,7 +358,7 @@ export const WEDDING_FAQS = [
     id: "wedding-how-to-enquire",
     question: "How do I enquire about a luxury wedding car in Hyderabad?",
     answer:
-      "Fill out the Wedding & Event Booking Form with your preferred luxury car, event type, date, time, venue, and whether car decoration or guest transportation is needed. Submitting prepares a direct WhatsApp enquiry for +91 98665 96584 where our team confirms availability and pricing.",
+      "Fill out the Wedding & Event Booking Form with your preferred luxury car, event type, date, time, venue, and whether car decoration or guest transportation is needed. Submitting prepares a direct WhatsApp enquiry for +91 95505 51342 where our team confirms availability and pricing.",
   },
   {
     id: "wedding-decoration-policy",

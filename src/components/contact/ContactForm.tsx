@@ -240,18 +240,7 @@ export function ContactForm() {
                 className="inline-flex items-center gap-1.5 rounded-full bg-gold px-4 py-1.5 text-xs font-semibold text-navy hover:bg-gold-soft"
               >
                 <MessageCircle className="h-3.5 w-3.5" />
-                <span>WhatsApp ({BUSINESS_CONFIG.whatsappDisplay})</span>
-              </a>
-              <a
-                href={`https://wa.me/${BUSINESS_CONFIG.secondaryWhatsappNumber}?text=${encodeURIComponent(
-                  previewText
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-white/10 px-4 py-1.5 text-xs font-semibold text-pure-white hover:bg-white/20"
-              >
-                <MessageCircle className="h-3.5 w-3.5 text-gold" />
-                <span>WhatsApp ({BUSINESS_CONFIG.secondaryWhatsappDisplay})</span>
+                <span>Open WhatsApp</span>
               </a>
             </div>
           </div>

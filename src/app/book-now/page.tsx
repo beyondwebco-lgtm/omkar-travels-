@@ -30,7 +30,7 @@ export default function BookNowPage() {
       <PageBanner
         kicker="Booking Enquiry"
         title="Book Your Ride With Omkar Travels"
-        description="Complete the enquiry form below to generate a structured quotation request directly on WhatsApp (+91 98665 96584)."
+        description="Complete the enquiry form below to generate a structured quotation request directly on WhatsApp (+91 95505 51342)."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Book Your Ride" }]}
       />
 

@@ -194,13 +194,6 @@ export default async function VehicleDetailPage({
                   <Phone className="h-4 w-4 text-gold" aria-hidden="true" />
                   <span>Call {BUSINESS_CONFIG.phoneDisplay}</span>
                 </a>
-                <a
-                  href={BUSINESS_CONFIG.secondaryPhoneHref}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3 text-sm font-semibold text-pure-white hover:bg-white/10 transition-colors"
-                >
-                  <Phone className="h-4 w-4 text-gold" aria-hidden="true" />
-                  <span>Call {BUSINESS_CONFIG.secondaryPhoneDisplay}</span>
-                </a>
               </div>
             </div>
 

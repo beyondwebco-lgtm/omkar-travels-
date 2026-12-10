@@ -101,7 +101,7 @@ export function HeroSection() {
   }, []);
 
   const currentSlide = HERO_SLIDES[activeIndex];
-  const heroWhatsAppHref = `https://wa.me/${BUSINESS_CONFIG.secondaryWhatsappNumber}?text=${encodeURIComponent(
+  const heroWhatsAppHref = `https://wa.me/${BUSINESS_CONFIG.whatsappNumber}?text=${encodeURIComponent(
     "Hello Omkar Travels, I would like to enquire about a vehicle booking."
   )}`;
 
@@ -191,14 +191,14 @@ export function HeroSection() {
           {/* Direct Hero Call & WhatsApp Integration (+91 95505 51342) */}
           <div className="flex flex-wrap items-center gap-2.5 pt-1">
             <motion.a
-              href={BUSINESS_CONFIG.secondaryPhoneHref}
+              href={BUSINESS_CONFIG.phoneHref}
               whileHover={{ y: -1.5, scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              aria-label={`Call Omkar Travels at ${BUSINESS_CONFIG.secondaryPhoneDisplay}`}
+              aria-label={`Call Omkar Travels at ${BUSINESS_CONFIG.phoneDisplay}`}
               className="inline-flex items-center gap-2 rounded-full border border-gold/45 bg-navy/75 backdrop-blur-md px-4 py-2 text-xs sm:text-sm font-semibold text-pure-white hover:border-gold hover:bg-navy/90 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
             >
               <Phone className="h-3.5 w-3.5 text-gold shrink-0" aria-hidden="true" />
-              <span>Call: {BUSINESS_CONFIG.secondaryPhoneDisplay}</span>
+              <span>Call: {BUSINESS_CONFIG.phoneDisplay}</span>
             </motion.a>
             <motion.a
               href={heroWhatsAppHref}
@@ -206,14 +206,14 @@ export function HeroSection() {
               rel="noopener noreferrer"
               whileHover={{ y: -1.5, scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              aria-label={`WhatsApp Omkar Travels on ${BUSINESS_CONFIG.secondaryWhatsappDisplay}`}
+              aria-label={`WhatsApp Omkar Travels on ${BUSINESS_CONFIG.whatsappDisplay}`}
               className="inline-flex items-center gap-2 rounded-full border border-emerald-400/45 bg-emerald-500/15 backdrop-blur-md px-4 py-2 text-xs sm:text-sm font-semibold text-pure-white hover:bg-emerald-500/25 hover:border-emerald-300/65 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
             >
               <MessageCircle
                 className="h-3.5 w-3.5 text-emerald-300 shrink-0"
                 aria-hidden="true"
               />
-              <span>WhatsApp: {BUSINESS_CONFIG.secondaryWhatsappDisplay}</span>
+              <span>WhatsApp: {BUSINESS_CONFIG.whatsappDisplay}</span>
             </motion.a>
           </div>
         </div>

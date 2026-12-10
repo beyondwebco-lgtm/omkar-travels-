@@ -865,13 +865,6 @@ export function WeddingEventsExperience() {
               <span>{BUSINESS_CONFIG.phoneDisplay}</span>
             </a>
             <a
-              href={BUSINESS_CONFIG.secondaryPhoneHref}
-              className="inline-flex items-center gap-2 rounded-full border border-[#D8B673]/35 bg-white/5 px-5 py-3 text-sm font-semibold text-[#FAF6EE] hover:bg-white/15 transition-colors"
-            >
-              <Phone className="h-4 w-4 text-[#D8B673]" aria-hidden="true" />
-              <span>{BUSINESS_CONFIG.secondaryPhoneDisplay}</span>
-            </a>
-            <a
               href={weddingWhatsAppHref}
               target="_blank"
               rel="noopener noreferrer"

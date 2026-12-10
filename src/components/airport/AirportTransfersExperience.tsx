@@ -605,13 +605,6 @@ export function AirportTransfersExperience() {
               <span>{BUSINESS_CONFIG.phoneDisplay}</span>
             </a>
             <a
-              href={BUSINESS_CONFIG.secondaryPhoneHref}
-              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-5 py-3 text-sm font-semibold text-pure-white hover:bg-white/20 transition-colors"
-            >
-              <Phone className="h-4 w-4 text-gold" aria-hidden="true" />
-              <span>{BUSINESS_CONFIG.secondaryPhoneDisplay}</span>
-            </a>
-            <a
               href={defaultWhatsAppHref}
               target="_blank"
               rel="noopener noreferrer"

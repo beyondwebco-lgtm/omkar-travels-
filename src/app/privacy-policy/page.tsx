@@ -87,13 +87,6 @@ export default function PrivacyPolicyPage() {
                 >
                   {BUSINESS_CONFIG.phoneDisplay}
                 </a>{" "}
-                or{" "}
-                <a
-                  href={BUSINESS_CONFIG.secondaryPhoneHref}
-                  className="font-semibold text-brand-blue underline"
-                >
-                  {BUSINESS_CONFIG.secondaryPhoneDisplay}
-                </a>{" "}
                 or visit {BUSINESS_CONFIG.address.compact}
               </p>
             </div>

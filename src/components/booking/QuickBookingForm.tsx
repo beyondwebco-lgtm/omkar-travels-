@@ -966,8 +966,7 @@ export function QuickBookingForm({
                   Send Your Quotation Request on WhatsApp
                 </h3>
                 <p className="mt-1 text-sm text-pure-white/75">
-                  Our team at {BUSINESS_CONFIG.phoneDisplay} /{" "}
-                  {BUSINESS_CONFIG.secondaryPhoneDisplay} will review your
+                  Our team at {BUSINESS_CONFIG.phoneDisplay} will review your
                   details and confirm vehicle availability and quotation.
                 </p>
               </div>
@@ -996,18 +995,7 @@ export function QuickBookingForm({
                   className="inline-flex items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-xs sm:text-sm font-semibold text-navy hover:bg-gold-soft transition-colors"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  <span>WhatsApp ({BUSINESS_CONFIG.whatsappDisplay})</span>
-                </a>
-                <a
-                  href={`https://wa.me/${BUSINESS_CONFIG.secondaryWhatsappNumber}?text=${encodeURIComponent(
-                    previewText
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-gold/45 bg-white/10 px-4 py-2.5 text-xs sm:text-sm font-semibold text-pure-white hover:bg-white/20 transition-colors"
-                >
-                  <MessageCircle className="h-4 w-4 text-gold" aria-hidden="true" />
-                  <span>WhatsApp ({BUSINESS_CONFIG.secondaryWhatsappDisplay})</span>
+                  <span>Open WhatsApp Chat</span>
                 </a>
               </div>
             </div>
