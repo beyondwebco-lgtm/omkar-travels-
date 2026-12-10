@@ -19,7 +19,7 @@ export function FounderProfileSection({
     target: sectionRef,
     offset: ["start end", "end start"],
   });
-  const imageParallaxY = useTransform(scrollYProgress, [0, 1], [-18, 18]);
+  const imageParallaxY = useTransform(scrollYProgress, [0, 1], [0, 16]);
 
   return (
     <section
@@ -42,7 +42,7 @@ export function FounderProfileSection({
               <div className="relative aspect-[4/5] w-full overflow-hidden">
                 <motion.div
                   style={{ y: imageParallaxY }}
-                  className="absolute inset-[-20px] will-change-transform"
+                  className="absolute inset-x-0 top-0 -bottom-6 will-change-transform"
                 >
                   {portraitSrc ? (
                     <Image

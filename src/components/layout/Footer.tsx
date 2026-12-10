@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Phone, ShieldCheck, MessageCircle } from "lucide-react";
 import { BUSINESS_CONFIG, NAV_ITEMS } from "@/config/business";
@@ -10,19 +11,22 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand Column */}
           <div className="space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gold/15 border border-gold/40 text-gold font-heading font-bold text-lg">
-                OT
-              </div>
-              <div>
-                <p className="font-heading text-lg font-bold tracking-tight">
-                  {BUSINESS_CONFIG.brandName}
-                </p>
-                <p className="text-[11px] uppercase tracking-[0.18em] text-gold">
-                  Kompally · Hyderabad
-                </p>
-              </div>
-            </div>
+            <Link
+              href="/"
+              aria-label={`${BUSINESS_CONFIG.brandName} — Home`}
+              className="inline-block overflow-hidden rounded-2xl bg-pure-white p-2.5 shadow-md border border-gold/35"
+            >
+              <Image
+                src="/images/logo/omkar-logo.webp"
+                alt="Omkar Travels — Car Rentals, Airport Transfers, Events & Group Travel"
+                width={825}
+                height={295}
+                className="h-14 w-auto object-contain"
+              />
+            </Link>
+            <p className="text-[11px] uppercase tracking-[0.18em] text-gold font-semibold">
+              {BUSINESS_CONFIG.brandName} · Kompally, Hyderabad
+            </p>
             <p className="text-sm leading-relaxed text-pure-white/75">
               Serving your travel needs since {BUSINESS_CONFIG.establishedYear}.
               Registered passenger transportation and vehicle rental service

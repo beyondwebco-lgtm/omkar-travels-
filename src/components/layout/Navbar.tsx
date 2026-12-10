@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
@@ -47,18 +48,19 @@ export function Navbar() {
           {/* Brand Logo */}
           <Link
             href="/"
-            className="flex items-center gap-3 shrink-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-lg py-1"
+            aria-label={`${BUSINESS_CONFIG.brandName} — Home`}
+            className="flex items-center shrink-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-xl py-1"
           >
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gold/15 border border-gold/40 text-gold font-heading font-bold text-lg tracking-tight transition-transform duration-300 group-hover:scale-105">
-              OT
-            </div>
-            <div className="leading-tight">
-              <span className="block font-heading text-base sm:text-lg font-bold tracking-tight text-pure-white">
-                {BUSINESS_CONFIG.brandName}
-              </span>
-              <span className="block text-[11px] uppercase tracking-[0.18em] text-gold/90">
-                Kompally · Hyderabad
-              </span>
+            <div className="overflow-hidden rounded-xl bg-pure-white px-2.5 py-1 shadow-sm border border-gold/35 transition-transform duration-300 group-hover:scale-[1.03]">
+              <Image
+                src="/images/logo/omkar-logo.webp"
+                alt="Omkar Travels — Car Rentals, Airport Transfers, Events & Group Travel"
+                width={825}
+                height={295}
+                preload
+                loading="eager"
+                className="h-9 sm:h-11 w-auto object-contain"
+              />
             </div>
           </Link>
 
