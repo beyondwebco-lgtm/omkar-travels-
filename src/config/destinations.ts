@@ -79,6 +79,6 @@ export const DESTINATIONS: DestinationItem[] = [
     tripFocus: "Multi-day group road trips and vacation transportation",
     recommendedFleet: "Tempo Traveller 12+1 / 16+1, SML Luxury Bus",
     image: "/images/destinations/goa.webp",
-    imageAlt: "Palm-lined coastal horizon illustration representing Goa",
+    imageAlt: "Sunny tropical Goa beach cove framed by palm trees and coastal headland",
   },
 ];
