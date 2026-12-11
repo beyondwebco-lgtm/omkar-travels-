@@ -53,9 +53,7 @@ function VehicleCard({
           loading="lazy"
           sizes="(max-width: 640px) 88vw, (max-width: 1024px) 48vw, 33vw"
           onLoad={() => setLoaded(true)}
-          className={`object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105 ${
-            loaded ? "opacity-100" : "opacity-0"
-          }`}
+          className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
         />
         <div className="absolute inset-x-0 top-0 p-3.5 flex items-center justify-between gap-2">
           <span className="inline-flex items-center rounded-full bg-navy/85 backdrop-blur-md px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-gold border border-white/15">

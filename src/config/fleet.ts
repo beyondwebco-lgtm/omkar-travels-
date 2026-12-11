@@ -598,7 +598,7 @@ export const VEHICLES: Vehicle[] = [
     image: "/images/fleet/bmw.webp",
     luxuryImage: "/images/fleet/bmw.webp",
     imageAlt:
-      "Mineral white BMW executive luxury sedan in front three-quarter view",
+      "Metallic grey BMW 5 Series executive luxury sedan in front three-quarter view",
     imageNote:
       "Representative BMW luxury sedan photograph; exact series and color arranged by request.",
     gallery: [

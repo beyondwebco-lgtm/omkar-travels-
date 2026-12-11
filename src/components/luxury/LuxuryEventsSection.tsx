@@ -127,11 +127,9 @@ function LuxuryVehicleCard({
           loading="lazy"
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           onLoad={() => setLoaded(true)}
-          className={`object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.06] ${
-            loaded ? "opacity-100" : "opacity-0"
-          }`}
+          className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.06]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#08080C] via-transparent to-[#050507]/35" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#08080C]/55 via-transparent to-transparent" />
 
         {/* Subtle Overhead Spotlight Glow on Hover */}
         <div

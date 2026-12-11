@@ -142,9 +142,9 @@ export function HeroSection() {
           </motion.div>
         </AnimatePresence>
 
-        {/* Refined Cinematic Gradient Scrims */}
-        <div className="absolute inset-0 bg-gradient-to-r from-navy/95 via-navy/75 to-navy/30" />
-        <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/20 to-navy/60" />
+        {/* Refined Cinematic Gradient Scrims — keep vehicle bright & clearly visible */}
+        <div className="absolute inset-0 bg-gradient-to-r from-navy/88 via-navy/45 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-navy/85 via-transparent to-navy/30" />
       </div>
 
       {/* Hero Editorial Foreground */}
