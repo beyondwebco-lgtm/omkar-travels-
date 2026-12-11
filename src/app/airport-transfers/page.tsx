@@ -12,7 +12,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Book Hyderabad Airport taxi service, Innova Crysta & Luxury Airport Transfers, Tempo Traveller airport pickup, and group transportation to and from Rajiv Gandhi International Airport (RGIA), Shamshabad.",
   path: "/airport-transfers",
-  image: "/images/airport/airport-hero.webp",
+  image: "/images/services/airport-hero.webp",
 });
 
 export default function AirportTransfersPage() {

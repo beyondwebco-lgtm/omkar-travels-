@@ -39,7 +39,7 @@ function VehicleCard({
       className="group flex flex-col overflow-hidden rounded-3xl bg-pure-white border border-navy/10 shadow-[0_10px_30px_-14px_rgba(7,20,38,0.12)] hover:shadow-[0_24px_50px_-16px_rgba(7,20,38,0.2)] transition-shadow duration-300 min-w-[290px] sm:min-w-0 snap-start"
     >
       {/* Image Frame with Skeleton Placeholder & Hover Zoom */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-navy/5">
+      <div className="relative aspect-video w-full overflow-hidden bg-navy/5">
         {!loaded && (
           <div
             aria-hidden="true"
@@ -53,7 +53,7 @@ function VehicleCard({
           loading="lazy"
           sizes="(max-width: 640px) 88vw, (max-width: 1024px) 48vw, 33vw"
           onLoad={() => setLoaded(true)}
-          className={`object-cover transition-transform duration-500 ease-out group-hover:scale-105 ${
+          className={`object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105 ${
             loaded ? "opacity-100" : "opacity-0"
           }`}
         />

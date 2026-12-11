@@ -46,7 +46,7 @@ export function HomeWeddingSection() {
               <div className="group relative overflow-hidden rounded-[1.75rem] border border-[#D8B673]/35 bg-[#050608] shadow-[0_32px_80px_-24px_rgba(0,0,0,0.9)]">
                 <div className="relative aspect-[16/10] w-full overflow-hidden">
                   <Image
-                    src="/images/wedding/wedding-hero-palace.webp"
+                    src="/images/services/wedding-hero-palace.webp"
                     alt="Illustrative champagne Bentley and black Mercedes-Benz wedding cars outside a heritage wedding palace courtyard at twilight"
                     fill
                     loading="lazy"
@@ -78,7 +78,7 @@ export function HomeWeddingSection() {
                 <div className="group relative overflow-hidden rounded-2xl border border-[#D8B673]/25 bg-[#0F1016]">
                   <div className="relative aspect-[16/9] w-full overflow-hidden">
                     <Image
-                      src="/images/wedding/wedding-floral-mercedes.webp"
+                      src="/images/services/wedding-floral-mercedes.webp"
                       alt="Illustrative white Mercedes-Benz decorated with red roses and white orchids outside a wedding banquet entrance"
                       fill
                       loading="lazy"

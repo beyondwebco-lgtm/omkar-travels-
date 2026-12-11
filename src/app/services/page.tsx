@@ -15,7 +15,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Explore transportation services from Omkar Travels in Hyderabad: local car rentals, outstation trips, airport transfers, corporate travel, weddings, family tours, luxury buses, and events.",
   path: "/services",
-  image: "/images/hero/hero-sedan.webp",
+  image: "/images/services/hero-sedan.webp",
 });
 
 export default function ServicesPage() {

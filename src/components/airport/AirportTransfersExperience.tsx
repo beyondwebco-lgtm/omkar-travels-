@@ -105,7 +105,7 @@ export function AirportTransfersExperience() {
             className="absolute inset-0"
           >
             <Image
-              src="/images/airport/airport-hero.webp"
+              src="/images/services/airport-hero.webp"
               alt="Toyota Innova Crysta and executive black luxury sedan outside modern international airport terminal in Hyderabad at twilight"
               fill
               preload

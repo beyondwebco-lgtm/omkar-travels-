@@ -141,7 +141,7 @@ export function WeddingEventsExperience() {
             className="absolute inset-0"
           >
             <Image
-              src="/images/wedding/wedding-hero-palace.webp"
+              src="/images/services/wedding-hero-palace.webp"
               alt="Illustrative champagne Bentley and black Mercedes-Benz wedding cars outside a luxury palace courtyard in Hyderabad at twilight"
               fill
               preload

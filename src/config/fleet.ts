@@ -33,6 +33,13 @@ export const LUXURY_OTHER_VEHICLE_SLUG = "other-luxury-cars";
 export const LUXURY_OTHER_VEHICLE_LABEL =
   "Other Luxury Cars — Available on Request";
 
+export interface VehicleGalleryItem {
+  src: string;
+  alt: string;
+  label: string;
+  isRepresentative?: boolean;
+}
+
 export interface Vehicle {
   slug: string;
   name: string;
@@ -51,6 +58,7 @@ export interface Vehicle {
   luxuryImage?: string;
   imageAlt: string;
   imageNote?: string;
+  gallery?: VehicleGalleryItem[];
   ctaLabel: "Book Now" | "Enquire Now";
 }
 
@@ -78,8 +86,11 @@ export const VEHICLES: Vehicle[] = [
       "Small family city & outstation travel",
       "Rajiv Gandhi International Airport transfers",
     ],
-    image: "/images/vehicles/swift-dzire.webp",
-    imageAlt: "Pearl white Maruti Suzuki Swift Dzire sedan on a modern urban avenue in Hyderabad",
+    image: "/images/fleet/swift-dzire.webp",
+    imageAlt:
+      "Pearl white Maruti Suzuki Swift Dzire sedan in front three-quarter view outside a modern corporate building",
+    imageNote:
+      "Representative fleet photograph; exterior color and trim may vary by assignment.",
     ctaLabel: "Book Now",
   },
   {
@@ -105,8 +116,11 @@ export const VEHICLES: Vehicle[] = [
       "Long-distance outstation journeys",
       "Corporate and personal day rentals",
     ],
-    image: "/images/vehicles/toyota-etios.webp",
-    imageAlt: "Metallic silver Toyota Etios sedan parked on a modern paved street",
+    image: "/images/fleet/toyota-etios.webp",
+    imageAlt:
+      "Metallic silver Toyota Etios sedan in front three-quarter view on a modern urban avenue",
+    imageNote:
+      "Representative fleet photograph; exterior color and trim may vary by assignment.",
     ctaLabel: "Book Now",
   },
   {
@@ -132,8 +146,25 @@ export const VEHICLES: Vehicle[] = [
       "Intercity highway travel",
       "Airport pickups for larger families",
     ],
-    image: "/images/vehicles/toyota-innova.webp",
-    imageAlt: "Silver metallic Toyota Innova 7+1 Seater MPV in right-front three-quarter view",
+    image: "/images/fleet/toyota-innova.webp",
+    imageAlt:
+      "Metallic silver Toyota Innova 7+1 Seater MPV in front three-quarter view outside contemporary commercial architecture",
+    imageNote:
+      "Representative fleet photograph; exterior color and trim may vary by assignment.",
+    gallery: [
+      {
+        src: "/images/fleet/toyota-innova.webp",
+        alt: "Metallic silver Toyota Innova 7+1 Seater MPV front three-quarter exterior view",
+        label: "Front Three-Quarter",
+        isRepresentative: true,
+      },
+      {
+        src: "/images/fleet/gallery/innova-crysta-interior.webp",
+        alt: "Toyota Innova right-hand-drive dashboard and front cabin layout",
+        label: "Dashboard & Cabin",
+        isRepresentative: true,
+      },
+    ],
     ctaLabel: "Enquire Now",
   },
   {
@@ -159,8 +190,37 @@ export const VEHICLES: Vehicle[] = [
       "Premium family outstation trips",
       "VIP airport transfers",
     ],
-    image: "/images/vehicles/innova-crysta-6.webp",
-    imageAlt: "Pearl white Toyota Innova Crysta MPV driving on a Hyderabad expressway at twilight",
+    image: "/images/fleet/innova-crysta-6.webp",
+    imageAlt:
+      "Pearl white Toyota Innova Crysta 6+1 Seater MPV in front three-quarter view outside a modern glass-and-stone building",
+    imageNote:
+      "Representative fleet photograph; actual vehicle color and interior trim may vary by assignment.",
+    gallery: [
+      {
+        src: "/images/fleet/innova-crysta-6.webp",
+        alt: "Pearl white Toyota Innova Crysta 6+1 front three-quarter exterior",
+        label: "Front Three-Quarter",
+        isRepresentative: true,
+      },
+      {
+        src: "/images/fleet/gallery/innova-crysta-side.webp",
+        alt: "Pearl white Toyota Innova Crysta full side profile showing three-row cabin length",
+        label: "Side Profile",
+        isRepresentative: true,
+      },
+      {
+        src: "/images/fleet/gallery/innova-crysta-rear.webp",
+        alt: "Pearl white Toyota Innova Crysta rear three-quarter exterior and tailgate",
+        label: "Rear Exterior",
+        isRepresentative: true,
+      },
+      {
+        src: "/images/fleet/gallery/innova-crysta-interior.webp",
+        alt: "Toyota Innova Crysta right-hand-drive dashboard, infotainment, and front seating",
+        label: "Dashboard & Interior",
+        isRepresentative: true,
+      },
+    ],
     ctaLabel: "Enquire Now",
   },
   {
@@ -186,8 +246,37 @@ export const VEHICLES: Vehicle[] = [
       "Small-group outstation travel",
       "Wedding guest & VIP logistics",
     ],
-    image: "/images/vehicles/innova-crysta-7.webp",
-    imageAlt: "Pearl white Toyota Innova Crysta 7+1 Seater MPV exterior profile",
+    image: "/images/fleet/innova-crysta-7.webp",
+    imageAlt:
+      "Metallic silver Toyota Innova Crysta 7+1 Seater MPV in front three-quarter view at a modern hotel portico",
+    imageNote:
+      "Representative fleet photograph; actual vehicle color and interior trim may vary by assignment.",
+    gallery: [
+      {
+        src: "/images/fleet/innova-crysta-7.webp",
+        alt: "Metallic silver Toyota Innova Crysta 7+1 front three-quarter exterior",
+        label: "Front Three-Quarter",
+        isRepresentative: true,
+      },
+      {
+        src: "/images/fleet/gallery/innova-crysta-side.webp",
+        alt: "Toyota Innova Crysta full side profile",
+        label: "Side Profile",
+        isRepresentative: true,
+      },
+      {
+        src: "/images/fleet/gallery/innova-crysta-rear.webp",
+        alt: "Toyota Innova Crysta rear three-quarter exterior",
+        label: "Rear Exterior",
+        isRepresentative: true,
+      },
+      {
+        src: "/images/fleet/gallery/innova-crysta-interior.webp",
+        alt: "Toyota Innova Crysta right-hand-drive dashboard and cabin interior",
+        label: "Dashboard & Interior",
+        isRepresentative: true,
+      },
+    ],
     ctaLabel: "Enquire Now",
   },
   {
@@ -213,8 +302,11 @@ export const VEHICLES: Vehicle[] = [
       "Family functions & wedding travel",
       "Team outings from Hyderabad",
     ],
-    image: "/images/vehicles/tempo-traveller-12.webp",
-    imageAlt: "Pearl white Force Tempo Traveller 12+1 Seater parked at a modern paved courtyard",
+    image: "/images/fleet/tempo-traveller-12.webp",
+    imageAlt:
+      "White Force Tempo Traveller 12+1 Seater high-roof minibus in front three-quarter view at a sunlit resort plaza",
+    imageNote:
+      "Representative fleet photograph showcasing the 12+1 high-roof configuration.",
     ctaLabel: "Enquire Now",
   },
   {
@@ -240,8 +332,11 @@ export const VEHICLES: Vehicle[] = [
       "Extended family group tours",
       "Interstate pilgrimage & weekend trips",
     ],
-    image: "/images/vehicles/tempo-traveller-16.webp",
-    imageAlt: "Pearl white Force Tempo Traveller 16+1 Seater at a modern travel hub",
+    image: "/images/fleet/tempo-traveller-16.webp",
+    imageAlt:
+      "White Force Tempo Traveller 16+1 Seater long-wheelbase minibus in front three-quarter view at an open travel plaza",
+    imageNote:
+      "Representative fleet photograph showcasing the extended 16+1 wheelbase configuration.",
     ctaLabel: "Enquire Now",
   },
   {
@@ -267,8 +362,25 @@ export const VEHICLES: Vehicle[] = [
       "Private wedding & reception guest transfers",
       "Premium small-batch group tours",
     ],
-    image: "/images/vehicles/sml-luxury-bus-21.webp",
-    imageAlt: "Pearl white SML Ultra Luxury 21+1 Seater mini coach bus with subtle gold trim",
+    image: "/images/fleet/sml-luxury-bus-21.webp",
+    imageAlt:
+      "White and champagne-gold SML Ultra Luxury 21+1 Seater midi coach bus in front three-quarter view at a modern travel terminal",
+    imageNote:
+      "Representative fleet photograph; coach livery and seating upholstery may vary by vehicle.",
+    gallery: [
+      {
+        src: "/images/fleet/sml-luxury-bus-21.webp",
+        alt: "SML Ultra Luxury 21+1 Seater midi coach front three-quarter exterior",
+        label: "Front Three-Quarter",
+        isRepresentative: true,
+      },
+      {
+        src: "/images/fleet/gallery/coach-interior.webp",
+        alt: "Representative reclining coach passenger seating aisle with overhead luggage racks",
+        label: "Passenger Seating",
+        isRepresentative: true,
+      },
+    ],
     ctaLabel: "Enquire Now",
   },
   {
@@ -294,8 +406,25 @@ export const VEHICLES: Vehicle[] = [
       "Educational & corporate group tours",
       "Special occasion group travel",
     ],
-    image: "/images/vehicles/sml-luxury-bus-27.webp",
-    imageAlt: "Metallic silver-white SML Ultra Luxury 27+1 Seater midi coach bus on an avenue",
+    image: "/images/fleet/sml-luxury-bus-27.webp",
+    imageAlt:
+      "White and deep-navy SML Ultra Luxury 27+1 Seater coach bus in front three-quarter view at a modern architectural hub",
+    imageNote:
+      "Representative fleet photograph; coach livery and seating upholstery may vary by vehicle.",
+    gallery: [
+      {
+        src: "/images/fleet/sml-luxury-bus-27.webp",
+        alt: "SML Ultra Luxury 27+1 Seater coach front three-quarter exterior",
+        label: "Front Three-Quarter",
+        isRepresentative: true,
+      },
+      {
+        src: "/images/fleet/gallery/coach-interior.webp",
+        alt: "Representative reclining coach passenger seating aisle with overhead luggage racks",
+        label: "Passenger Seating",
+        isRepresentative: true,
+      },
+    ],
     ctaLabel: "Enquire Now",
   },
   {
@@ -321,8 +450,25 @@ export const VEHICLES: Vehicle[] = [
       "Wedding baraat and guest shuttles",
       "Large group tours from Hyderabad",
     ],
-    image: "/images/vehicles/bus-40-seater.webp",
-    imageAlt: "White and midnight-navy 40-Seater full-size luxury passenger coach bus",
+    image: "/images/fleet/bus-40-seater.webp",
+    imageAlt:
+      "Pearl white and navy-gold 40-Seater AC Luxury Coach bus in front three-quarter view at a modern travel terminal",
+    imageNote:
+      "Representative fleet photograph; coach livery and interior layout may vary by assignment.",
+    gallery: [
+      {
+        src: "/images/fleet/bus-40-seater.webp",
+        alt: "40-Seater AC Luxury Coach bus front three-quarter exterior",
+        label: "Front Three-Quarter",
+        isRepresentative: true,
+      },
+      {
+        src: "/images/fleet/gallery/coach-interior.webp",
+        alt: "Representative 2+2 reclining passenger seating and overhead luggage racks",
+        label: "Passenger Seating",
+        isRepresentative: true,
+      },
+    ],
     ctaLabel: "Enquire Now",
   },
   {
@@ -348,8 +494,25 @@ export const VEHICLES: Vehicle[] = [
       "Major corporate & institutional events",
       "Multi-day intercity group tours",
     ],
-    image: "/images/vehicles/bus-50-seater.webp",
-    imageAlt: "Full-length white and midnight-navy 50-Seater intercity passenger coach bus",
+    image: "/images/fleet/bus-50-seater.webp",
+    imageAlt:
+      "Pearl white and metallic silver 50-Seater AC Luxury Touring Coach bus in front three-quarter view at a convention plaza",
+    imageNote:
+      "Representative fleet photograph; coach livery and interior layout may vary by assignment.",
+    gallery: [
+      {
+        src: "/images/fleet/bus-50-seater.webp",
+        alt: "50-Seater AC Luxury Touring Coach front three-quarter exterior",
+        label: "Front Three-Quarter",
+        isRepresentative: true,
+      },
+      {
+        src: "/images/fleet/gallery/coach-interior.webp",
+        alt: "Representative full-size luxury coach passenger seating and overhead storage",
+        label: "Passenger Seating",
+        isRepresentative: true,
+      },
+    ],
     ctaLabel: "Enquire Now",
   },
   {
@@ -381,9 +544,26 @@ export const VEHICLES: Vehicle[] = [
       "Corporate Events",
       "VIP Transportation",
     ],
-    image: "/images/vehicles/toyota-fortuner.webp",
-    luxuryImage: "/images/vehicles/toyota-fortuner-luxury.webp",
-    imageAlt: "Pearl white Toyota Fortuner SUV with urban skyline in the background",
+    image: "/images/fleet/toyota-fortuner.webp",
+    luxuryImage: "/images/fleet/toyota-fortuner.webp",
+    imageAlt:
+      "Pearl white Toyota Fortuner Legender SUV in front three-quarter view beneath a five-star hotel portico",
+    imageNote:
+      "Representative luxury SUV photograph; variant and color subject to availability.",
+    gallery: [
+      {
+        src: "/images/fleet/toyota-fortuner.webp",
+        alt: "Pearl white Toyota Fortuner Legender front three-quarter exterior",
+        label: "Front Three-Quarter",
+        isRepresentative: true,
+      },
+      {
+        src: "/images/fleet/gallery/fortuner-interior.webp",
+        alt: "Toyota Fortuner right-hand-drive dashboard and leather cabin interior",
+        label: "Dashboard & Interior",
+        isRepresentative: true,
+      },
+    ],
     ctaLabel: "Enquire Now",
   },
   {
@@ -415,9 +595,26 @@ export const VEHICLES: Vehicle[] = [
       "Engagements & Receptions",
       "Pre-Wedding Photoshoots",
     ],
-    image: "/images/vehicles/bmw.webp",
-    luxuryImage: "/images/vehicles/bmw-luxury.webp",
-    imageAlt: "White BMW luxury sedan front view",
+    image: "/images/fleet/bmw.webp",
+    luxuryImage: "/images/fleet/bmw.webp",
+    imageAlt:
+      "Mineral white BMW executive luxury sedan in front three-quarter view",
+    imageNote:
+      "Representative BMW luxury sedan photograph; exact series and color arranged by request.",
+    gallery: [
+      {
+        src: "/images/fleet/bmw.webp",
+        alt: "White BMW luxury sedan front three-quarter exterior",
+        label: "Front Three-Quarter",
+        isRepresentative: true,
+      },
+      {
+        src: "/images/fleet/gallery/bmw-side.webp",
+        alt: "Metallic grey BMW luxury sedan side profile",
+        label: "Side Profile",
+        isRepresentative: true,
+      },
+    ],
     ctaLabel: "Enquire Now",
   },
   {
@@ -449,9 +646,26 @@ export const VEHICLES: Vehicle[] = [
       "Corporate Events",
       "Birthday & Anniversary Celebrations",
     ],
-    image: "/images/vehicles/audi.webp",
-    luxuryImage: "/images/vehicles/audi-luxury.webp",
-    imageAlt: "Dark blue Audi luxury sedan three-quarter front view",
+    image: "/images/fleet/audi.webp",
+    luxuryImage: "/images/fleet/audi.webp",
+    imageAlt:
+      "Metallic grey Audi flagship luxury sedan in front three-quarter view inside a luxury showroom",
+    imageNote:
+      "Representative Audi luxury sedan photograph; exact model and color arranged by request.",
+    gallery: [
+      {
+        src: "/images/fleet/audi.webp",
+        alt: "Metallic grey Audi luxury sedan front three-quarter showroom view",
+        label: "Front Three-Quarter",
+        isRepresentative: true,
+      },
+      {
+        src: "/images/fleet/gallery/audi-interior.webp",
+        alt: "Audi right-hand-drive cockpit dashboard and dual-screen interior",
+        label: "Dashboard & Interior",
+        isRepresentative: true,
+      },
+    ],
     ctaLabel: "Enquire Now",
   },
   {
@@ -483,9 +697,12 @@ export const VEHICLES: Vehicle[] = [
       "Pre-Wedding Photoshoots",
       "Special Occasions",
     ],
-    image: "/images/vehicles/jaguar-xf.webp",
-    luxuryImage: "/images/vehicles/jaguar-xf-luxury.webp",
-    imageAlt: "White Jaguar XF luxury sedan in three-quarter front view",
+    image: "/images/fleet/jaguar-xf.webp",
+    luxuryImage: "/images/fleet/jaguar-xf.webp",
+    imageAlt:
+      "Fuji white Jaguar XF luxury sedan in front three-quarter view inside an architectural showroom",
+    imageNote:
+      "Representative Jaguar XF photograph; exterior color subject to availability.",
     ctaLabel: "Enquire Now",
   },
   {
@@ -517,9 +734,26 @@ export const VEHICLES: Vehicle[] = [
       "VIP Transportation",
       "Engagements & Receptions",
     ],
-    image: "/images/vehicles/jaguar-xjl.webp",
-    luxuryImage: "/images/vehicles/jaguar-xjl-luxury.webp",
-    imageAlt: "Dark metallic Jaguar XJL flagship luxury sedan front view",
+    image: "/images/fleet/jaguar-xjl.webp",
+    luxuryImage: "/images/fleet/jaguar-xjl.webp",
+    imageAlt:
+      "Deep claret metallic Jaguar XJL long-wheelbase flagship sedan in front three-quarter view",
+    imageNote:
+      "Representative Jaguar XJL photograph; exterior color subject to availability.",
+    gallery: [
+      {
+        src: "/images/fleet/jaguar-xjl.webp",
+        alt: "Jaguar XJL long-wheelbase sedan front three-quarter exterior",
+        label: "Front Three-Quarter",
+        isRepresentative: true,
+      },
+      {
+        src: "/images/fleet/gallery/jaguar-xjl-rear.webp",
+        alt: "Jaguar XJL rear three-quarter exterior showing signature LED tail lamps",
+        label: "Rear Exterior",
+        isRepresentative: true,
+      },
+    ],
     ctaLabel: "Enquire Now",
   },
   {
@@ -551,9 +785,32 @@ export const VEHICLES: Vehicle[] = [
       "VIP Transportation",
       "Wedding Car Rentals",
     ],
-    image: "/images/vehicles/mercedes-benz.webp",
-    luxuryImage: "/images/vehicles/mercedes-benz-luxury.webp",
-    imageAlt: "White Mercedes-Benz luxury vehicle in three-quarter front view",
+    image: "/images/fleet/mercedes-benz.webp",
+    luxuryImage: "/images/fleet/mercedes-benz.webp",
+    imageAlt:
+      "Obsidian black Mercedes-Benz S-Class luxury sedan parked at a five-star hotel entrance at dusk",
+    imageNote:
+      "Representative Mercedes-Benz luxury sedan photograph; exact class and color arranged by request.",
+    gallery: [
+      {
+        src: "/images/fleet/mercedes-benz.webp",
+        alt: "Obsidian black Mercedes-Benz S-Class at five-star hotel entrance",
+        label: "Front Three-Quarter",
+        isRepresentative: true,
+      },
+      {
+        src: "/images/fleet/gallery/mercedes-interior.webp",
+        alt: "Mercedes-Benz S-Class quilted leather dashboard and front cabin",
+        label: "Dashboard & Interior",
+        isRepresentative: true,
+      },
+      {
+        src: "/images/fleet/gallery/mercedes-rear-seats.webp",
+        alt: "Mercedes-Benz S-Class executive rear passenger seating with screens",
+        label: "Passenger Seating",
+        isRepresentative: true,
+      },
+    ],
     ctaLabel: "Enquire Now",
   },
   {
@@ -585,9 +842,12 @@ export const VEHICLES: Vehicle[] = [
       "Special Occasions",
       "Pre-Wedding Photoshoots",
     ],
-    image: "/images/vehicles/bentley.webp",
-    luxuryImage: "/images/vehicles/bentley-luxury.webp",
-    imageAlt: "Rose-champagne Bentley luxury vehicle in three-quarter front view",
+    image: "/images/fleet/bentley.webp",
+    luxuryImage: "/images/fleet/bentley.webp",
+    imageAlt:
+      "Onyx black Bentley Flying Spur ultra-luxury sedan in front three-quarter view outside a modern glass showroom",
+    imageNote:
+      "Representative Bentley photograph; arranged exclusively via advance enquiry.",
     ctaLabel: "Enquire Now",
   },
 ];

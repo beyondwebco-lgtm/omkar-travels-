@@ -11,7 +11,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Explore Omkar Travels Luxury & Event Cars in Hyderabad: Toyota Fortuner, BMW, Audi, Jaguar XF, Jaguar XJL, Mercedes-Benz, Bentley, and other luxury cars on request for weddings, engagements, corporate events, and VIP transportation.",
   path: "/luxury-events",
-  image: "/images/vehicles/bentley.webp",
+  image: "/images/fleet/bentley.webp",
 });
 
 export default function LuxuryEventsPage() {

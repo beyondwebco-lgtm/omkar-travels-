@@ -20,7 +20,7 @@ export function AboutSection() {
             <div className="relative overflow-hidden rounded-3xl bg-navy shadow-[0_24px_60px_-20px_rgba(7,20,38,0.28)] border border-navy/10">
               <div className="relative aspect-[4/3] w-full">
                 <Image
-                  src="/images/about/about-fleet.webp"
+                  src="/images/services/about-fleet.webp"
                   alt="Omkar Travels executive fleet lineup including Innova Crysta, Swift Dzire sedan, and Tempo Traveller outside a modern corporate plaza"
                   fill
                   loading="lazy"

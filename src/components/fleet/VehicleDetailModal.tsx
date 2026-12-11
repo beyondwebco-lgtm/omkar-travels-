@@ -65,13 +65,13 @@ export function VehicleDetailModal({
               <X className="h-5 w-5" aria-hidden="true" />
             </button>
 
-            <div className="relative aspect-[16/9] w-full bg-navy overflow-hidden">
+            <div className="relative aspect-video w-full bg-navy overflow-hidden">
               <Image
-                src={vehicle.image}
+                src={vehicle.isLuxury ? (vehicle.luxuryImage ?? vehicle.image) : vehicle.image}
                 alt={vehicle.imageAlt}
                 fill
                 sizes="(max-width: 768px) 100vw, 768px"
-                className="object-cover"
+                className="object-cover object-center"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-navy/85 via-transparent to-transparent" />
               <div className="absolute bottom-4 left-5 right-5 flex flex-wrap items-center justify-between gap-2">

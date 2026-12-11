@@ -20,28 +20,28 @@ const HERO_SLIDES = [
     id: "innova-crysta",
     label: "Toyota Innova Crysta",
     category: "Executive MPV",
-    image: "/images/hero/hero-innova-crysta.webp",
-    alt: "Pearl white Toyota Innova Crysta traveling smoothly along a modern Hyderabad expressway at twilight",
+    image: "/images/services/hero-innova-crysta.webp",
+    alt: "Pearl white Toyota Innova Crysta MPV parked outside a modern glass-and-stone building in golden-hour daylight",
   },
   {
     id: "sedans",
     label: "Sedan Vehicles",
     category: "City & Airport Comfort",
-    image: "/images/hero/hero-sedan.webp",
+    image: "/images/services/hero-sedan.webp",
     alt: "Pearl white Maruti Suzuki Swift Dzire sedan cruising along an upscale Hyderabad avenue at dusk",
   },
   {
     id: "tempo-travellers",
     label: "Tempo Travellers",
     category: "12+1 & 16+1 Group Tours",
-    image: "/images/hero/hero-tempo-traveller.webp",
+    image: "/images/services/hero-tempo-traveller.webp",
     alt: "Modern white Force Tempo Traveller tourist van cruising along a scenic Indian highway at sunrise",
   },
   {
     id: "luxury-buses",
     label: "Luxury Passenger Buses",
     category: "21+1 to 50-Seater Coaches",
-    image: "/images/hero/hero-luxury-bus.webp",
+    image: "/images/services/hero-luxury-bus.webp",
     alt: "Modern white and midnight-navy luxury passenger coach bus on an Indian expressway at dusk",
   },
 ] as const;
@@ -143,8 +143,8 @@ export function HeroSection() {
         </AnimatePresence>
 
         {/* Refined Cinematic Gradient Scrims */}
-        <div className="absolute inset-0 bg-gradient-to-r from-navy/92 via-navy/68 to-navy/25" />
-        <div className="absolute inset-0 bg-gradient-to-t from-navy via-transparent to-navy/55" />
+        <div className="absolute inset-0 bg-gradient-to-r from-navy/95 via-navy/75 to-navy/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/20 to-navy/60" />
       </div>
 
       {/* Hero Editorial Foreground */}

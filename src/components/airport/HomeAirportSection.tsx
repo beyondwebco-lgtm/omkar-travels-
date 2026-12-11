@@ -138,7 +138,7 @@ export function HomeAirportSection() {
             <div className="group relative overflow-hidden rounded-3xl border border-white/15 bg-navy-elevated shadow-[0_28px_70px_-20px_rgba(0,0,0,0.65)]">
               <div className="relative aspect-[16/10] w-full overflow-hidden">
                 <Image
-                  src="/images/airport/airport-pickup.webp"
+                  src="/images/services/airport-pickup.webp"
                   alt="Pearl white Toyota Innova Crysta with travel luggage outside a modern airport arrival terminal in Hyderabad"
                   fill
                   loading="lazy"

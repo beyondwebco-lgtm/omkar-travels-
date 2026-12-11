@@ -130,7 +130,7 @@ export function HomeDoctorSection() {
             <div className="group relative overflow-hidden rounded-3xl border border-navy/10 bg-navy shadow-[0_24px_60px_-20px_rgba(7,20,38,0.28)]">
               <div className="relative aspect-[16/10] w-full overflow-hidden">
                 <Image
-                  src="/images/doctor/doctor-commute.webp"
+                  src="/images/services/doctor-commute.webp"
                   alt="Indian doctors walking toward an executive sedan and Toyota Innova Crysta outside a contemporary hospital campus"
                   fill
                   loading="lazy"

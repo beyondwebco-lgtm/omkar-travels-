@@ -12,7 +12,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Daily home-to-hospital cab services for doctors, monthly commuter plans, medical conference travel, and hospital staff buses in Kompally and across Hyderabad.",
   path: "/doctor-transportation",
-  image: "/images/doctor/doctor-hero.webp",
+  image: "/images/services/doctor-hero.webp",
 });
 
 export default function DoctorTransportationPage() {

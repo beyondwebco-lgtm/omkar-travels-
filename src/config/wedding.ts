@@ -153,7 +153,7 @@ export const WEDDING_DECORATION_OPTIONS = [
     title: "Floral Car Decoration",
     description:
       "Classic fresh-flower arrangements styled gracefully across the bonnet and door handles as an optional enquiry.",
-    image: "/images/wedding/wedding-floral-mercedes.webp",
+    image: "/images/services/wedding-floral-mercedes.webp",
     imageAlt:
       "Illustrative luxury white Mercedes-Benz dressed with red roses and white orchids under a wedding portico",
   },
@@ -162,7 +162,7 @@ export const WEDDING_DECORATION_OPTIONS = [
     title: "Rose-Themed Decoration",
     description:
       "Romantic red, blush, or ivory rose compositions paired with fine satin ribbons tailored to event themes.",
-    image: "/images/wedding/wedding-hero-palace.webp",
+    image: "/images/services/wedding-hero-palace.webp",
     imageAlt:
       "Illustrative champagne Bentley and black Mercedes-Benz with ivory rose bonnet garland outside a heritage palace courtyard",
   },
@@ -171,7 +171,7 @@ export const WEDDING_DECORATION_OPTIONS = [
     title: "Traditional Indian Wedding Decoration",
     description:
       "Vibrant marigold, jasmine, and rose wedding garlands suited for auspicious Hindu ceremonies and baraats.",
-    image: "/images/wedding/wedding-floral-mercedes.webp",
+    image: "/images/services/wedding-floral-mercedes.webp",
     imageAlt:
       "Illustrative Indian wedding luxury car floral garland arrangement at a grand banquet entrance",
   },
@@ -180,7 +180,7 @@ export const WEDDING_DECORATION_OPTIONS = [
     title: "Minimal Luxury Decoration",
     description:
       "Understated pastel florals and discreet mirror accents crafted to preserve the vehicle's clean silhouette.",
-    image: "/images/wedding/wedding-minimal-jaguar.webp",
+    image: "/images/services/wedding-minimal-jaguar.webp",
     imageAlt:
       "Illustrative white Jaguar luxury wedding car with minimalist pastel rose accents at dusk",
   },
@@ -189,7 +189,7 @@ export const WEDDING_DECORATION_OPTIONS = [
     title: "Customized Wedding Decoration",
     description:
       "Share your wedding palette or florist brief in your enquiry so our team can coordinate availability.",
-    image: "/images/wedding/wedding-hero-palace.webp",
+    image: "/images/services/wedding-hero-palace.webp",
     imageAlt:
       "Illustrative bespoke decorated luxury wedding vehicles at a twilight reception venue",
   },
@@ -198,7 +198,7 @@ export const WEDDING_DECORATION_OPTIONS = [
     title: "Undecorated Luxury Cars",
     description:
       "Factory-finish luxury vehicles ideal for corporate galas, VIP arrivals, receptions, and editorial shoots.",
-    image: "/images/vehicles/bentley-luxury.webp",
+    image: "/images/fleet/bentley.webp",
     imageAlt:
       "Undecorated Bentley luxury SUV displayed in a champagne showroom setting",
   },
@@ -282,7 +282,7 @@ export const WEDDING_GALLERY_ITEMS: WeddingGalleryItem[] = [
     category: "Wedding Arrivals",
     caption:
       "Illustrative showcase: Bentley and Mercedes-Benz outside a heritage wedding palace courtyard.",
-    image: "/images/wedding/wedding-hero-palace.webp",
+    image: "/images/services/wedding-hero-palace.webp",
     imageAlt:
       "Illustrative champagne Bentley and black Mercedes-Benz parked outside a heritage wedding palace entrance at twilight",
   },
@@ -292,7 +292,7 @@ export const WEDDING_GALLERY_ITEMS: WeddingGalleryItem[] = [
     category: "Decorated Cars",
     caption:
       "Illustrative showcase: White Mercedes-Benz styled with roses and orchids under a banquet portico.",
-    image: "/images/wedding/wedding-floral-mercedes.webp",
+    image: "/images/services/wedding-floral-mercedes.webp",
     imageAlt:
       "Illustrative decorated white Mercedes-Benz wedding car with floral rose arrangement at a luxury hotel entrance",
   },
@@ -302,7 +302,7 @@ export const WEDDING_GALLERY_ITEMS: WeddingGalleryItem[] = [
     category: "Decorated Cars",
     caption:
       "Illustrative showcase: Pearl-white Jaguar sedan dressed with minimal pastel floral accents.",
-    image: "/images/wedding/wedding-minimal-jaguar.webp",
+    image: "/images/services/wedding-minimal-jaguar.webp",
     imageAlt:
       "Illustrative white Jaguar luxury wedding car with minimalist pastel rose floral trim outside a modern venue",
   },
@@ -312,7 +312,7 @@ export const WEDDING_GALLERY_ITEMS: WeddingGalleryItem[] = [
     category: "Luxury Marques",
     caption:
       "Illustrative showcase: Bentley bespoke luxury vehicle for weddings, VIPs, and grand entrances.",
-    image: "/images/vehicles/bentley-luxury.webp",
+    image: "/images/fleet/bentley.webp",
     imageAlt: "Bentley luxury vehicle in a refined champagne evening showcase",
   },
   {
@@ -321,7 +321,7 @@ export const WEDDING_GALLERY_ITEMS: WeddingGalleryItem[] = [
     category: "Wedding Arrivals",
     caption:
       "Illustrative showcase: Long-wheelbase Jaguar XJL executive silhouette for bridal entries.",
-    image: "/images/vehicles/jaguar-xjl-luxury.webp",
+    image: "/images/fleet/jaguar-xjl.webp",
     imageAlt: "Jaguar XJL luxury wedding sedan displayed against a dramatic evening backdrop",
   },
   {
@@ -330,7 +330,7 @@ export const WEDDING_GALLERY_ITEMS: WeddingGalleryItem[] = [
     category: "Luxury Marques",
     caption:
       "Illustrative showcase: Modern BMW and Audi styling suited for receptions and VIP corporate events.",
-    image: "/images/vehicles/bmw-luxury.webp",
+    image: "/images/fleet/bmw.webp",
     imageAlt: "BMW luxury event sedan illuminated in an upscale twilight setting",
   },
   {
@@ -339,7 +339,7 @@ export const WEDDING_GALLERY_ITEMS: WeddingGalleryItem[] = [
     category: "Luxury Marques",
     caption:
       "Illustrative showcase: Sleek Audi sedan tailored for engagements, shoots, and executive travel.",
-    image: "/images/vehicles/audi-luxury.webp",
+    image: "/images/fleet/audi.webp",
     imageAlt: "Audi luxury sedan presented in a dark champagne showroom ambiance",
   },
   {
@@ -348,7 +348,7 @@ export const WEDDING_GALLERY_ITEMS: WeddingGalleryItem[] = [
     category: "Guest Coaches",
     caption:
       "Illustrative showcase: Organized multi-passenger buses for wedding guest shuttles and baraats.",
-    image: "/images/hero/hero-luxury-bus.webp",
+    image: "/images/services/hero-luxury-bus.webp",
     imageAlt: "Luxury passenger coach bus for coordinated wedding guest and group transportation",
   },
 ];

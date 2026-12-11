@@ -11,7 +11,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Submit your journey details to request availability and a travel quotation from Omkar Travels in Kompally, Hyderabad via WhatsApp.",
   path: "/book-now",
-  image: "/images/hero/hero-innova-crysta.webp",
+  image: "/images/services/hero-innova-crysta.webp",
 });
 
 export default function BookNowPage() {

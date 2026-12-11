@@ -9,7 +9,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Contact Omkar Travels in Kompally, Hyderabad. Call or WhatsApp +91 95505 51342, get directions to NCL Enclave D-Mart Backside, or send a booking enquiry.",
   path: "/contact",
-  image: "/images/about/about-fleet.webp",
+  image: "/images/services/about-fleet.webp",
 });
 
 export default function ContactPage() {

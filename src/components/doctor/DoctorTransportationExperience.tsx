@@ -107,7 +107,7 @@ export function DoctorTransportationExperience() {
             className="absolute inset-0"
           >
             <Image
-              src="/images/doctor/doctor-hero.webp"
+              src="/images/services/doctor-hero.webp"
               alt="Doctor walking toward a pearl-white Toyota Innova Crysta outside a contemporary hospital main entrance"
               fill
               preload

@@ -13,7 +13,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Learn about Omkar Travels, established in 2006 by P. Sahadev Reddy in Kompally, Hyderabad. Two decades of travel excellence, registered under the Telangana Shops & Establishments Act, 1988.",
   path: "/about",
-  image: "/images/about/about-fleet.webp",
+  image: "/images/services/about-fleet.webp",
 });
 
 export default function AboutPage() {

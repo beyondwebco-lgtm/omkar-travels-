@@ -113,7 +113,7 @@ function LuxuryVehicleCard({
       />
 
       {/* Showroom Stage Image */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#050507]">
+      <div className="relative aspect-video w-full overflow-hidden bg-[#050507]">
         {!loaded && (
           <div
             aria-hidden="true"
@@ -127,7 +127,7 @@ function LuxuryVehicleCard({
           loading="lazy"
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           onLoad={() => setLoaded(true)}
-          className={`object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06] ${
+          className={`object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.06] ${
             loaded ? "opacity-100" : "opacity-0"
           }`}
         />
@@ -259,7 +259,7 @@ export function LuxuryEventsSection({
       {/* Unified Obsidian & Champagne Spotlight Backdrop */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <Image
-          src="/images/luxury/luxury-showroom-bg.webp"
+          src="/images/services/luxury-showroom-bg.webp"
           alt=""
           fill
           loading="lazy"

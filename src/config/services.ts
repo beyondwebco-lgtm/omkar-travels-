@@ -23,7 +23,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       "Comfortable transportation for everyday travel within Hyderabad.",
     recommendedVehicle: "Maruti Suzuki Swift Dzire / Toyota Etios",
-    image: "/images/hero/hero-sedan.webp",
+    image: "/images/services/hero-sedan.webp",
     imageAlt: "Sedan car driving on a modern Hyderabad urban avenue",
     iconName: "Car",
   },
@@ -33,7 +33,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       "Convenient transportation for journeys beyond the city.",
     recommendedVehicle: "Toyota Innova Crysta / Toyota Innova",
-    image: "/images/hero/hero-innova-crysta.webp",
+    image: "/images/services/hero-innova-crysta.webp",
     imageAlt: "Toyota Innova Crysta traveling on an intercity expressway at twilight",
     iconName: "MapPin",
   },
@@ -43,7 +43,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       "Pickup and drop-off transportation for airport journeys.",
     recommendedVehicle: "Toyota Etios Sedan / Innova Crysta",
-    image: "/images/airport/airport-pickup.webp",
+    image: "/images/services/airport-pickup.webp",
     imageAlt: "Toyota Innova Crysta with travel luggage outside a modern Hyderabad airport terminal",
     iconName: "Plane",
   },
@@ -53,7 +53,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       "Passenger transportation solutions for businesses and corporate events.",
     recommendedVehicle: "Innova Crysta (6+1) / SML Ultra Luxury Bus",
-    image: "/images/about/about-fleet.webp",
+    image: "/images/services/about-fleet.webp",
     imageAlt: "Executive passenger fleet parked outside a contemporary corporate plaza",
     iconName: "Briefcase",
   },
@@ -63,7 +63,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       "Vehicle options for wedding guests and family functions.",
     recommendedVehicle: "Innova Crysta / SML Luxury Bus / 40-Seater Bus",
-    image: "/images/vehicles/sml-luxury-bus-21.webp",
+    image: "/images/fleet/sml-luxury-bus-21.webp",
     imageAlt: "SML Ultra Luxury Bus for wedding guest and family transfers",
     iconName: "Heart",
   },
@@ -73,7 +73,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       "Spacious vehicles for family holidays and group journeys.",
     recommendedVehicle: "Tempo Traveller (12+1 / 16+1)",
-    image: "/images/hero/hero-tempo-traveller.webp",
+    image: "/images/services/hero-tempo-traveller.webp",
     imageAlt: "Force Tempo Traveller cruising along a scenic highway at sunrise",
     iconName: "Users",
   },
@@ -83,7 +83,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       "Large-capacity transportation for organized group travel.",
     recommendedVehicle: "SML Ultra Luxury Bus (21+1 / 27+1)",
-    image: "/images/hero/hero-luxury-bus.webp",
+    image: "/images/services/hero-luxury-bus.webp",
     imageAlt: "Luxury passenger coach bus traveling on a modern expressway",
     iconName: "Bus",
   },
@@ -93,7 +93,7 @@ export const SERVICES: ServiceItem[] = [
     description:
       "Transportation arrangements for private functions and special occasions.",
     recommendedVehicle: "40-Seater Bus / 50-Seater Bus",
-    image: "/images/vehicles/bus-50-seater.webp",
+    image: "/images/fleet/bus-50-seater.webp",
     imageAlt: "50-Seater passenger bus for large-scale event transportation",
     iconName: "CalendarCheck",
   },

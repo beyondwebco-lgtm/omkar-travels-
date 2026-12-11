@@ -12,7 +12,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Book luxury wedding cars in Hyderabad including Bentley, Jaguar XJL, Jaguar XF, Mercedes-Benz, BMW, Audi, and Toyota Fortuner, plus floral car decoration enquiries and wedding guest buses from Omkar Travels, Kompally.",
   path: "/wedding-events",
-  image: "/images/wedding/wedding-hero-palace.webp",
+  image: "/images/services/wedding-hero-palace.webp",
 });
 
 export default function WeddingEventsPage() {

@@ -62,7 +62,7 @@ export function buildPageMetadata({
   title,
   description,
   path,
-  image = "/images/hero/hero-innova-crysta.webp",
+  image = "/images/services/hero-innova-crysta.webp",
 }: {
   title: string;
   description: string;
@@ -137,7 +137,7 @@ export function getLocalBusinessJsonLd() {
       "@type": "City",
       name: "Hyderabad",
     },
-    image: `${BUSINESS_CONFIG.siteUrl}/images/hero/hero-innova-crysta.webp`,
+    image: `${BUSINESS_CONFIG.siteUrl}/images/services/hero-innova-crysta.webp`,
     hasMap: BUSINESS_CONFIG.mapsSearchUrl,
   };
 }

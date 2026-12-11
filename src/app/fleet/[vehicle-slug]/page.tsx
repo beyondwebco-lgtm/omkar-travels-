@@ -18,6 +18,7 @@ import {
   getVehicleJsonLd,
 } from "@/lib/seo";
 import { buildVehicleWhatsAppUrl } from "@/lib/validation";
+import { VehicleGallery } from "@/components/fleet/VehicleGallery";
 
 export function generateStaticParams() {
   return VEHICLES.map((vehicle) => ({
@@ -198,23 +199,18 @@ export default async function VehicleDetailPage({
             </div>
 
             <div className="lg:col-span-6">
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-3xl border border-white/15 bg-navy-elevated shadow-2xl">
-                <Image
-                  src={vehicle.isLuxury ? (vehicle.luxuryImage ?? vehicle.image) : vehicle.image}
-                  alt={vehicle.imageAlt}
-                  fill
-                  preload
-                  loading="eager"
-                  fetchPriority="high"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
-                />
-              </div>
-              {vehicle.imageNote && (
-                <p className="mt-2.5 text-xs text-pure-white/60 italic">
-                  {vehicle.imageNote}
-                </p>
-              )}
+              <VehicleGallery
+                vehicleName={vehicle.name}
+                primaryImage={
+                  vehicle.isLuxury
+                    ? (vehicle.luxuryImage ?? vehicle.image)
+                    : vehicle.image
+                }
+                primaryAlt={vehicle.imageAlt}
+                gallery={vehicle.gallery}
+                imageNote={vehicle.imageNote}
+                isLuxury={vehicle.isLuxury}
+              />
             </div>
           </div>
         </div>
@@ -263,14 +259,14 @@ export default async function VehicleDetailPage({
                   href={`/fleet/${rel.slug}`}
                   className="group rounded-3xl bg-pure-white border border-navy/10 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300"
                 >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-navy">
+                  <div className="relative aspect-video w-full overflow-hidden bg-navy">
                     <Image
                       src={rel.image}
                       alt={rel.imageAlt}
                       fill
                       loading="lazy"
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
                   <div className="p-5">

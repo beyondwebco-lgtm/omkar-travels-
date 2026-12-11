@@ -72,7 +72,7 @@ export const metadata: Metadata = {
       "Serving your travel needs since 2006. Registered passenger transportation and vehicle rental service in Kompally, Hyderabad — Sedans, Innova Crysta, Luxury Cars, Tempo Travellers, and Luxury Buses.",
     images: [
       {
-        url: "/images/hero/hero-innova-crysta.webp",
+        url: "/images/services/hero-innova-crysta.webp",
         width: 1280,
         height: 720,
         alt: "Omkar Travels Toyota Innova Crysta on Hyderabad expressway",
@@ -84,7 +84,7 @@ export const metadata: Metadata = {
     title: `${BUSINESS_CONFIG.brandName} | Travel Better`,
     description:
       "Car rentals, Tempo Travellers, and luxury buses in Kompally, Hyderabad.",
-    images: ["/images/hero/hero-innova-crysta.webp"],
+    images: ["/images/services/hero-innova-crysta.webp"],
   },
 };
 

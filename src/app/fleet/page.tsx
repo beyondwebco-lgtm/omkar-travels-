@@ -11,7 +11,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Explore the Omkar Travels vehicle catalogue in Kompally, Hyderabad: Maruti Swift Dzire, Toyota Etios, Toyota Innova 7+1, Innova Crysta 6+1 & 7+1, Tempo Traveller 12+1 & 16+1, SML Ultra Luxury Bus 21+1 & 27+1, 40-Seater & 50-Seater buses.",
   path: "/fleet",
-  image: "/images/hero/hero-innova-crysta.webp",
+  image: "/images/services/hero-innova-crysta.webp",
 });
 
 export default function FleetPage() {
