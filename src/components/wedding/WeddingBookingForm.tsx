@@ -27,6 +27,7 @@ import {
   LUXURY_OTHER_VEHICLE_SLUG,
   LUXURY_VEHICLES,
 } from "@/config/fleet";
+import { trackBookingFormStart, trackGenerateLead } from "@/lib/analytics";
 import {
   WEDDING_BOOKING_EVENT_TYPES,
   type WeddingBookingEventType,
@@ -130,6 +131,13 @@ export function WeddingBookingForm({
     setWhatsappUrl(url);
     setCopied(false);
 
+    trackGenerateLead({
+      formName: "wedding_booking_form",
+      serviceCategory: "wedding_events",
+      vehicleSlug: form.preferredLuxuryCarSlug,
+      tripType: result.sanitized.eventType,
+    });
+
     window.open(url, "_blank", "noopener,noreferrer");
     window.setTimeout(() => setIsSubmitting(false), 800);
   };
@@ -172,7 +180,17 @@ export function WeddingBookingForm({
         </span>
       </div>
 
-      <form onSubmit={handleSubmit} noValidate>
+      <form
+        onSubmit={handleSubmit}
+        onFocusCapture={() =>
+          trackBookingFormStart({
+            formName: "wedding_booking_form",
+            serviceCategory: "wedding_events",
+            vehicleSlug: form.preferredLuxuryCarSlug,
+          })
+        }
+        noValidate
+      >
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {/* Customer Name */}
           <div>

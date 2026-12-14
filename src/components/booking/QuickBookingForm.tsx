@@ -28,6 +28,7 @@ import {
   LUXURY_VEHICLES,
   VEHICLES,
 } from "@/config/fleet";
+import { trackBookingFormStart, trackGenerateLead } from "@/lib/analytics";
 import {
   buildBookingWhatsAppUrl,
   buildLuxuryBookingMessage,
@@ -188,6 +189,13 @@ export function QuickBookingForm({
     setErrors({});
     setPreviewText(messageLines);
     setWhatsappUrl(url);
+    trackGenerateLead({
+      formName: "quick_booking_standard",
+      serviceCategory: "standard_fleet",
+      vehicleName: result.sanitized.vehicleName,
+      vehicleSlug: form.vehicleSlug,
+      tripType: result.sanitized.tripType,
+    });
     window.open(url, "_blank", "noopener,noreferrer");
     window.setTimeout(() => setIsSubmitting(false), 600);
   }
@@ -216,6 +224,16 @@ export function QuickBookingForm({
     setLuxuryErrors({});
     setPreviewText(messageLines);
     setWhatsappUrl(url);
+    trackGenerateLead({
+      formName: "quick_booking_luxury",
+      serviceCategory: "luxury_events",
+      vehicleName:
+        LUXURY_VEHICLES.find(
+          (v) => v.slug === luxuryForm.preferredVehicleSlug
+        )?.name ?? luxuryForm.preferredVehicleSlug,
+      vehicleSlug: luxuryForm.preferredVehicleSlug,
+      tripType: result.sanitized.eventType,
+    });
     window.open(url, "_blank", "noopener,noreferrer");
     window.setTimeout(() => setIsSubmitting(false), 600);
   }
@@ -296,7 +314,18 @@ export function QuickBookingForm({
       )}
 
       {mode === "standard" ? (
-        <form onSubmit={handleStandardSubmit} noValidate className="space-y-6">
+        <form
+          onSubmit={handleStandardSubmit}
+          onFocusCapture={() =>
+            trackBookingFormStart({
+              formName: "quick_booking_standard",
+              serviceCategory: "standard_fleet",
+              vehicleSlug: form.vehicleSlug,
+            })
+          }
+          noValidate
+          className="space-y-6"
+        >
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {/* Customer Name */}
             <div>
@@ -653,7 +682,18 @@ export function QuickBookingForm({
           </div>
         </form>
       ) : (
-        <form onSubmit={handleLuxurySubmit} noValidate className="space-y-6">
+        <form
+          onSubmit={handleLuxurySubmit}
+          onFocusCapture={() =>
+            trackBookingFormStart({
+              formName: "quick_booking_luxury",
+              serviceCategory: "luxury_events",
+              vehicleSlug: luxuryForm.preferredVehicleSlug,
+            })
+          }
+          noValidate
+          className="space-y-6"
+        >
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {/* Customer Name */}
             <div>

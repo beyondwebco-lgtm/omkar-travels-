@@ -29,6 +29,7 @@ import {
   type AirportTransferType,
 } from "@/config/airport";
 import { VEHICLES } from "@/config/fleet";
+import { trackBookingFormStart, trackGenerateLead } from "@/lib/analytics";
 import {
   buildAirportTransferMessage,
   buildAirportTransferWhatsAppUrl,
@@ -205,6 +206,14 @@ export function AirportTransferForm({
     setWhatsappUrl(url);
     setCopied(false);
 
+    trackGenerateLead({
+      formName: "airport_transfer_form",
+      serviceCategory: "airport_transfers",
+      vehicleName: result.sanitized.preferredVehicleName,
+      vehicleSlug: form.preferredVehicleSlug,
+      transferType: result.sanitized.transferType,
+    });
+
     window.open(url, "_blank", "noopener,noreferrer");
     window.setTimeout(() => setIsSubmitting(false), 800);
   };
@@ -300,7 +309,17 @@ export function AirportTransferForm({
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} noValidate>
+      <form
+        onSubmit={handleSubmit}
+        onFocusCapture={() =>
+          trackBookingFormStart({
+            formName: "airport_transfer_form",
+            serviceCategory: "airport_transfers",
+            vehicleSlug: form.preferredVehicleSlug,
+          })
+        }
+        noValidate
+      >
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {/* Customer Name */}
           <div>

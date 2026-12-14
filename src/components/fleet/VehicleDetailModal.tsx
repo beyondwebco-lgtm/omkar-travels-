@@ -15,6 +15,7 @@ import {
 import { BUSINESS_CONFIG } from "@/config/business";
 import type { Vehicle } from "@/config/fleet";
 import { buildVehicleWhatsAppUrl } from "@/lib/validation";
+import { trackVehicleView } from "@/lib/analytics";
 
 interface VehicleDetailModalProps {
   vehicle: Vehicle | null;
@@ -27,6 +28,13 @@ export function VehicleDetailModal({
 }: VehicleDetailModalProps) {
   useEffect(() => {
     if (!vehicle) return;
+    trackVehicleView({
+      vehicleSlug: vehicle.slug,
+      vehicleName: vehicle.name,
+      vehicleCategory: vehicle.categorySlug,
+      isLuxury: vehicle.isLuxury,
+      source: "quick_view_modal",
+    });
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };

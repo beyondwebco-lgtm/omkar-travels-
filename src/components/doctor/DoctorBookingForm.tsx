@@ -26,6 +26,7 @@ import {
   type DoctorTransportType,
 } from "@/config/doctor";
 import { VEHICLES } from "@/config/fleet";
+import { trackBookingFormStart, trackGenerateLead } from "@/lib/analytics";
 import {
   buildDoctorBookingMessage,
   buildDoctorBookingWhatsAppUrl,
@@ -114,6 +115,14 @@ export function DoctorBookingForm({
     setWhatsappUrl(url);
     setCopied(false);
 
+    trackGenerateLead({
+      formName: "doctor_booking_form",
+      serviceCategory: "doctor_transportation",
+      vehicleName: selectedVehicle?.name,
+      vehicleSlug: form.preferredVehicleSlug,
+      tripType: result.sanitized.frequency,
+    });
+
     window.open(url, "_blank", "noopener,noreferrer");
     window.setTimeout(() => setIsSubmitting(false), 800);
   };
@@ -178,7 +187,17 @@ export function DoctorBookingForm({
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} noValidate>
+      <form
+        onSubmit={handleSubmit}
+        onFocusCapture={() =>
+          trackBookingFormStart({
+            formName: "doctor_booking_form",
+            serviceCategory: "doctor_transportation",
+            vehicleSlug: form.preferredVehicleSlug,
+          })
+        }
+        noValidate
+      >
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {/* Full Name */}
           <div>

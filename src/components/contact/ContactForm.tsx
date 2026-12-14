@@ -9,6 +9,7 @@ import {
   type ContactFormInput,
   type ValidationErrors,
 } from "@/lib/validation";
+import { trackBookingFormStart, trackGenerateLead } from "@/lib/analytics";
 
 export function ContactForm() {
   const [form, setForm] = useState<ContactFormInput>({
@@ -70,6 +71,10 @@ export function ContactForm() {
     setErrors({});
     setPreviewText(lines);
     setWhatsappUrl(url);
+    trackGenerateLead({
+      formName: "contact_enquiry_form",
+      serviceCategory: "contact",
+    });
     window.open(url, "_blank", "noopener,noreferrer");
 
     window.setTimeout(() => setIsSubmitting(false), 600);
@@ -96,7 +101,17 @@ export function ContactForm() {
         number ({BUSINESS_CONFIG.whatsappDisplay}).
       </p>
 
-      <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
+      <form
+        onSubmit={handleSubmit}
+        onFocusCapture={() =>
+          trackBookingFormStart({
+            formName: "contact_enquiry_form",
+            serviceCategory: "contact",
+          })
+        }
+        noValidate
+        className="mt-6 space-y-4"
+      >
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label

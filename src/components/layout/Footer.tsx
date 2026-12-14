@@ -3,6 +3,7 @@ import Link from "next/link";
 import { MapPin, Phone, ShieldCheck, MessageCircle } from "lucide-react";
 import { BUSINESS_CONFIG, NAV_ITEMS } from "@/config/business";
 import { VEHICLE_CATEGORY_FILTERS } from "@/config/fleet";
+import { CookiePreferencesButton } from "@/components/analytics/CookiePreferencesButton";
 
 export function Footer() {
   return (
@@ -195,6 +196,7 @@ export function Footer() {
             >
               Terms & Conditions
             </Link>
+            <CookiePreferencesButton />
           </div>
         </div>
       </div>

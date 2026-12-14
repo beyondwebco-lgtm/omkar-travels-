@@ -19,6 +19,7 @@ import {
 } from "@/lib/seo";
 import { buildVehicleWhatsAppUrl } from "@/lib/validation";
 import { VehicleGallery } from "@/components/fleet/VehicleGallery";
+import { VehicleViewTracker } from "@/components/analytics/VehicleViewTracker";
 
 export function generateStaticParams() {
   return VEHICLES.map((vehicle) => ({
@@ -78,9 +79,21 @@ export default async function VehicleDetailPage({
 
   return (
     <>
+      <VehicleViewTracker
+        vehicleSlug={vehicle.slug}
+        vehicleName={vehicle.name}
+        vehicleCategory={vehicle.categorySlug}
+        isLuxury={vehicle.isLuxury}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(vehicleJsonLd) }}
+      />
+      <VehicleViewTracker
+        vehicleSlug={vehicle.slug}
+        vehicleName={vehicle.name}
+        vehicleCategory={vehicle.categorySlug}
+        isLuxury={vehicle.isLuxury}
       />
       <script
         type="application/ld+json"
@@ -183,6 +196,10 @@ export default async function VehicleDetailPage({
                   href={buildVehicleWhatsAppUrl(vehicle.name)}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-cta-location="vehicle_page"
+                  data-vehicle-name={vehicle.name}
+                  data-vehicle-slug={vehicle.slug}
+                  data-vehicle-category={vehicle.categorySlug}
                   className="inline-flex items-center gap-2 rounded-full bg-pure-white px-6 py-3 text-sm font-semibold text-navy hover:bg-gold-soft transition-colors"
                 >
                   <MessageCircle className="h-4 w-4 text-brand-blue" aria-hidden="true" />
@@ -190,6 +207,9 @@ export default async function VehicleDetailPage({
                 </a>
                 <a
                   href={BUSINESS_CONFIG.phoneHref}
+                  data-cta-location="vehicle_page"
+                  data-vehicle-name={vehicle.name}
+                  data-vehicle-slug={vehicle.slug}
                   className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3 text-sm font-semibold text-pure-white hover:bg-white/10 transition-colors"
                 >
                   <Phone className="h-4 w-4 text-gold" aria-hidden="true" />

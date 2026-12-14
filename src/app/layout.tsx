@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Cormorant_Garamond, Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+import { ANALYTICS_CONFIG } from "@/config/analytics";
 import { BUSINESS_CONFIG } from "@/config/business";
 import { SITE_KEYWORDS, getLocalBusinessJsonLd } from "@/lib/seo";
 import { Navbar } from "@/components/layout/Navbar";
@@ -9,6 +10,8 @@ import { Footer } from "@/components/layout/Footer";
 import { FloatingContact } from "@/components/layout/FloatingContact";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { ScrollProgressBar } from "@/components/motion/ScrollProgressBar";
+import { AnalyticsProvider } from "@/components/analytics/AnalyticsProvider";
+import { CookieConsentBanner } from "@/components/analytics/CookieConsentBanner";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -91,6 +94,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   const localBusinessJsonLd = getLocalBusinessJsonLd();
+  const { gtmId, gaMeasurementId, googleAdsId } = ANALYTICS_CONFIG;
 
   return (
     <html
@@ -98,18 +102,77 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} ${plusJakartaSans.variable} ${cormorantGaramond.variable} antialiased`}
     >
       <body className="min-h-screen flex flex-col bg-off-white text-charcoal selection:bg-gold/30 selection:text-navy">
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-5BP3XMH897"
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
+        <Script id="google-consent-default" strategy="beforeInteractive">
           {`
             window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-5BP3XMH897');
+            function gtag(){window.dataLayer.push(arguments);}
+            gtag('consent', 'default', {
+              ad_storage: 'denied',
+              ad_user_data: 'denied',
+              ad_personalization: 'denied',
+              analytics_storage: 'denied',
+              functionality_storage: 'granted',
+              security_storage: 'granted',
+              wait_for_update: 500
+            });
+            gtag('set', 'ads_data_redaction', true);
+            gtag('set', 'url_passthrough', true);
+            try {
+              var saved = window.localStorage.getItem('omkar_consent_v1');
+              if (saved) {
+                var parsed = JSON.parse(saved);
+                gtag('consent', 'update', {
+                  analytics_storage: parsed.analytics_storage === 'granted' ? 'granted' : 'denied',
+                  ad_storage: parsed.ad_storage === 'granted' ? 'granted' : 'denied',
+                  ad_user_data: parsed.ad_user_data === 'granted' ? 'granted' : 'denied',
+                  ad_personalization: parsed.ad_personalization === 'granted' ? 'granted' : 'denied'
+                });
+              }
+            } catch (e) {}
           `}
         </Script>
+
+        {gtmId ? (
+          <>
+            <Script id="google-tag-manager" strategy="afterInteractive">
+              {`
+                (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+                new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+                j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+                'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+                })(window,document,'script','dataLayer','${gtmId}');
+              `}
+            </Script>
+            <noscript>
+              <iframe
+                src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
+                height="0"
+                width="0"
+                style={{ display: "none", visibility: "hidden" }}
+              />
+            </noscript>
+          </>
+        ) : (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
+              strategy="afterInteractive"
+            />
+            <Script id="google-analytics" strategy="afterInteractive">
+              {`
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){window.dataLayer.push(arguments);}
+                gtag('js', new Date());
+                gtag('config', '${gaMeasurementId}', {
+                  allow_google_signals: true,
+                  allow_ad_personalization_signals: true
+                });
+                ${googleAdsId ? `gtag('config', '${googleAdsId}');` : ""}
+              `}
+            </Script>
+          </>
+        )}
+
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -117,11 +180,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
         <MotionProvider>
+          <AnalyticsProvider />
           <ScrollProgressBar />
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />
           <FloatingContact />
+          <CookieConsentBanner />
         </MotionProvider>
       </body>
     </html>

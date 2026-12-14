@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "motion/react";
 import { Phone, MessageCircle, CalendarCheck } from "lucide-react";
 import { BUSINESS_CONFIG } from "@/config/business";
+import { trackPhoneClick, trackWhatsAppClick } from "@/lib/analytics";
 
 export function FloatingContact() {
   const defaultWhatsAppHref = `https://wa.me/${BUSINESS_CONFIG.whatsappNumber}?text=${encodeURIComponent(
@@ -21,6 +22,13 @@ export function FloatingContact() {
       >
         <motion.a
           href={BUSINESS_CONFIG.phoneHref}
+          data-analytics-handled="true"
+          onClick={() =>
+            trackPhoneClick({
+              location: "floating_desktop",
+              phoneNumber: BUSINESS_CONFIG.phoneDisplay,
+            })
+          }
           whileHover={{ y: -2, scale: 1.03 }}
           whileTap={{ scale: 0.97 }}
           transition={{ type: "spring", stiffness: 400, damping: 25 }}
@@ -34,6 +42,8 @@ export function FloatingContact() {
           href={defaultWhatsAppHref}
           target="_blank"
           rel="noopener noreferrer"
+          data-analytics-handled="true"
+          onClick={() => trackWhatsAppClick({ location: "floating_desktop" })}
           whileHover={{ y: -2, scale: 1.03 }}
           whileTap={{ scale: 0.97 }}
           transition={{ type: "spring", stiffness: 400, damping: 25 }}
@@ -54,6 +64,13 @@ export function FloatingContact() {
         <div className="grid grid-cols-3 gap-2">
           <a
             href={BUSINESS_CONFIG.phoneHref}
+            data-analytics-handled="true"
+            onClick={() =>
+              trackPhoneClick({
+                location: "floating_mobile",
+                phoneNumber: BUSINESS_CONFIG.phoneDisplay,
+              })
+            }
             className="flex items-center justify-center gap-1.5 rounded-xl bg-white/10 px-2 py-2.5 text-xs font-semibold text-pure-white active:scale-[0.98] transition-transform"
           >
             <Phone className="h-4 w-4 text-gold shrink-0" aria-hidden="true" />
@@ -63,6 +80,8 @@ export function FloatingContact() {
             href={defaultWhatsAppHref}
             target="_blank"
             rel="noopener noreferrer"
+            data-analytics-handled="true"
+            onClick={() => trackWhatsAppClick({ location: "floating_mobile" })}
             className="flex items-center justify-center gap-1.5 rounded-xl bg-white/10 px-2 py-2.5 text-xs font-semibold text-pure-white active:scale-[0.98] transition-transform"
           >
             <MessageCircle

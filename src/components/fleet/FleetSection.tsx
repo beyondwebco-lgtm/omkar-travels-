@@ -13,6 +13,7 @@ import {
   type VehicleCategorySlug,
 } from "@/config/fleet";
 import { buildVehicleWhatsAppUrl } from "@/lib/validation";
+import { trackPhoneClick, trackWhatsAppClick } from "@/lib/analytics";
 import { VehicleDetailModal } from "./VehicleDetailModal";
 
 function VehicleCard({
@@ -96,6 +97,15 @@ function VehicleCard({
             href={buildVehicleWhatsAppUrl(vehicle.name)}
             target="_blank"
             rel="noopener noreferrer"
+            data-analytics-handled="true"
+            onClick={() =>
+              trackWhatsAppClick({
+                location: "fleet_card",
+                vehicleName: vehicle.name,
+                vehicleSlug: vehicle.slug,
+                category: vehicle.categorySlug,
+              })
+            }
             className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-navy px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-pure-white hover:bg-brand-blue transition-colors"
           >
             <MessageCircle className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
@@ -104,6 +114,15 @@ function VehicleCard({
 
           <a
             href={BUSINESS_CONFIG.phoneHref}
+            data-analytics-handled="true"
+            onClick={() =>
+              trackPhoneClick({
+                location: "fleet_card",
+                phoneNumber: BUSINESS_CONFIG.phoneDisplay,
+                vehicleName: vehicle.name,
+                vehicleSlug: vehicle.slug,
+              })
+            }
             className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-navy/15 bg-off-white px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-navy hover:bg-navy/5 transition-colors"
           >
             <Phone className="h-3.5 w-3.5 text-brand-blue" aria-hidden="true" />
