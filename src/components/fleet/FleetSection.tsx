@@ -51,6 +51,7 @@ function VehicleCard({
           src={vehicle.image}
           alt={vehicle.imageAlt}
           fill
+          unoptimized
           loading="lazy"
           sizes="(max-width: 640px) 88vw, (max-width: 1024px) 48vw, 33vw"
           onLoad={() => setLoaded(true)}

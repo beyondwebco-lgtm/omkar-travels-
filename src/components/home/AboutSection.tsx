@@ -23,6 +23,7 @@ export function AboutSection() {
                   src="/images/services/about-fleet.webp"
                   alt="Omkar Travels executive fleet lineup including Innova Crysta, Swift Dzire sedan, and Tempo Traveller outside a modern corporate plaza"
                   fill
+                  unoptimized
                   loading="lazy"
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover"

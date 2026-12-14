@@ -46,13 +46,28 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   images: {
-    unoptimized: true,
+    minimumCacheTTL: 2678400,
     formats: ["image/webp"],
-    qualities: [75, 85],
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
+    qualities: [75],
+    deviceSizes: [640, 768, 1024, 1280, 1920],
+    imageSizes: [32, 64, 128, 256, 384],
+    localPatterns: [
+      {
+        pathname: "/images/**",
+      },
+    ],
   },
   async headers() {
     return [
+      {
+        source: "/images/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
       {
         source: "/(.*)",
         headers: securityHeaders,

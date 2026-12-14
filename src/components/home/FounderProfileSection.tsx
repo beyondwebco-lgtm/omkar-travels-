@@ -49,6 +49,7 @@ export function FounderProfileSection({
                       src={portraitSrc}
                       alt={`${BUSINESS_CONFIG.founder} — ${BUSINESS_CONFIG.founderDesignation}`}
                       fill
+                      unoptimized
                       loading="lazy"
                       sizes="(max-width: 1024px) 100vw, 42vw"
                       className="object-cover object-top"

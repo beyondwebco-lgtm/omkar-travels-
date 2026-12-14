@@ -133,6 +133,7 @@ export function HomeDoctorSection() {
                   src="/images/services/doctor-commute.webp"
                   alt="Indian doctors walking toward an executive sedan and Toyota Innova Crysta outside a contemporary hospital campus"
                   fill
+                  unoptimized
                   loading="lazy"
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"

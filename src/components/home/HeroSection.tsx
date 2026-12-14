@@ -136,7 +136,7 @@ export function HeroSection() {
               loading="eager"
               fetchPriority={activeIndex === 0 ? "high" : "auto"}
               sizes="100vw"
-              quality={85}
+              quality={75}
               className="object-cover object-center"
             />
           </motion.div>
