@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronRight, Diamond } from "lucide-react";
+import { ChevronRight, Diamond, Phone } from "lucide-react";
+import { BUSINESS_CONFIG } from "@/config/business";
 import { buildPageMetadata, getBreadcrumbJsonLd, getServicesJsonLd } from "@/lib/seo";
 import { LuxuryEventsSection } from "@/components/luxury/LuxuryEventsSection";
 import { QuickBookingForm } from "@/components/booking/QuickBookingForm";
@@ -85,6 +86,14 @@ export default function LuxuryEventsPage() {
             >
               <span>Request a Luxury Quote</span>
             </Link>
+            <a
+              href={BUSINESS_CONFIG.phoneHref}
+              data-cta-location="luxury_hero"
+              className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 px-5 py-3 text-sm font-semibold text-pure-white hover:bg-white/10 transition-colors"
+            >
+              <Phone className="h-4 w-4 text-[#D8B673]" aria-hidden="true" />
+              <span>Call {BUSINESS_CONFIG.phoneDisplay}</span>
+            </a>
           </div>
         </div>
       </section>
