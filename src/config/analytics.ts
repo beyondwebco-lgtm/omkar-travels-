@@ -30,5 +30,5 @@ export const ANALYTICS_CONFIG = {
       process.env.NEXT_PUBLIC_ADS_BOOKING_CONFIRMED_LABEL
     ),
   },
-  businessPhoneDisplay: "+919550551342",
+  businessPhoneDisplay: "+919059446842",
 } as const;
