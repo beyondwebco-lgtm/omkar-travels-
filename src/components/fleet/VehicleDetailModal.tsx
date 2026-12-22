@@ -78,6 +78,7 @@ export function VehicleDetailModal({
                 src={vehicle.isLuxury ? (vehicle.luxuryImage ?? vehicle.image) : vehicle.image}
                 alt={vehicle.imageAlt}
                 fill
+                unoptimized
                 sizes="(max-width: 768px) 100vw, 768px"
                 className="object-cover object-center"
               />

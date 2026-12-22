@@ -49,6 +49,7 @@ export function HomeWeddingSection() {
                     src="/images/services/wedding-hero-palace.webp"
                     alt="Illustrative champagne Bentley and black Mercedes-Benz wedding cars outside a heritage wedding palace courtyard at twilight"
                     fill
+                    unoptimized
                     loading="lazy"
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
@@ -81,6 +82,7 @@ export function HomeWeddingSection() {
                       src="/images/services/wedding-floral-mercedes.webp"
                       alt="Illustrative white Mercedes-Benz decorated with red roses and white orchids outside a wedding banquet entrance"
                       fill
+                      unoptimized
                       loading="lazy"
                       sizes="(max-width: 640px) 100vw, 25vw"
                       className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"

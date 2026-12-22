@@ -64,8 +64,9 @@ export function Navbar() {
               <Image
                 src="/images/logo/omkar-logo.webp"
                 alt="Omkar Travels — Car Rentals, Airport Transfers, Events & Group Travel"
-                width={825}
-                height={295}
+                width={440}
+                height={157}
+                unoptimized
                 preload
                 loading="eager"
                 className="h-9 sm:h-11 w-auto object-contain"

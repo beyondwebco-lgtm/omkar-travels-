@@ -155,7 +155,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         ) : (
           <>
             <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
+              src={`https://www.googletagmanager.com/gtag/js?id=${googleAdsId}`}
               strategy="afterInteractive"
             />
             <Script id="google-analytics" strategy="afterInteractive">
@@ -163,11 +163,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){window.dataLayer.push(arguments);}
                 gtag('js', new Date());
-                gtag('config', '${gaMeasurementId}', {
-                  allow_google_signals: true,
-                  allow_ad_personalization_signals: true
-                });
-                ${googleAdsId ? `gtag('config', '${googleAdsId}');` : ""}
+                gtag('config', '${googleAdsId}');
+                ${
+                  gaMeasurementId
+                    ? `gtag('config', '${gaMeasurementId}', { allow_google_signals: true, allow_ad_personalization_signals: true });`
+                    : ""
+                }
               `}
             </Script>
           </>

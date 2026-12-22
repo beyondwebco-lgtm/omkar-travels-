@@ -20,8 +20,9 @@ export function Footer() {
               <Image
                 src="/images/logo/omkar-logo.webp"
                 alt="Omkar Travels — Car Rentals, Airport Transfers, Events & Group Travel"
-                width={825}
-                height={295}
+                width={440}
+                height={157}
+                unoptimized
                 className="h-14 w-auto object-contain"
               />
             </Link>

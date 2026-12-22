@@ -250,7 +250,7 @@ export const DOCTOR_FAQS = [
     id: "doctor-how-to-book",
     question: "How can doctors or hospital teams enquire about transportation?",
     answer:
-      "Submit the Doctor Transportation Booking Form on this page with your hospital/clinic name, route, travel date, preferred vehicle, and frequency (One-Time, Daily, Weekly, Monthly, or Customized Schedule) to send a direct WhatsApp enquiry (+91 95505 51342), or call +91 95505 51342.",
+      "Submit the Doctor Transportation Booking Form on this page with your hospital/clinic name, route, travel date, preferred vehicle, and frequency (One-Time, Daily, Weekly, Monthly, or Customized Schedule) to send a direct WhatsApp enquiry (+91 90594 46842), or call +91 90594 46842.",
   },
   {
     id: "doctor-monthly-plans",

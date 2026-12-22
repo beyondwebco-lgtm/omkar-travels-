@@ -124,6 +124,7 @@ function LuxuryVehicleCard({
           src={vehicle.luxuryImage ?? vehicle.image}
           alt={vehicle.imageAlt}
           fill
+          unoptimized
           loading="lazy"
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           onLoad={() => setLoaded(true)}
@@ -260,6 +261,7 @@ export function LuxuryEventsSection({
           src="/images/services/luxury-showroom-bg.webp"
           alt=""
           fill
+          unoptimized
           loading="lazy"
           sizes="100vw"
           className="object-cover object-center opacity-20 mix-blend-soft-light"

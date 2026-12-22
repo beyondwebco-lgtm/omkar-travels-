@@ -30,11 +30,16 @@ export default function BookNowPage() {
       <PageBanner
         kicker="Booking Enquiry"
         title="Book Your Ride With Omkar Travels"
-        description="Complete the enquiry form below to generate a structured quotation request directly on WhatsApp (+91 95505 51342)."
+        description="Complete the enquiry form below to generate a structured quotation request directly on WhatsApp (+91 90594 46842)."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Book Your Ride" }]}
+        bookHref="#booking-form"
+        bookLabel="Fill Booking Form"
       />
 
-      <section className="py-12 sm:py-16 bg-off-white px-4 sm:px-6 lg:px-8">
+      <section
+        id="booking-form"
+        className="py-12 sm:py-16 bg-off-white px-4 sm:px-6 lg:px-8"
+      >
         <div className="mx-auto max-w-7xl">
           <Suspense fallback={<QuickBookingForm />}>
             <BookNowClient />

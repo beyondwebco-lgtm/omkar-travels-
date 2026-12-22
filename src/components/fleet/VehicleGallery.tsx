@@ -193,6 +193,7 @@ export function VehicleGallery({
                   src={item.src}
                   alt={item.alt}
                   fill
+                  unoptimized
                   loading="lazy"
                   sizes="160px"
                   className="object-cover object-center"

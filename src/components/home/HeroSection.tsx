@@ -136,7 +136,7 @@ export function HeroSection() {
               loading="eager"
               fetchPriority={activeIndex === 0 ? "high" : "auto"}
               sizes="100vw"
-              quality={85}
+              quality={75}
               className="object-cover object-center"
             />
           </motion.div>
@@ -188,7 +188,7 @@ export function HeroSection() {
             </Link>
           </div>
 
-          {/* Direct Hero Call & WhatsApp Integration (+91 95505 51342) */}
+          {/* Direct Hero Call & WhatsApp Integration (+91 90594 46842) */}
           <div className="flex flex-wrap items-center gap-2.5 pt-1">
             <motion.a
               href={BUSINESS_CONFIG.phoneHref}
